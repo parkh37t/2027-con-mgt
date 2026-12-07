@@ -5,24 +5,24 @@
 <style>
 :root{--dk:#43306B;--md:#6A4C9C;--lv:#B9A8D9;--lt:#DDD3EE;--bg:#F5F3F9;--gy:#6B6577;--rd:#C0392B;--rdbg:#FBEAE8;--gn:#2E8B57;--gnbg:#E6F4EC;--am:#B98500;--ambg:#FDF3D7;--bk:#1F1B2A;--r:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color:var(--bk);background:var(--bg);font-size:17px;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;color:var(--bk);background:var(--bg);font-size:16px;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit}
 header{position:sticky;top:0;z-index:30;background:var(--dk);color:#fff}
 .hin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center}
-.brand{font-weight:800;font-size:15px;white-space:nowrap}.brand small{display:block;font-weight:500;font-size:11px;color:#CFC3E6}
+.brand{font-weight:800;font-size:16px;white-space:nowrap}.brand small{display:block;font-weight:500;font-size:14px;color:#CFC3E6}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}nav::-webkit-scrollbar{display:none}
 nav a{color:#E3DAF3;text-decoration:none;padding:8px 13px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
 nav a.on{background:#fff;color:var(--dk)}nav .sep{flex:0 0 1px;background:rgba(255,255,255,.3);margin:6px 6px}
 main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
-.eyebrow{font-size:13px;font-weight:800;color:var(--md);letter-spacing:.02em}
-h1{font-size:clamp(22px,3.4vw,32px);line-height:1.3;margin:4px 0 8px;color:var(--dk);font-weight:800}
-h2{font-size:22px;margin:48px 0 16px;color:var(--dk);font-weight:800;display:flex;align-items:center;gap:8px}
-h2 .no{background:var(--dk);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-h3{font-size:16.5px;margin:0 0 12px;color:var(--dk);font-weight:800}
-p{margin:0 0 10px}.lead{font-size:18.5px;color:#3a3447;max-width:780px;margin-bottom:22px}.sub{color:var(--gy);font-size:14px}
+.eyebrow{font-size:14px;font-weight:800;color:var(--md);letter-spacing:.02em}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.3;margin:4px 0 8px;color:var(--dk);font-weight:800}
+h2{font-size:24px;margin:48px 0 16px;color:var(--dk);font-weight:800;display:flex;align-items:center;gap:8px}
+h2 .no{background:var(--dk);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+h3{font-size:16px;margin:0 0 12px;color:var(--dk);font-weight:800}
+p{margin:0 0 10px}.lead{font-size:18px;color:#3a3447;max-width:780px;margin-bottom:22px}.sub{color:var(--gy);font-size:14px}
 .card{background:#fff;border:1px solid var(--lt);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(67,48,107,.04)}[id]{scroll-margin-top:160px}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
-.big{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.02em}.big small,.num small{font-size:.42em;font-weight:800;margin-left:2px}
+.big{font-size:clamp(36px,5vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.02em}.big small,.num small{font-size:.42em;font-weight:800;margin-left:2px}
 .num{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
 .neg{color:var(--rd)}.pos{color:var(--gn)}.pur{color:var(--dk)}.amb{color:var(--am)}
 .lab{font-size:14px;font-weight:700;color:var(--gy)}
@@ -33,74 +33,87 @@ p{margin:0 0 10px}.lead{font-size:18.5px;color:#3a3447;max-width:780px;margin-bo
 .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
 .step{position:relative;border-radius:14px;padding:14px 12px;text-align:center;background:var(--rdbg);border:1px solid #EFCBC6}
 .step.s{background:var(--dk);color:#fff;border-color:var(--dk)}.step.e{background:var(--rd);color:#fff;border-color:var(--rd)}.step.g{background:var(--gnbg);border-color:#BFE0CC}
-.step .t{font-weight:800;font-size:15px}.step .v{font-size:30px;font-weight:800;line-height:1.2;color:var(--rd)}.step.s .v,.step.e .v{color:#fff}.step.g .v{color:var(--gn)}
-.step .v small{font-size:13px}.step p{font-size:13.5px;margin:6px 0 0;line-height:1.4}
-.step:not(:first-child)::before{content:attr(data-op);position:absolute;left:-21px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:800;color:var(--gy)}
-.step a{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--rd);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:2px 10px}
+.step .t{font-weight:800;font-size:16px}.step .v{font-size:28px;font-weight:800;line-height:1.2;color:var(--rd)}.step.s .v,.step.e .v{color:#fff}.step.g .v{color:var(--gn)}
+.step .v small{font-size:14px}.step p{font-size:14px;margin:6px 0 0;line-height:1.4}
+.step:not(:first-child)::before{content:attr(data-op);position:absolute;left:-21px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:800;color:var(--gy)}
+.step a{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;color:var(--rd);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:2px 10px}
 /* bars */
-.hb{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.hb{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:10px 0;font-size:16px}
 .hb .n{font-weight:700;min-width:64px}.hb .track{height:22px;background:var(--bg);border-radius:6px;overflow:hidden;display:flex}
 .hb .fill{height:100%;border-radius:6px;background:var(--md)}.hb .v{font-weight:800;min-width:74px;text-align:right}
 .div{display:grid;grid-template-columns:64px 1fr 1fr;align-items:center;gap:0;margin:10px 0;font-size:14px}
 .div .n{font-weight:800}.div .l{display:flex;justify-content:flex-end;align-items:center;gap:8px;border-right:2px solid var(--gy);height:30px}.div .r{display:flex;align-items:center;gap:8px;height:30px}
 .div i{display:block;height:24px;border-radius:5px 0 0 5px;background:var(--rd)}.div .r i{border-radius:0 5px 5px 0;background:var(--gn)}.div b{white-space:nowrap}
-.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;min-width:2px}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0}.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;min-width:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
-.callout{border-radius:12px;padding:13px 16px;background:var(--bg);font-weight:700;font-size:15.5px;margin-top:14px}.callout.red{background:var(--rdbg)}.callout.gn{background:var(--gnbg)}.callout.am{background:var(--ambg)}
+.callout{border-radius:12px;padding:13px 16px;background:var(--bg);font-weight:700;font-size:16px;margin-top:14px}.callout.red{background:var(--rdbg)}.callout.gn{background:var(--gnbg)}.callout.am{background:var(--ambg)}
 .eq{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.eq .b{flex:1 1 130px;border-radius:12px;padding:12px;text-align:center;background:var(--bg)}
 .eq .b.dk{background:var(--dk);color:#fff}.eq .b.dk .lab{color:#CFC3E6}.eq .b.rd{background:var(--rdbg)}.eq .b.am{background:var(--ambg)}.eq .b.red{background:var(--rd);color:#fff}.eq .b.red .lab{color:#F7D5D0}
-.eq .o{display:flex;align-items:center;font-size:22px;font-weight:800;color:var(--md)}
+.eq .o{display:flex;align-items:center;font-size:24px;font-weight:800;color:var(--md)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--md);color:var(--dk);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;text-decoration:none;cursor:pointer;min-height:40px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--md);color:var(--dk);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;min-height:40px}
 .chip.go{background:var(--dk);color:#fff;border-color:var(--dk)}
 details{background:#fff;border:1px solid var(--lt);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
 summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:800}summary::-webkit-details-marker{display:none}
 summary .no{background:var(--rd);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
-summary .tt{flex:1}summary .tt small{display:block;font-weight:500;color:var(--gy);font-size:13px}
+summary .tt{flex:1}summary .tt small{display:block;font-weight:500;color:var(--gy);font-size:14px}
 summary .amt{font-size:20px;white-space:nowrap}summary::after{content:"＋";color:var(--md);font-size:18px}details[open] summary::after{content:"－"}
 details .in{padding:0 18px 18px;scroll-margin-top:70px}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{background:var(--bg);color:var(--dk);border-bottom:2px solid var(--dk);padding:11px 10px;font-size:13.5px;text-align:right;white-space:nowrap}th.l,td.l{text-align:left}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--bg);color:var(--dk);border-bottom:2px solid var(--dk);padding:11px 10px;font-size:14px;text-align:right;white-space:nowrap}th.l,td.l{text-align:left}
 td{padding:12px 10px;border-bottom:1px solid var(--lt);text-align:right;vertical-align:middle}
 tfoot td{font-weight:800;background:var(--bg);border-top:2px solid var(--dk)}tr.off td{color:#b5b0be}tr.off input[type=number]{color:#b5b0be}
 td input[type=number]{width:84px;text-align:right;font:inherit;border:1px solid var(--lt);border-radius:8px;padding:6px;background:#fff}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--dk);cursor:pointer;flex:none}
-.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;background:var(--md);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;color:#fff;background:var(--md);white-space:nowrap}
 .pill.gn{background:var(--gn)}.pill.am{background:var(--am)}.pill.rd{background:var(--rd)}.pill.gy{background:var(--gy)}
-.note{font-size:13.5px;color:var(--gy)}
+.note{font-size:14px;color:var(--gy)}
 .mx{display:grid;grid-template-columns:150px repeat(3,1fr);gap:8px;min-width:720px}
-.mx .h{background:var(--dk);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:14px}.mx .h small{display:block;font-weight:500;font-size:11.5px;color:#CFC3E6}
-.mx .rh{background:var(--md);color:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;font-weight:800}.mx .rh small{font-weight:500;font-size:11.5px;color:#E3DAF3}
-.mx .c{border-radius:10px;padding:10px 12px;border:1.5px solid}.mx .c .top{display:flex;justify-content:space-between;align-items:center}.mx .c .v{font-size:22px;font-weight:800}.mx .c p{font-size:13.5px;margin:6px 0 0;line-height:1.4}
+.mx .h{background:var(--dk);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:14px}.mx .h small{display:block;font-weight:500;font-size:14px;color:#CFC3E6}
+.mx .rh{background:var(--md);color:#fff;border-radius:10px;padding:10px;display:flex;flex-direction:column;justify-content:center;font-weight:800}.mx .rh small{font-weight:500;font-size:14px;color:#E3DAF3}
+.mx .c{border-radius:10px;padding:10px 12px;border:1.5px solid}.mx .c .top{display:flex;justify-content:space-between;align-items:center}.mx .c .v{font-size:24px;font-weight:800}.mx .c p{font-size:14px;margin:6px 0 0;line-height:1.4}
 .c.gn{background:var(--gnbg);border-color:var(--gn)}.c.gn .v{color:var(--gn)}.c.am{background:var(--ambg);border-color:var(--am)}.c.am .v{color:var(--am)}.c.rd{background:var(--rdbg);border-color:var(--rd)}.c.rd .v{color:var(--rd)}
-.pillar{border-top:5px solid var(--md)}.pillar .from{background:var(--rdbg);border-radius:10px;padding:10px 12px;font-size:14px}.pillar .from b{color:var(--rd);font-size:12px;display:block}
-.pillar .arrow{text-align:center;color:var(--md);font-weight:800;margin:4px 0}.pillar .to{display:block;text-decoration:none;background:var(--bg);border:1.5px solid var(--md);border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:.15s}.pillar .to:hover{background:var(--dk)}.pillar .to:hover *{color:#fff!important}.pillar .to .more{display:block;margin-top:6px;font-size:13px;font-weight:800;color:var(--md)}
-.pillar ol{margin:14px 0 0;padding-left:20px;font-size:15px;font-weight:700}.pillar li{margin-bottom:6px}
+.pillar{border-top:5px solid var(--md)}.pillar .from{background:var(--rdbg);border-radius:10px;padding:10px 12px;font-size:14px}.pillar .from b{color:var(--rd);font-size:14px;display:block}
+.pillar .arrow{text-align:center;color:var(--md);font-weight:800;margin:4px 0}.pillar .to{display:block;text-decoration:none;background:var(--bg);border:1.5px solid var(--md);border-radius:12px;padding:12px;text-align:center;cursor:pointer;transition:.15s}.pillar .to:hover{background:var(--dk)}.pillar .to:hover *{color:#fff!important}.pillar .to .more{display:block;margin-top:6px;font-size:14px;font-weight:800;color:var(--md)}
+.pillar ol{margin:14px 0 0;padding-left:20px;font-size:16px;font-weight:700}.pillar li{margin-bottom:6px}
 .funnel{display:grid;grid-template-columns:1fr auto 1.2fr auto 1.2fr;gap:10px;align-items:center}.funnel .f{border-radius:14px;padding:16px;text-align:center}
-.funnel .ar{text-align:center;font-size:12px;font-weight:800;color:var(--am)}.funnel .ar b{display:block;font-size:22px}
-.cols{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:10px}.cols div{flex:1;text-align:center;font-size:12px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
-.cols i{display:block;background:var(--md);border-radius:6px 6px 0 0}.cols b{font-size:13px}
-.team{border-left:5px solid var(--md)}.team .cnt{font-size:26px;font-weight:800;color:var(--dk)}
+.funnel .ar{text-align:center;font-size:14px;font-weight:800;color:var(--am)}.funnel .ar b{display:block;font-size:24px}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:10px}.cols div{flex:1;text-align:center;font-size:14px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cols i{display:block;background:var(--md);border-radius:6px 6px 0 0}.cols b{font-size:14px}
+.team{border-left:5px solid var(--md)}.team .cnt{font-size:28px;font-weight:800;color:var(--dk)}
 .orgtop{display:flex;flex-direction:column;align-items:center;gap:0}.orgtop .box{background:var(--dk);color:#fff;border-radius:14px;padding:12px 28px;text-align:center;font-weight:800}
 .orgtop .ln{width:2px;height:18px;background:var(--lv)}
 .seg{display:inline-flex;background:#fff;border:1px solid var(--lt);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:800;color:var(--gy);cursor:pointer;min-height:38px}.seg button.on{background:var(--dk);color:#fff}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .btn{border:1px solid var(--md);background:#fff;color:var(--dk);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:38px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.kpi{background:#fff;border:1px solid var(--lt);border-radius:14px;padding:12px}
-.kpi .d{font-size:12px;color:var(--gy)}.kpi.op{background:var(--dk);border-color:var(--dk);color:#fff}.kpi.op .lab,.kpi.op .d{color:#CFC3E6}.kpi.op.neg{background:var(--rd);border-color:var(--rd);color:#fff}.kpi.op.neg .lab,.kpi.op.neg .d{color:#F7D5D0}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.kpi{display:block;text-decoration:none;text-align:center;background:#fff;border:1px solid var(--lt);border-radius:14px;padding:16px 10px;transition:.15s}.kpi:hover{border-color:var(--md);transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,48,107,.14)}.kpi .num{color:var(--dk)}.kpi.op .num{color:#fff}.kpi .go{display:block;margin-top:6px;font-size:14px;font-weight:800;color:var(--md)}.kpi.op .go{color:#fff}
+.kpi .d{font-size:14px;color:var(--gy)}.kpi.op{background:var(--dk);border-color:var(--dk);color:#fff}.kpi.op .lab,.kpi.op .d{color:#CFC3E6}.kpi.op.neg{background:var(--rd);border-color:var(--rd);color:#fff}.kpi.op.neg .lab,.kpi.op.neg .d{color:#F7D5D0}
 .bar{background:#fff;border-bottom:1px solid var(--lt);box-shadow:0 4px 12px rgba(67,48,107,.08);color:var(--bk)}
 .bar .in{max-width:1120px;margin:0 auto;padding:9px 20px;display:flex;gap:26px;align-items:center}
-.bar .i{line-height:1.25}.bar .i .l{font-size:12px;color:var(--gy);font-weight:700;white-space:nowrap}.bar .i .v{font-size:19px;font-weight:800;color:var(--dk);white-space:nowrap}.bar .i .v.neg{color:var(--rd)}.bar .i .v.pos{color:var(--gn)}
+.bar .i{line-height:1.25}.bar .i .l{font-size:14px;color:var(--gy);font-weight:700;white-space:nowrap}.bar .i .v{font-size:18px;font-weight:800;color:var(--dk);white-space:nowrap}.bar .i .v.neg{color:var(--rd)}.bar .i .v.pos{color:var(--gn)}
 .bar .i.key{background:var(--bg);border-radius:10px;padding:5px 12px}
-.bar a{margin-left:auto;white-space:nowrap}
+.bar a{white-space:nowrap}
 .story{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .story a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--lt);border-radius:var(--r);padding:16px;text-decoration:none;transition:.15s}
 .story a:hover{border-color:var(--md);transform:translateY(-2px);box-shadow:0 8px 20px rgba(67,48,107,.14)}
-.story .k{font-size:12px;font-weight:800;color:var(--md)}.story .t{font-size:20px;font-weight:800;color:var(--dk)}.story .m{margin-top:auto;padding-top:10px;font-size:13px;font-weight:800;color:var(--md)}
+.story .k{font-size:14px;font-weight:800;color:var(--md)}.story .t{font-size:20px;font-weight:800;color:var(--dk)}.story .m{margin-top:auto;padding-top:10px;font-size:14px;font-weight:800;color:var(--md)}
 .grid>*,.eq>*,.hero>*{min-width:0}.cols div{min-width:0}.tbl>table{min-width:640px}
 svg text{font-family:inherit}
+/* v3: 가운데 정렬과 머리 부분 */
+body{background:linear-gradient(#E9E1F5 0,var(--bg) 360px) no-repeat var(--bg)}
+.hin{justify-content:center}nav{flex:0 1 auto}
+.eyebrow{display:table;margin:14px auto 14px;background:var(--dk);color:#fff;padding:5px 16px;border-radius:999px;letter-spacing:.04em}
+h1{text-align:center;max-width:900px;margin:0 auto 14px;letter-spacing:-.02em}.lead{text-align:center;margin:0 auto 30px;max-width:760px}
+h2{justify-content:center;text-align:center}h3{text-align:center}.ctr{text-align:center}p.ctr{margin-left:auto;margin-right:auto;max-width:820px}
+.chips,.row{justify-content:center}.chips{margin:26px 0 8px}.legend{justify-content:center}.callout{text-align:center}
+.card>.sub,.card>p.note,.card>.lab,.card>.big,.pillar>.sub{text-align:center}.card>.lab{display:block}
+.story a{text-align:center;align-items:center}.story .k{min-height:3em;display:flex;align-items:center}
+.ctl{margin:0 0 22px}.ctl .row{margin-bottom:6px}
+.mxin{text-align:center;margin-bottom:14px;background:var(--bg)}.mxin label{font-weight:700;white-space:nowrap}.mxin input{width:86px;text-align:right;font:inherit;font-weight:800;border:1px solid var(--md);border-radius:8px;padding:6px 8px;margin:0 4px}
+.bar .in{justify-content:center}.bar a{margin-left:0}
+summary .tt{text-align:left}
 @media(max-width:900px){
  .g3,.g4,.g5,.story{grid-template-columns:1fr 1fr}.hero,.g2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}
  .flow{grid-template-columns:1fr;gap:30px}.step{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;column-gap:10px}.step p{grid-column:1/-1}.step .v{grid-row:1;grid-column:2}.step a{justify-self:start}
@@ -108,16 +121,16 @@ svg text{font-family:inherit}
  .funnel{grid-template-columns:1fr}.funnel .ar b{display:inline}
 }
 @media(max-width:640px){
- body{font-size:16px}.lead{font-size:17px}h2{font-size:20px;margin-top:36px}[id]{scroll-margin-top:130px}.brand small{display:none}.hin{gap:10px;padding:8px 10px}main{padding:18px 14px 60px}
+ body{font-size:16px}.lead{font-size:16px}h2{font-size:20px;margin-top:36px}[id]{scroll-margin-top:130px}.brand small{display:none}.hin{gap:10px;padding:8px 10px}main{padding:18px 14px 60px}
  .g3,.g4,.g5,.story{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.card{padding:14px}
  .lst,.lst tbody,.lst tfoot{display:block}.lst thead{display:none}
  .lst tr{display:grid;grid-template-columns:34px 1fr 1fr 1fr;gap:6px 10px;padding:14px 2px;border-bottom:1px solid var(--lt);align-items:end}
  .lst td{border:0;padding:0;text-align:left;min-width:0;background:none}.lst td:first-child{grid-row:1/3;align-self:start}
- .lst td.nm,.lst td.meta{grid-column:2/-1}.lst td.meta{font-size:13px;color:var(--gy)}.lst td[data-l]{grid-column:auto}.lst td[data-l]:nth-of-type(4){grid-column:2}
- .lst td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--gy);font-weight:700}.lst td input[type=number]{width:100%;font-size:16px}
+ .lst td.nm,.lst td.meta{grid-column:2/-1}.lst td.meta{font-size:14px;color:var(--gy)}.lst td[data-l]{grid-column:auto}.lst td[data-l]:nth-of-type(4){grid-column:2}
+ .lst td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--gy);font-weight:700}.lst td input[type=number]{width:100%;font-size:16px}
  .lst td.cm{font-size:16px;padding-bottom:6px}.lst tfoot tr{background:var(--bg);padding:12px 8px;border-radius:10px;border:0;margin-top:8px}.lst tfoot td{border:0;font-size:16px}
  .bar .in{gap:14px;padding:7px 12px;overflow-x:auto}.bar .i.opt{display:none}.bar .i .v{font-size:16px}.bar a{display:none}
- .hb{grid-template-columns:1fr auto}.hb .track{grid-column:1/-1;order:3}.cols{gap:3px}.cols div{font-size:10.5px}.cols b{font-size:10.5px}.eq .o{flex:0 0 100%;justify-content:center;font-size:18px}.eq .b{flex:1 1 100%}.mx .c .v{font-size:19px}
+ .hb{grid-template-columns:1fr auto}.hb .track{grid-column:1/-1;order:3}.cols{gap:3px}.cols div{font-size:14px}.cols b{font-size:14px}.eq .o{flex:0 0 100%;justify-content:center;font-size:18px}.eq .b{flex:1 1 100%}.mx .c .v{font-size:18px}
 }
 @media print{header,.bar{display:none}details{break-inside:avoid}}
 </style></head><body>
@@ -162,14 +175,14 @@ const LOW8=[['하나은행 비대면','17개월',44.8,59,13.5,10.5],['새마을�
 const BENCH=[[1.3,.5],[.9,.3],[8.3,2.3],[7.3,4.6],[8.9,2.6],[4.5,1.2],[4.9,1.0],[3.9,.5],[1.8,.2],[1.6,.4],[2.0,0],[6.0,0]];
 const MX={rows:[[1200,'1,200만원 이상','컨설팅 · PI · AX 구축'],[1000,'1,000만원','견적 평단가 기준'],[900,'900만원','주관사 요구 등으로 낮아진 건'],[800,'800만원 이하','단순 운영 · 유지보수']],
  cols:[[0.3,'정직원 중심','외주 MM 25% 이하 · 컨설팅'],[1.6,'혼합 (기준형)','정직원 1 : 외주 1.6 · 구축'],[4.0,'외주 중심','외주 MM 80% 이상 · 운영 · 대형']],
- tx:{'1200,0':'초과 투입이 없으면 1,350만원. 비상주 동시 수행 건 우선','1200,1':'가장 먼저 영업할 유형','1200,2':'외주비가 계약금액의 50%를 넘으면 본부장 승인',
- '1000,0':'1.5건 동시 수행이 가능한 건만','1000,1':'외주 단가 700만원을 계약 전에 확정','1000,2':'외주를 관리할 PM을 정직원으로 확보',
- '900,0':'고정비 미회수. 후속 사업이 확정된 건만 사유 보고','900,1':'외주 단가 600만원 이하이거나 벤치 인력을 투입하는 건','900,2':'평단가는 낮아도 규모가 큰 운영 · 대형 건',
+ tx:{'1200,0':'초과 투입이 없을 때만 수주. 비상주 동시 수행 건 우선','1200,1':'가장 먼저 영업할 유형','1200,2':'외주비가 계약금액의 50%를 넘으면 본부장 승인',
+ '1000,0':'1.5건 동시 수행이 가능한 건만','1000,1':'외주 단가를 계약 전에 확정','1000,2':'외주를 관리할 PM을 정직원으로 확보',
+ '900,0':'고정비 미회수. 후속 사업이 확정된 건만 사유 보고','900,1':'외주 단가를 낮추거나 벤치 인력을 투입하는 건','900,2':'평단가는 낮아도 규모가 큰 운영 · 대형 건',
  '800,0':'외주를 늘려도 필요 수준에 미달','800,1':'외주를 늘려도 필요 수준에 미달','800,2':'벤치 해소용 3개월 이하 건만 예외'}};
 const TEAMS=[['IBK 리빌딩팀',7,'구축','IBK 디지털뱅킹 리빌딩','~2027년 7월'],['우리은행 PB AI팀',12,'구축 · AX','우리은행 PB AI 에이전트','~2027년 9월'],['KB 헬스케어팀',5,'구축','KB 헬스케어 플랫폼','~2027년 12월'],
  ['보험 · 금융팀',6,'구축 · 제안','보험 3명: DB 보장분석 등 / 금융 3명: PI · 컨설팅 제안',''],['커머스 · 운영팀',5,'운영 · 구축','롯데면세점 운영 · 이마트24 · 소액 구축','']];
 /* ===== 상태와 계산 ===== */
-const KEY='plan2027-v2';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.bon=st.bon||'all';st.w=!!st.w;
+const KEY='plan2027-v2';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.bon=st.bon||'all';st.w=!!st.w;const MX0={out:700,over:11,tgt:4.0};st.mx=Object.assign({},MX0,st.mx||{});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const f1=v=>(Math.round(v*10)/10).toFixed(1),f2=v=>(Math.round(v*100)/100).toFixed(2),sg=v=>(v>=0?'+':'')+f1(v),cm=n=>Math.round(n).toLocaleString('ko-KR');
 const isOn=i=>(i.id in st.on)?st.on[i.id]:!!i.on,rv=i=>(i.id in st.rev)?st.rev[i.id]:i.rev,ou=i=>(i.id in st.out)?st.out[i.id]:i.out;
@@ -181,25 +194,21 @@ function calc(bon){const r={rev:0,outCon:0,outSal:0,con:0,sal:0,add:0,m:Array.fr
  r.fix=bon==='all'?FIX['2']+FIX['3']:FIX[bon];r.lab=bon==='all'?LAB['2']+LAB['3']:LAB[bon];r.dir=r.fix-r.lab;r.target=bon==='all'?4.0:TGT[bon];
  r.out=r.outCon+r.outSal;r.cm=r.rev-r.out;r.op=r.cm-r.fix;return r}
 /* ===== 공통 조각 ===== */
-const PAGES=[['home','한눈에'],['settle','결산'],['diag','진단'],['goal','목표'],['strat','전략'],['org','조직'],['|'],['sim','손익 추이'],['projects','프로젝트 리스트'],['sales','영업 리스트']];
+const PAGES=[['home','요약'],['settle','결산'],['diag','진단'],['goal','목표'],['strat','전략'],['org','조직'],['|'],['sim','손익 추이'],['projects','프로젝트 리스트'],['sales','영업 리스트']];
 function nav(cur){const n=document.getElementById('nav');n.innerHTML=PAGES.map(p=>p[0]==='|'?'<span class="sep"></span>':`<a href="#${p[0]}" class="${p[0]===cur?'on':''}" ${p[0]===cur?'aria-current="page"':''}>${p[1]}</a>`).join('');const a=n.querySelector('.on');if(a)a.scrollIntoView({block:'nearest',inline:'center'})}
 const hb=(n,v,max,lab,col)=>`<div class="hb"><span class="n">${n}</span><span class="track"><span class="fill" style="width:${Math.max(1,v/max*100)}%;background:${col||'var(--md)'}"></span></span><span class="v">${lab}</span></div>`;
 const dv=(n,v,max,lab)=>`<div class="div"><span class="n">${n}</span><span class="l">${v<0?`<b class="neg">${lab}</b><i style="width:${-v/max*70}%"></i>`:''}</span><span class="r">${v>=0?`<i style="width:${v/max*70}%"></i><b class="pos">${lab}</b>`:''}</span></div>`;
 const seg=()=>`<div class="seg" role="group" aria-label="본부 선택">${[['all','합산'],['2','2본부'],['3','3본부']].map(b=>`<button data-bon="${b[0]}" class="${st.bon===b[0]?'on':''}">${b[1]}</button>`).join('')}</div>`;
-function kpis(r){return `<div class="kpis">
-<div class="kpi"><div class="lab">매출</div><div class="num pur">${f1(r.rev)}<small>억원</small></div><div class="d">계약 ${f1(r.con)} · 영업 ${f1(r.sal)} · 추가 ${f1(r.add)}</div></div>
-<div class="kpi"><div class="lab">외주비 · 계약분</div><div class="num pur">${f1(r.outCon)}<small>억원</small></div><div class="d">이미 계약된 건</div></div>
-<div class="kpi"><div class="lab">외주비 · 영업분</div><div class="num pur">${f1(r.outSal)}<small>억원</small></div><div class="d">영업 리스트 + 추가 수주</div></div>
-<div class="kpi"><div class="lab">내부인건비</div><div class="num pur">${f1(r.lab)}<small>억원</small></div><div class="d">고정</div></div>
-<div class="kpi"><div class="lab">직접비 · 간접비</div><div class="num pur">${f1(r.dir)}<small>억원</small></div><div class="d">고정</div></div>
-<div class="kpi op ${r.op<0?'neg':''}"><div class="lab">영업이익</div><div class="num">${sg(r.op)}<small>억원</small></div><div class="d">목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원</div></div></div>`}
+function kpis(r){const k=(h,cls,l,v,d)=>`<a class="kpi ${cls}" href="#${h}"><div class="lab">${l}</div><div class="num">${v}<small>억원</small></div><div class="d">${d}</div><span class="go">보기 →</span></a>`;return `<div class="kpis">
+${k('projects','','매출',f1(r.rev),`계약 ${f1(r.con)} · 영업 ${f1(r.sal)} · 추가 ${f1(r.add)}`)}${k('projects','','외주비 · 계약분',f1(r.outCon),'이미 계약된 건')}${k('sales','','외주비 · 영업분',f1(r.outSal),'영업 리스트 + 추가 수주')}
+${k('org','','내부인건비',f1(r.lab),'인력 51명 기준')}${k('goal','','직접비 · 간접비',f1(r.dir),'경영전략실 배분 기준')}${k('sim','op '+(r.op<0?'neg':''),'영업이익',sg(r.op),`목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원`)}</div>`}
 /* ===== 한눈에 ===== */
 function vHome(){const r=calc('all');const S=[['settle','결산','2026년에 무엇이 문제였나','-1.2억원','neg','목표 13.5억원에 14.7억원 미달'],['diag','진단','왜 손해가 났는가','-22만원','neg','정직원 한 사람이 한 달에 모자란 돈'],
  ['goal','목표','2027년에 얼마를 남기는가','+4.0억원','pos','매출 114.3억원 · 본부별 2.0억원'],['strat','전략','어떻게 이익을 낼 것인가','3배수','pur','영업 리스트 17건 · 약 136억원 확보'],['org','조직','누가 어떻게 움직이는가','5개 팀','pur','2 · 3본부 통합 · 51명']];
  return `<div class="eyebrow">컨버전스 2 · 3본부</div><h1>2026년은 1.2억원 손실, 2027년은 4.0억원 이익을 목표로 합니다</h1>
 <p class="lead">다섯 화면을 순서대로 보시면 됩니다. 각 화면 안에서 근거를 펼쳐 볼 수 있습니다.</p>
-<div class="story">${S.map((s,i)=>`<a href="#${s[0]}"><span class="k">${i+1}. ${s[2]}</span><span class="t">${s[1]}</span><span class="big ${s[4]}" style="font-size:34px;margin:10px 0 4px">${s[3]}</span><span class="sub">${s[5]}</span><span class="m">자세히 보기 →</span></a>`).join('')}</div>
-<h2>지금 체크된 건 기준 2027년 손익</h2>${kpis(r)}
+<div class="story">${S.map((s,i)=>`<a href="#${s[0]}"><span class="k">${i+1}. ${s[2]}</span><span class="t">${s[1]}</span><span class="big ${s[4]}" style="font-size:36px;margin:10px 0 4px">${s[3]}</span><span class="sub">${s[5]}</span><span class="m">자세히 보기 →</span></a>`).join('')}</div>
+<h2>2027년 예상 손익</h2><p class="sub ctr">프로젝트 리스트와 영업 리스트에서 선택한 건을 모두 더한 값입니다. 박스를 누르면 해당 화면으로 갑니다.</p>${kpis(r)}
 <div class="card" style="margin-top:16px"><h3>월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}</div>
 <div class="chips"><a class="chip go" href="#sim">손익 추이</a><a class="chip" href="#projects">프로젝트 리스트</a><a class="chip" href="#sales">영업 리스트</a></div>`}
 /* ===== 결산 ===== */
@@ -275,7 +284,7 @@ function bonCard(b,nm){const r=calc(b),t=r.rev||1;return `<div class="card" styl
 ${hb('외주비 · 계약분',r.outCon,t,f1(r.outCon)+'억원','var(--am)')}${hb('외주비 · 영업분',r.outSal,t,f1(r.outSal)+'억원','#E8B93A')}${hb('내부인건비',r.lab,t,f1(r.lab)+'억원','var(--md)')}${hb('직접비 · 간접비',r.dir,t,f1(r.dir)+'억원','var(--gy)')}
 <div class="callout ${r.op<0?'red':r.op>=r.target?'gn':''}" style="display:flex;justify-content:space-between;align-items:center"><span>남는 돈 · 영업이익</span><span class="num ${r.op<0?'neg':'pur'}">${sg(r.op)}<small>억원</small></span></div></div>`}
 function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div><h1>2027년 목표는 매출 114.3억원, 영업이익 4.0억원입니다</h1>
-<p class="lead">2본부와 3본부가 2.0억원씩 맡습니다. 외주비는 이미 계약된 건과 앞으로 영업할 건으로 나누어 관리합니다. 아래 숫자는 리스트에서 체크한 건 기준으로 계산됩니다.</p>
+<p class="lead">2본부와 3본부가 2.0억원씩 맡습니다. 외주비는 이미 계약된 건과 앞으로 영업할 건으로 나누어 관리합니다. 아래 숫자는 리스트에서 선택한 건을 더해 계산합니다.</p>
 <div class="chips"><a class="chip go" href="#projects">프로젝트 리스트에서 고르기</a><a class="chip go" href="#sales">영업 리스트에서 고르기</a><a class="chip" href="#sim">월별 손익 추이</a></div>
 <div class="grid g3">${bonCard('2','2본부')}${bonCard('3','3본부')}${bonCard('all','2 · 3본부 합산')}</div>
 <div class="card" style="margin-top:14px"><h3>합산 손익의 흐름</h3><div class="eq">
@@ -286,14 +295,14 @@ function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div
 <div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div>
 <p class="note" style="margin-top:10px">인건비 배분 조정 3.9억원이 반영되면 영업이익은 ${sg(r.op+3.9)}억원입니다. 배분 조정은 경영전략실 협의 전입니다.</p></div>
 <div class="grid g4" style="margin-top:14px">${[['견적 평단가','1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
-<p class="note" style="margin-top:10px">본부 구분과 추가 수주의 본부별 몫, DB손보 CM의 외주비는 가정이며 확인이 필요합니다.</p>
+<p class="note ctr" style="margin-top:14px">본부 구분과 추가 수주의 본부별 몫, DB손보 CM의 외주비는 가정이며 확인이 필요합니다.</p>
 <div class="chips"><a class="chip go" href="#strat">다음: 어떻게 이익을 낼 것인가 →</a></div>`}
 /* ===== 전략 ===== */
 function vStrat(){const P=[['영업','영업 리스트를 3배수로','추가 수주 대상 영업 리스트가 없었음. 실주 51.3억원','17건','6월까지 영업 리스트 확보 · 약 136억원',['주 5회 고객 접촉, 월 3건 등재','기존 고객 후속 · 협력 채널 · AX 신규'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
  ['제안','이익이 남는 견적만','계획 이익률 15% 미만으로 4건 착수. 제안 승률 38%','20% 이상','견적의 계획 이익률 · 15% 미만은 불참',['수주 전략 매트릭스로 건별 판단','공수 검증 협의체 2회 (제안 전 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기'],
  ['수행','계약 MM 안에서 끝내기','정직원 MM이 계획보다 24% 많았음. 가동률 83.1%','11% 이내','초과 투입 · 수행 단가 900만원 · 가동률 90%',['수행 MM 매월 점검','변경계약 없는 추가 투입은 본부장 승인'],'data-open="sec3"','막는 장치 보기'],
  ['AX','단가는 지키고 MM은 줄이기','UX 단독 수요는 줄고 AX 구축 수요는 늘어남','1,000만원','견적 평단가 유지 · 수행 MM 절감',['외부망 · 비상주 건에 AX 에이전트 적용','반복 제작은 AX와 외주로 전환'],'data-open="sec4"','적용 방법 보기']];
- const cell=(rt,j)=>{const ex=rt/1.11,v=ex+MX.cols[j][0]*(ex-700);const k=v>=1224?['gn','수주']:v>=1140?['am','조건부']:['rd','불참'];return `<div class="c ${k[0]}"><div class="top"><span class="pill ${k[0]}">${k[1]}</span><span class="v">${cm(v)}<small style="font-size:12px">만원</small></span></div><p>${MX.tx[rt+','+j]}</p></div>`};
+ const M=st.mx,need=(53.9+M.tgt)/473*10000,cond=53.9/473*10000;const cell=(rt,j)=>{const ex=rt/(1+M.over/100),v=ex+MX.cols[j][0]*(ex-M.out);const k=v>=need?['gn','수주']:v>=cond?['am','조건부']:['rd','불참'];return `<div class="c ${k[0]}"><div class="top"><span class="pill ${k[0]}">${k[1]}</span><span class="v">${cm(v)}<small style="font-size:14px">만원</small></span></div><p>${MX.tx[rt+','+j]}</p></div>`};
  const cum=[3,6,9,12,15,17];
  return `<div class="eyebrow">4. 전략</div><h1>이익을 내는 방법은 네 가지입니다</h1>
 <p class="lead">영업 리스트를 3배수로 확보하고, 계획 이익률 20% 이상으로 견적하고, 초과 투입을 11% 이내로 막고, AX로 단가를 지키면서 투입을 줄입니다.</p>
@@ -302,8 +311,8 @@ function vStrat(){const P=[['영업','영업 리스트를 3배수로','추가 �
 <div class="grid g4" style="margin-top:14px">${P.map(p=>`<div class="card pillar"><h3 style="font-size:18px;margin-bottom:2px">${p[0]}</h3><p class="sub">${p[1]}</p><div class="from"><b>2026년</b>${p[2]}</div><div class="arrow">▼</div><a class="to" ${p[6]}><div class="num pur">${p[3]}</div><div class="sub">${p[4]}</div><span class="more">${p[7]} →</span></a><ol>${p[5].map(a=>`<li>${a}</li>`).join('')}</ol></div>`).join('')}</div>
 <h2 id="sec1"><span class="no">1</span>영업 · 영업 리스트 확보 계획 (안)</h2>
 <div class="card"><div class="funnel"><div class="f" style="background:var(--lt)"><div class="lab">고객 접촉</div><div class="num pur">120회</div><div class="sub">주 5회 × 24주</div></div><div class="ar"><b>→</b>7회당 1건 (가정)</div>
-<div class="f" style="background:var(--md);color:#fff"><div class="lab" style="color:#E3DAF3">영업 리스트 등재</div><div class="num">17건 · 136억원</div><div style="font-size:13px">월 3건 · 추가 수주의 3배수</div><a href="#sales" data-goopen="pipe" style="display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:13.5px">지금까지 등재된 건 보기 →</a></div><div class="ar"><b>→</b>3건 중 1건 수주</div>
-<div class="f" style="background:var(--dk);color:#fff"><div class="lab" style="color:#CFC3E6">추가 수주</div><div class="num">5건 · 45.2억원</div><div style="font-size:13px">구축 4건 + 운영 1건</div></div></div></div>
+<div class="f" style="background:var(--md);color:#fff"><div class="lab" style="color:#E3DAF3">영업 리스트 등재</div><div class="num">17건 · 136억원</div><div style="font-size:14px">월 3건 · 추가 수주의 3배수</div><a href="#sales" data-goopen="pipe" style="display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:14px">지금까지 등재된 건 보기 →</a></div><div class="ar"><b>→</b>3건 중 1건 수주</div>
+<div class="f" style="background:var(--dk);color:#fff"><div class="lab" style="color:#CFC3E6">추가 수주</div><div class="num">5건 · 45.2억원</div><div style="font-size:14px">구축 4건 + 운영 1건</div></div></div></div>
 <div class="grid g3" style="margin-top:14px">
 <div class="card"><h3>누가 주 몇 회 만나는가</h3>${[['영업대표 2명','주 3회','신규 고객 · 협력 채널'],['본부장','주 1회','기존 고객 임원'],['팀장 5명','주 1회','수행 고객의 후속 건 (돌아가며)'],['사업관리 2명','매주','영업 리스트 갱신 · 견적 검증']].map(w=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><b style="flex:0 0 96px">${w[0]}</b><span class="pill">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('')}</div>
 <div class="card"><h3>어디서 17건을 만드는가</h3>${hb('기존 고객 후속',7,7,'7건','var(--dk)')}${hb('협력 채널',4,7,'4건')}${hb('AX 구축 신규',4,7,'4건')}${hb('실주 고객 재접촉',2,7,'2건','var(--lv)')}</div>
@@ -313,10 +322,11 @@ function vStrat(){const P=[['영업','영업 리스트를 3배수로','추가 �
 <tr><td class="l"><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">90%</span></td></tr><tr><td class="l"><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">90%</span></td></tr></tbody></table></div>
 <p class="note" style="margin-top:8px">금액을 잡은 3건은 약 9.9억원으로 목표 136억원의 7%입니다. <a href="#sales">영업 리스트</a>에서 체크하면 손익에 반영됩니다.</p></div>
 <h2 id="sec2"><span class="no">2</span>제안 · 수주 전략 매트릭스</h2>
-<p class="sub">칸의 숫자는 그 조건에서 정직원 한 사람이 한 달에 남기는 공헌이익입니다. 1,224만원 이상이면 수주, 1,140만원 이상이면 조건부, 그 아래는 불참입니다. 평단가가 낮아도 외주 비율이 높고 규모가 크면 수주할 수 있습니다.</p>
+<p class="sub ctr">칸의 숫자는 그 조건에서 정직원 한 사람이 한 달에 남기는 공헌이익입니다. ${cm(need)}만원 이상이면 수주, ${cm(cond)}만원 이상이면 조건부, 그 아래는 불참입니다. 평단가가 낮아도 외주 비율이 높고 규모가 크면 수주할 수 있습니다.</p>
+<div class="card mxin"><b>기준 숫자를 바꾸면 아래 칸이 다시 계산됩니다</b><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준 숫자를 원래대로</button></div></div>
 <div class="card tbl"><div class="mx"><div class="h" style="background:var(--bg);color:var(--gy)">견적 평단가 ↓<small style="color:var(--gy)">수행 구조 →</small></div>${MX.cols.map(c=>`<div class="h">${c[1]}<small>${c[2]}</small></div>`).join('')}
 ${MX.rows.map(rw=>`<div class="rh">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(rw[0],j)).join('')}`).join('')}</div>
-<p class="note" style="margin-top:10px">수행 단가 = 견적 평단가 ÷ 1.11 (초과 투입 11%). 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 700만원). 예외: 벤치 인력이 있을 때 3개월 이하 건은 한시 수주. 개발 턴키가 포함되면 견적 평단가 1,114만원 이상.</p></div>
+<p class="note ctr" style="margin-top:12px">수행 단가 = 견적 평단가 ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%). 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 ${cm(M.out)}만원). 수주 기준 ${cm(need)}만원 = (고정비 53.9억원 + 목표 영업이익 ${f1(M.tgt)}억원) ÷ 정직원 473MM. 예외: 벤치 인력이 있을 때 3개월 이하 건은 한시 수주.</p></div>
 <h2 id="sec3"><span class="no">3</span>수행 · 초과 투입을 막는 장치</h2>
 <div class="grid g3">${[['수행 MM 매월 점검','계약 MM의 100% → 95% → 90%로 단계적으로 줄임'],['추가 투입은 승인제','변경계약 없는 추가 투입은 본부장 승인'],['비상주 동시 수행','비상주 인력은 1.5건을 동시에 수행']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
 <h2 id="sec4"><span class="no">4</span>AX · 단가는 지키고 투입은 줄이기</h2>
@@ -329,25 +339,26 @@ function vOrg(){return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부를 
 <div class="card" style="text-align:center"><div class="lab">가동</div><div class="big pos">46<small>명</small></div><div class="sub">기획 23 · 디자인 13 · 퍼블리싱 6 · PM 4</div></div>
 <div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">5<small>명</small></div><div class="sub">본부장 2 · 영업대표 1 · 신규 PMO 2</div></div></div>
 <h2>조직도 (개편안)</h2>
-<div class="card"><div class="orgtop"><div class="box">본부장<div style="font-weight:500;font-size:13px;color:#CFC3E6">컨버전스 2 · 3본부 통합</div></div><div class="ln"></div>
+<div class="card"><div class="orgtop"><div class="box">본부장<div style="font-weight:500;font-size:14px;color:#CFC3E6">컨버전스 2 · 3본부 통합</div></div><div class="ln"></div>
 <div class="grid g2" style="width:100%;max-width:640px"><div class="card" style="text-align:center;background:var(--bg)"><b>영업대표 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="card" style="text-align:center;background:var(--bg)"><b>사업관리 2명</b><div class="sub">투입 · 손익 검증 (외주 관리 병행)</div></div></div><div class="ln"></div></div>
-<div class="grid g5">${TEAMS.map(t=>`<div class="card team"><h3 style="margin-bottom:2px">${t[0]}</h3><div class="cnt">${t[1]}<small style="font-size:13px">명</small></div><span class="pill">${t[2]}</span><p style="font-size:13.5px;margin:8px 0 0">${t[3]}</p>${t[4]?`<div class="note">${t[4]}</div>`:''}</div>`).join('')}</div>
+<div class="grid g5">${TEAMS.map(t=>`<div class="card team"><h3 style="margin-bottom:2px">${t[0]}</h3><div class="cnt">${t[1]}<small style="font-size:14px">명</small></div><span class="pill">${t[2]}</span><p style="font-size:14px;margin:8px 0 0">${t[3]}</p>${t[4]?`<div class="note">${t[4]}</div>`:''}</div>`).join('')}</div>
 <div class="stack" style="margin-top:14px"><div style="flex:24;background:var(--dk)">구축 3팀 24</div><div style="flex:6;background:var(--md)">보험 · 금융 6</div><div style="flex:5;background:var(--lv);color:var(--dk)">커머스 5</div><div style="flex:9;background:var(--am)">벤치 9</div></div>
 <p class="note">팀 44명 기준. 스태프 4명과 휴직 2명은 팀 정원 밖입니다.</p></div>
 <div class="grid g2" style="margin-top:14px"><div class="card"><h3>공수 검증 협의체가 보는 세 가지</h3>${[['입찰 · 제안 심사','수주 전'],['투입 인력 계획','수주 전'],['실행계획 심사','착수']].map((a,i)=>`<div class="row" style="margin:8px 0"><span class="pill">${i+1}</span><b>${a[0]}</b><span class="sub">${a[1]}</span></div>`).join('')}<p class="note">팀장 · PM과 월 1회, 안건이 생길 때마다 협의하고 본부장이 결정합니다.</p></div>
-<div class="card"><h3>팀 정원은 계약 매출로 정합니다</h3><div class="eq"><div class="b"><div class="lab">월 계약매출</div></div><div class="o">÷</div><div class="b"><div class="num pur" style="font-size:22px">1,000만원</div></div><div class="o">＝</div><div class="b dk"><div class="lab">팀 정원</div></div></div>
+<div class="card"><h3>팀 정원은 계약 매출로 정합니다</h3><div class="eq"><div class="b"><div class="lab">월 계약매출</div></div><div class="o">÷</div><div class="b"><div class="num pur" style="font-size:24px">1,000만원</div></div><div class="o">＝</div><div class="b dk"><div class="lab">팀 정원</div></div></div>
 <div class="callout">정원을 넘는 인원은 본부장이 다음 투입처를 정합니다. 추가 수주는 3 · 5 · 7월에 점검하고, 투입처가 정해지지 않은 인원은 그 달에 타 본부 지원과 전배를 검토합니다.</div></div></div>`}
 /* ===== 손익 추이 ===== */
-function chart(r){const W=1100,H=380,L=44,R=14,T=34,B=48,pw=(W-L-R)/12,fm=r.fix/12;const ms=r.m.map(m=>({rev:m.rev,cost:m.out+fm,op:m.rev-m.out-fm}));let c=0;const cum=ms.map(m=>c+=m.op);
+function chart(r){const W=1100,H=460,L=50,R=14,T=40,B=62,pw=(W-L-R)/12,fm=r.fix/12;const ms=r.m.map(m=>({rev:m.rev,cost:m.out+fm,op:m.rev-m.out-fm}));let c=0;const cum=ms.map(m=>c+=m.op);
  const hi=Math.max(...ms.map(m=>Math.max(m.rev,m.cost)),...cum,1),lo=Math.min(0,...cum),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let g='';const stp=hi-lo>40?10:hi-lo>16?4:2;
- for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#6B6577':'#ece8f3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="#6B6577">${v}</text>`;
+ for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#6B6577':'#ece8f3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="16" fill="#6B6577">${v}</text>`;
  ms.forEach((m,i)=>{const x=L+i*pw,bw=pw*.3;g+=`<rect x="${x+pw*.16}" y="${y(m.rev)}" width="${bw}" height="${y(0)-y(m.rev)}" fill="#6A4C9C" rx="3"><title>${i+1}월 매출 ${f2(m.rev)}억원</title></rect><rect x="${x+pw*.16+bw+3}" y="${y(m.cost)}" width="${bw}" height="${y(0)-y(m.cost)}" fill="#B9A8D9" rx="3"><title>${i+1}월 비용 ${f2(m.cost)}억원</title></rect>
- <text x="${x+pw/2}" y="${H-B+20}" text-anchor="middle" font-size="14" font-weight="700">${i+1}월</text><text x="${x+pw/2}" y="${H-B+38}" text-anchor="middle" font-size="13" font-weight="700" fill="${m.op<0?'#C0392B':'#2E8B57'}">${sg(m.op)}</text>`});
- g+=`<polyline points="${cum.map((v,i)=>`${L+i*pw+pw/2},${y(v)}`).join(' ')}" fill="none" stroke="#2E8B57" stroke-width="3"/>`;
- cum.forEach((v,i)=>g+=`<circle cx="${L+i*pw+pw/2}" cy="${y(v)}" r="5" fill="${v<0?'#C0392B':'#2E8B57'}"/><text x="${L+i*pw+pw/2}" y="${y(v)-10}" text-anchor="middle" font-size="13" font-weight="800" fill="${v<0?'#C0392B':'#2E8B57'}">${sg(v)}</text>`);
- return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="min-width:680px;width:100%" role="img" aria-label="월별 매출, 비용, 누적 영업이익 그래프">${g}</svg></div><div class="legend"><span style="--c:var(--md)">매출</span><span style="--c:var(--lv)">비용 (외주비 + 인건비 + 직접 · 간접비)</span><span style="--c:var(--gn)">누적 영업이익 (선)</span></div>`}
-const ctl=()=>`<div class="row">${seg()}<label class="chip"><input type="checkbox" id="wchk" ${st.w?'checked':''}> 수주 확률만큼만 반영</label><button class="btn" id="reset">처음 값으로</button></div>`;
-function vSim(){const r=calc(st.bon);return `<div class="eyebrow">손익 추이</div><h1>체크한 건 기준 2027년 손익</h1><p class="lead">프로젝트 리스트와 영업 리스트에서 체크하거나 금액을 고치면 여기 숫자와 그래프가 바로 바뀝니다.</p>${ctl()}${kpis(r)}
+ <text x="${x+pw/2}" y="${H-B+26}" text-anchor="middle" font-size="18" font-weight="700">${i+1}월</text><text x="${x+pw/2}" y="${H-B+50}" text-anchor="middle" font-size="17" font-weight="700" fill="${m.op<0?'#C0392B':'#2E8B57'}">${sg(m.op)}</text>`});
+ g+=`<polyline points="${cum.map((v,i)=>`${L+i*pw+pw/2},${y(v)}`).join(' ')}" fill="none" stroke="#2E8B57" stroke-width="3.5"/>`;
+ cum.forEach((v,i)=>g+=`<circle cx="${L+i*pw+pw/2}" cy="${y(v)}" r="6" fill="${v<0?'#C0392B':'#2E8B57'}"/><text x="${L+i*pw+pw/2}" y="${y(v)-12}" text-anchor="middle" font-size="17" font-weight="800" fill="${v<0?'#C0392B':'#2E8B57'}">${sg(v)}</text>`);
+ return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="min-width:680px;width:100%" role="img" aria-label="월별 매출, 비용, 누적 영업이익 그래프">${g}</svg></div><div class="legend ctr"><span style="--c:var(--md)">매출</span><span style="--c:var(--lv)">비용 (외주비 + 인건비 + 직접 · 간접비)</span><span style="--c:var(--gn)">누적 영업이익 (선)</span></div>`}
+const ctl=()=>`<div class="ctl"><div class="row">${seg()}<label class="chip"><input type="checkbox" id="wchk" ${st.w?'checked':''}> 영업 건은 금액 × 수주 확률로 계산</label><button class="btn" id="reset">선택과 금액을 원래 계획으로 되돌리기</button></div>
+<p class="note ctr">${st.w?'지금은 영업 건의 매출과 외주비에 수주 확률을 곱해 계산합니다. 예: 9.38억원 × 60% = 5.63억원':'지금은 영업 건을 모두 수주한다고 보고 금액 전체를 더합니다. 위 항목을 켜면 금액에 수주 확률을 곱합니다. 예: 9.38억원 × 60% = 5.63억원'}</p></div>`;
+function vSim(){const r=calc(st.bon);return `<div class="eyebrow">손익 추이</div><h1>2027년 예상 손익과 월별 추이</h1><p class="lead">프로젝트 리스트와 영업 리스트에서 선택한 건을 모두 더한 값입니다. 리스트에서 선택을 바꾸거나 금액을 고치면 바로 다시 계산됩니다.</p>${ctl()}${kpis(r)}
 <div class="card" style="margin-top:14px"><h3>월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}
 <p class="note" style="margin-top:8px">월별 숫자는 착수월부터 종료월까지 매출을 똑같이 나눈 추정입니다. 종료월이 자료에 없는 영업 건은 12월 종료로 두었습니다. 인건비와 직접 · 간접비는 12개월로 나누었습니다. 월 아래 숫자는 그 달의 영업이익입니다.</p></div>
 <div class="chips"><a class="chip go" href="#projects">프로젝트 리스트에서 고르기</a><a class="chip go" href="#sales">영업 리스트에서 고르기</a></div>`}
@@ -357,7 +368,7 @@ function tbl(kinds,title,prob){const its=ITEMS.filter(i=>kinds.includes(i.kind))
  <td class="l meta">${i.bon}본부 · ${i.s===i.e?i.s+'월':i.s+'~'+i.e+'월'}${prob&&i.prob?` · <span class="pill ${i.prob>=90?'gn':i.prob>=60?'':'am'}">확률 ${i.prob}%</span>`:''}</td>
  <td data-l="매출 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-rev="${i.id}" value="${f2(rv(i))}" aria-label="${i.name} 매출"></td><td data-l="외주비 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-out="${i.id}" value="${f2(ou(i))}" aria-label="${i.name} 외주비"></td><td class="cm" data-l="공헌이익 (억원)"><b>${f2(rv(i)-ou(i))}</b></td></tr>`}).join('');
  return `<h2>${title}</h2><div class="card"><table class="lst"><thead><tr><th class="l">반영</th><th class="l">사업명</th><th class="l">본부 · 기간</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>공헌이익 (억원)</th></tr></thead><tbody>${rows}</tbody>
- <tfoot><tr><td></td><td class="l nm">체크한 건 합계</td><td class="meta"></td><td data-l="매출 (억원)">${f2(tr)}</td><td data-l="외주비 (억원)">${f2(to)}</td><td class="cm" data-l="공헌이익 (억원)">${f2(tr-to)}</td></tr></tfoot></table></div>`}
+ <tfoot><tr><td></td><td class="l nm">선택한 건 합계</td><td class="meta"></td><td data-l="매출 (억원)">${f2(tr)}</td><td data-l="외주비 (억원)">${f2(to)}</td><td class="cm" data-l="공헌이익 (억원)">${f2(tr-to)}</td></tr></tfoot></table></div>`}
 function vProj(){return `<div class="eyebrow">프로젝트 리스트</div><h1>계약이 끝난 프로젝트</h1><p class="lead">체크를 끄면 그 건이 빠진 손익이 아래 막대와 손익 추이에 바로 반영됩니다. 매출과 외주비는 직접 고칠 수 있습니다.</p>${ctl()}${tbl(['con'],'계약 완료 7건',false)}<div class="chips"><a class="chip go" href="#sales">영업 리스트 →</a><a class="chip" href="#sim">손익 추이</a></div>`}
 function pipe(){const n=ITEMS.filter(i=>i.kind==='new'),amt=n.reduce((a,i)=>a+rv(i),0);return `<h2 id="pipe">추가 수주용 영업 리스트 · 17건 확보 목표</h2>
 <div class="card"><div class="grid g3"><div><div class="lab">확보 목표 (6월까지)</div><div class="num pur">17건 · 136억원</div><div class="sub">추가 수주 45.2억원의 3배수</div></div><div><div class="lab">지금까지 등재</div><div class="num pur">${n.length}건 · ${f1(amt)}억원</div><div class="sub">금액은 추정 포함</div></div><div><div class="lab">남은 것</div><div class="num neg">${17-n.length}건 · ${f1(136-amt)}억원</div><div class="sub">월 3건씩 등재</div></div></div>
@@ -366,21 +377,22 @@ function pipe(){const n=ITEMS.filter(i=>i.kind==='new'),amt=n.reduce((a,i)=>a+rv
 <p class="note" style="margin-top:10px">등재된 건은 바로 아래 표에 있습니다. <a href="#strat" data-goopen="sec1">확보 계획 보기</a></p></div>`}
 function vSales(){return `<div class="eyebrow">영업 리스트</div><h1>수주할 것으로 보는 건만 체크해 보십시오</h1><p class="lead">체크하거나 금액을 고치면 매출, 비용, 영업이익이 바로 바뀝니다.</p>${ctl()}
 ${tbl(['sal'],'영업 리스트 10건',true)}${pipe()}${tbl(['new'],'추가 영업 리스트 (12/7 등재 · 기본은 미반영)',true)}${tbl(['add'],'추가 수주 목표 (대상 미정)',false)}
-<p class="note" style="margin-top:10px">추가 영업 리스트를 체크할 때는 그만큼 추가 수주 목표의 금액을 줄여야 이중으로 잡히지 않습니다. 본부 구분과 일부 외주비는 가정이며 확인이 필요합니다.</p><div class="chips"><a class="chip go" href="#sim">손익 추이 보기 →</a></div>`}
+<p class="note ctr" style="margin-top:14px">추가 영업 리스트를 선택할 때는 그만큼 추가 수주 목표의 금액을 줄여야 이중으로 잡히지 않습니다. 본부 구분과 일부 외주비는 가정이며 확인이 필요합니다.</p><div class="chips"><a class="chip go" href="#sim">손익 추이 보기 →</a></div>`}
 function bar(id){const b=document.getElementById('bar');const show=['goal','sim','projects','sales'].includes(id);b.style.display=show?'':'none';if(!show)return;const r=calc(st.bon),nm=st.bon==='all'?'2 · 3본부 합산':st.bon+'본부';
- b.innerHTML=`<div class="in"><div class="i"><div class="l">체크한 건 기준</div><div class="v" style="font-size:15px">${nm}${st.w?' · 확률 반영':''}</div></div><div class="i"><div class="l">매출</div><div class="v">${f1(r.rev)}억원</div></div><div class="i opt"><div class="l">외주비</div><div class="v">${f1(r.out)}억원</div></div><div class="i opt"><div class="l">인건비 · 직접 · 간접비</div><div class="v">${f1(r.fix)}억원</div></div>
+ b.innerHTML=`<div class="in"><div class="i"><div class="l">선택한 건 합계</div><div class="v" style="font-size:16px">${nm}${st.w?' · 확률 반영':''}</div></div><div class="i"><div class="l">매출</div><div class="v">${f1(r.rev)}억원</div></div><div class="i opt"><div class="l">외주비</div><div class="v">${f1(r.out)}억원</div></div><div class="i opt"><div class="l">인건비 · 직접 · 간접비</div><div class="v">${f1(r.fix)}억원</div></div>
  <div class="i key"><div class="l">영업이익</div><div class="v ${r.op<0?'neg':'pos'}">${sg(r.op)}억원</div></div><div class="i"><div class="l">목표 ${f1(r.target)}억원 대비</div><div class="v ${r.op-r.target<0?'neg':'pos'}">${sg(r.op-r.target)}억원</div></div>${id==='sim'?'':'<a class="chip go" href="#sim">월별 추이 보기</a>'}</div>`}
 const V={home:vHome,settle:vSettle,diag:vDiag,goal:vGoal,strat:vStrat,org:vOrg,sim:vSim,projects:vProj,sales:vSales};
 let pendOpen=null;
 function render(keep){let id=(location.hash||'#home').slice(1);if(!V[id])id='home';const y=window.scrollY;document.getElementById('app').innerHTML=V[id]();nav(id);bar(id);document.title=PAGES.find(p=>p[0]===id)[1]+' - 2027 사업계획';
  if(pendOpen){const d=document.getElementById(pendOpen);pendOpen=null;if(d){d.open=true;d.scrollIntoView();return}}
  window.scrollTo(0,keep?y:0)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-goopen],[data-bon],#reset');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-goopen],[data-bon],#reset,#mxreset');if(!t)return;
  if(t.dataset.open){const d=document.getElementById(t.dataset.open);d.open=true;d.scrollIntoView();return}
  if(t.dataset.goopen){pendOpen=t.dataset.goopen;return}
  if(t.dataset.bon){st.bon=t.dataset.bon;save();render(true);return}
- if(t.id==='reset'){st={on:{},rev:{},out:{},bon:st.bon,w:false};save();render(true)}});
+ if(t.id==='reset'){st={on:{},rev:{},out:{},bon:st.bon,w:false,mx:st.mx};save();render(true);return}
+ if(t.id==='mxreset'){st.mx=Object.assign({},MX0);save();render(true)}});
 document.addEventListener('change',e=>{const t=e.target,n=()=>Math.max(0,parseFloat(t.value)||0);
- if(t.dataset.on)st.on[t.dataset.on]=t.checked;else if(t.dataset.rev)st.rev[t.dataset.rev]=n();else if(t.dataset.out)st.out[t.dataset.out]=n();else if(t.id==='wchk')st.w=t.checked;else return;save();render(true)});
+ if(t.dataset.on)st.on[t.dataset.on]=t.checked;else if(t.dataset.rev)st.rev[t.dataset.rev]=n();else if(t.dataset.out)st.out[t.dataset.out]=n();else if(t.id==='wchk')st.w=t.checked;else if(t.dataset.mx)st.mx[t.dataset.mx]=n();else return;save();render(true)});
 window.addEventListener('hashchange',()=>render(false));render(false);
 </script></body></html>
