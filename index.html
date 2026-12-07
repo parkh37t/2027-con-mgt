@@ -166,7 +166,8 @@ const ITEMS=[
  {kind:'new',id:'n1',name:'부산은행 AX',bon:'3',rev:9.2,out:4.77,s:3,e:12,tier:1,note:'12/7 등재 · 금액 추정 (우리은행 PB AI의 1/2) · 외주비 가정 (52%)',on:1},
  {kind:'new',id:'n2',name:'농협상호금융',bon:'3',rev:0.5,out:0.26,s:1,e:12,tier:1,note:'12/7 등재 · 금액 추정 (5MM 이상) · 외주비 가정 (52%)',on:1},
  {kind:'new',id:'n3',name:'IBK 컨설팅',bon:'2',rev:0,out:0,s:2,e:12,tier:1,note:'12/7 등재 · 5~10MM · 금액 협의 전 (직접 입력)',on:1},
- {kind:'new',id:'n4',name:'IM뱅크 디자인 · 퍼블리싱',bon:'2',rev:0.2,out:0.10,s:2,e:12,tier:1,note:'12/7 등재 · 금액 추정 (2MM) · 외주비 가정 (52%)',on:1}];
+ {kind:'new',id:'n4',name:'IM뱅크 디자인 · 퍼블리싱',bon:'2',rev:0.2,out:0.10,s:2,e:12,tier:1,note:'12/7 등재 · 금액 추정 (2MM) · 외주비 가정 (52%)',on:1},
+ {kind:'new',id:'n5',name:'우리은행 영상제작',bon:'3',rev:0.27,out:0.20,s:1,e:12,tier:1,note:'12/7 등재 · 부가세 별도 2,700만원 · 외주 약 2,000만원 (매입 턴키) · 기간 미정',on:1}];
 const FIX={'2':27.65,'3':26.25},LAB={'2':21.1,'3':19.6},TGT={'2':2.0,'3':2.0};
 const OVER=[['우리은행 PB AI','1,068 → 1,013','+9.5',36.8,37.8,'+2.68','타당','gn','이익률 최고 · 부산은행 · 농협 AX 영업으로 연결'],
  ['롯데 스마트면세 연동','1,143 → 985','+2.9',22.9,20.3,'+0.42','타당','gn','운영 고객에서 파생된 건'],
@@ -325,10 +326,10 @@ function vStrat(){const P=[['영업','영업 리스트 3배수 확보','추가 �
 <div class="card"><h3>고객 접촉 주체와 빈도</h3>${[['영업대표 2명','주 3회','신규 고객 · 협력 채널'],['본부장','주 1회','기존 고객 임원'],['팀장 5명','주 1회','수행 고객의 후속 건 (돌아가며)'],['사업관리 2명','매주','영업 리스트 갱신 · 견적 검증']].map(w=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><b style="flex:0 0 96px">${w[0]}</b><span class="pill">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('')}</div>
 <div class="card"><h3>17건 발굴 경로</h3>${hb('기존 고객 후속',7,7,'7건','var(--dk)')}${hb('협력 채널',4,7,'4건')}${hb('AX 구축 신규',4,7,'4건')}${hb('실주 고객 재접촉',2,7,'2건','var(--lv)')}</div>
 <div class="card"><h3>월별 누적 등재 목표</h3><div class="cols" style="height:120px">${cum.map((c,i)=>`<div><b>${c}건</b><i style="height:${c/17*80}px"></i>${i+1}월</div>`).join('')}</div><p class="note" style="margin-top:8px">3월까지 확정 시 5월 착수 2건 · 5~6월 확정 시 7~8월 착수 2건 · 7~8월 확정 시 9월 이후 1건</p></div></div>
-<div class="card" style="margin-top:14px"><h3>12/7 등재 4건 현황</h3><div class="tbl"><table><thead><tr><th>건</th><th>투입 시점</th><th>규모</th><th>Tier (수주 확률)</th></tr></thead><tbody>
+<div class="card" style="margin-top:14px"><h3>12/7 등재 5건 현황</h3><div class="tbl"><table><thead><tr><th>건</th><th>투입 시점</th><th>규모</th><th>Tier (수주 확률)</th></tr></thead><tbody>
 <tr><td><b>부산은행 AX</b></td><td>3~4월</td><td>약 9.2억원 (추정)</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>농협상호금융</b></td><td>1월</td><td>5MM 이상 · 0.5억원 이상</td><td><span class="pill gn">Tier1 · 90%</span></td></tr>
-<tr><td><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">Tier1 · 90%</span></td></tr></tbody></table></div>
-<p class="note" style="margin-top:8px">금액 산정 3건 약 9.9억원 · 확보 목표 136억원의 7%. <a href="#sales">영업 리스트</a>에서 반영 여부와 Tier 조정</p></div>
+<tr><td><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>우리은행 영상제작</b></td><td>미정</td><td>0.27억원 · 외주 약 0.2억원 (매입 턴키)</td><td><span class="pill gn">Tier1 · 90%</span></td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">금액 산정 4건 약 10.2억원 · 확보 목표 136억원의 7%. <a href="#sales">영업 리스트</a>에서 반영 여부와 Tier 조정</p></div>
 <h2 id="sec2"><span class="no">2</span>제안 · 수주 전략 매트릭스</h2>
 <p class="sub ctr">판정 기준 = 견적 평단가. ${cm(M.win)}만원 이상 수주 (목표 범위 ${cm(M.win)} ~ 1,000만원) · ${cm(M.cond)}만원 이상 조건부 · 검토 · ${cm(M.cond)}만원 미만 불참. 칸의 수치는 참고 지표인 정직원 1MM당 공헌이익</p>
 <div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>수주 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="win" value="${M.win}"> 만원 이상</label><label>조건부 · 검토 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="cond" value="${M.cond}"> 만원 이상</label></div><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
