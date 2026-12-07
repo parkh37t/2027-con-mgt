@@ -253,13 +253,13 @@ const ITEMS=[
  {kind:'sal',id:'s1',name:'금융결제원 UI/UX 자문',bon:'3',rev:0.27,out:0,s:1,e:12,tier:1,note:'재계약',on:1},
  {kind:'sal',id:'s2',name:'DB손보 PA 모바일 고도화',bon:'2',rev:4.64,out:0.85,s:4,e:12,tier:2,note:'',on:1},
  {kind:'sal',id:'s3',name:'DB손보 CM 장기인수심사 고도화',bon:'2',rev:9.38,out:3.99,s:5,e:12,tier:2,note:'12/7 추가 · 외주비는 가정',on:1},
- {kind:'sal',id:'s4',name:'CU Visitor 외국인 모바일웹',bon:'2',rev:2.00,out:0.62,s:1,e:12,tier:2,note:'',on:1},
+ {kind:'sal',id:'s4',name:'CU Visitor 외국인 모바일웹',bon:'2',rev:2.00,out:0.62,s:1,e:4,tier:2,note:'',on:1},
  {kind:'sal',id:'s5',name:'IBK 2차 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,tier:2,note:'외주비는 2건 합계 안분',on:1},
  {kind:'sal',id:'s6',name:'DGB PI 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,tier:2,note:'외주비는 2건 합계 안분',on:1},
  {kind:'sal',id:'s7',name:'더본코리아 홈페이지',bon:'3',rev:3.49,out:1.04,s:3,e:12,tier:3,note:'',on:1},
  {kind:'sal',id:'s8',name:'현대 이지웰 UI/UX 컨설팅',bon:'3',rev:2.17,out:0.79,s:1,e:12,tier:3,note:'',on:1},
  {kind:'sal',id:'s9',name:'IBK 디지털뱅킹 2차',bon:'2',rev:0.99,out:0.21,s:11,e:12,tier:3,note:'외주비는 2건 합계 안분',on:1},
- {kind:'sal',id:'s10',name:'SK SUNI UI/UX 진단',bon:'3',rev:0.55,out:0.12,s:12,e:12,tier:3,note:'외주비는 2건 합계 안분',on:1},
+ {kind:'sal',id:'s10',name:'SK SUNI UI/UX 진단',bon:'3',rev:0.55,out:0.12,s:1,e:2,tier:3,note:'외주비는 2건 합계 안분',on:1},
  {kind:'add',id:'a1',name:'추가 수주 목표 · 2본부 몫',bon:'2',rev:15.10,out:7.82,s:5,e:12,note:'대상 미정 · 부족분 비율 배분',on:1},
  {kind:'add',id:'a2',name:'추가 수주 목표 · 3본부 몫',bon:'3',rev:30.14,out:15.61,s:5,e:12,note:'대상 미정 · 부족분 비율 배분',on:1},
  {kind:'new',id:'n1',name:'부산은행 AX',bon:'3',rev:9.2,out:4.77,s:3,e:12,tier:1,note:'12/7 등재 · 금액 추정 (우리은행 PB AI의 1/2) · 외주비 가정 (52%)',on:1},
@@ -343,11 +343,12 @@ return `<div class="eyebrow">2027년 1분기</div><h1>2027년 1분기 영업이�
 <p class="note ctr" style="margin-top:10px">1분기 전망은 경영전략실 배분 54명 기준 · 영업 리스트의 선택 · 금액 · Tier 변경 시 12/7 등재 건 반영분 재산출</p>
 <h2>12/7 영업 리스트 반영 내역</h2>
 <div class="card tbl"><table><thead><tr><th>구분</th><th>건</th><th>Tier</th><th>1월</th><th>2월</th><th>3월</th><th>1분기 영업이익 영향 (억원)</th><th>산정 기준</th></tr></thead><tbody>
+${ITEMS.filter(i=>i.kind==='sal'&&i.s<=3).map(i=>`<tr><td style="white-space:nowrap">11/30 기준</td><td><b>${i.name}</b></td><td>Tier${tr_(i)}</td>${[1,2,3].map(k=>`<td>${k>=i.s&&k<=i.e?'포함':'-'}</td>`).join('')}<td>기존 -3.10억원에 포함</td><td>${f2(i.rev)}억원 · ${i.s}~${i.e}월 · 전건 수주 가정</td></tr>`).join('')}
 <tr><td style="white-space:nowrap">견적 확정</td><td><b>KB헬스케어 차세대</b></td><td>계약</td><td>${s2(KBQ)}</td><td>${s2(KBQ)}</td><td>${s2(KBQ)}</td><td class="pos"><b>${s2(c.kb)}</b></td><td>연 +0.82억원 · 12개월 균등 배분 추정</td></tr>
 ${c.it.map(x=>`<tr><td style="white-space:nowrap">12/7 등재</td><td><b>${x.i.name}</b></td><td>Tier${tr_(x.i)}</td>${x.m.map(v=>`<td>${v?s2(v):'-'}</td>`).join('')}<td class="${x.q>0?'pos':''}"><b>${x.q?s2(x.q):'-'}</b></td><td>${rv(x.i)?`${f2(rv(x.i))}억원 · 외주비 ${f2(ou(x.i))}억원 · ${x.i.s}월 착수`:'금액 협의 전'}</td></tr>`).join('')}
 <tr><td style="white-space:nowrap">12/7 추가</td><td><b>DB손보 CM 장기인수심사 고도화</b></td><td>Tier2</td><td>-</td><td>-</td><td>-</td><td>-</td><td>5월 착수 · 1분기 영향 없음</td></tr>
 </tbody><tfoot><tr><td colspan="3">합계</td><td>${s2(c.op[0]-Q1[6][1])}</td><td>${s2(c.op[1]-Q1[6][2])}</td><td>${s2(c.op[2]-Q1[6][3])}</td><td>${s2(c.q-b0)}</td><td>11/30 기준 대비</td></tr></tfoot></table></div>
-<p class="note ctr" style="margin-top:10px">12/7 등재 건은 착수월~12월 균등 배분 추정 (종료월 미정) · 금액과 외주비는 영업 리스트의 추정 값 · 수주 확정 시 갱신</p>
+<p class="note ctr" style="margin-top:10px">11/30 기준 건(Tier1~3)은 사업계획 워크북의 건별 월 금액으로 -3.10억원에 반영 · 12/7 등재 건은 착수월~12월 균등 배분 추정 (종료월 미정) · 금액과 외주비는 영업 리스트의 추정 값 · 수주 확정 시 갱신</p>
 <h2>1~3월 월별 벤치 인력과 재배치 계획</h2>
 <p class="sub ctr">1~3월 프로젝트 철수 20명 중 16명은 후속 투입 계획 확정. 벤치 인력 1~3명은 1분기 신규 수주 건에, 나머지는 영업 건과 다음 달 투입에 배치</p>
 <div class="card"><div class="bq"><div class="o"></div><div class="hd">배치 대상 · 철수 20명<span class="t">그 달 철수 + 전월 벤치</span></div><div class="o"></div><div class="hd">후속 투입 확정 16명<span class="t">진행 건 · 영업 건 · 전배</span></div><div class="o"></div><div class="hd">벤치 인력 · 월 4~5명<span class="t">배치 대상 − 후속 투입</span></div><div class="o"></div><div class="hd">벤치 인력의 배치 · 신규 1~3명<span class="t">신규 수주 건 · 영업 건 · 다음 달 투입</span></div>
