@@ -424,7 +424,8 @@ ${BONT.map(r=>`<tr class="${r[7]||''}"><td>${r[0]}</td>${[1,2,3,4,5,6].map(k=>`<
 <h3 style="margin-top:18px">초과 투입 7건의 수주 타당성 점검</h3>
 <div class="tbl"><table><thead><tr><th>프로젝트</th><th>계약 → 수행 평단가 (만원)</th><th>초과 투입 (MM)</th><th>계획 → 실적 이익률</th><th>이익 (억원)</th><th>2027년 기준 판단</th></tr></thead><tbody>
 ${OVER.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td class="neg"><b>${o[2]}</b></td><td>${o[3]==null?'미설정':o[3]+'%'} → <b class="${o[4]>=15?'pos':o[4]>=10?'':'amb'}">${o[4]}%</b></td><td>${o[5]}</td><td><span class="pill ${o[7]}">${o[6]}</span><div class="note">${o[8]}</div></td></tr>`).join('')}</tbody></table></div>
-<div class="callout">7건 모두 이익 실현. 쟁점은 계획 이익률 15% 미만으로 착수한 4건 · 수행이 아닌 견적 단계의 문제</div>
+<div class="callout">7건 모두 이익 실현 → 계약 평단가 · 수행 평단가 하락만으로 불참 판단 불가. 수행 평단가가 낮아진 건도 이익 확보 (메리츠 LMS 763만원 +0.77억원 · DB손보 PA 모바일 816만원 +0.44억원 · IBK 디지털뱅킹 리빌딩 705만원 +0.14억원). 수주 판단 = 단가 + 규모 · 기간 · 후속 연계에 따른 이익 총액</div>
+<div class="callout">쟁점은 계획 이익률 15% 미만으로 착수한 4건 · 수행이 아닌 견적 단계의 문제</div>
 <h3 style="margin-top:20px">2027년 단가 기준 (계약 1,000만원 · 수행 900만원)과의 비교</h3>
 <div class="tiles"><div><span class="lab">계약 평단가</span><div class="num pur">965 → 1,000<small>만원</small></div><div class="mini"><i style="width:96.5%"></i></div><p>2026년 17건 단순 평균 → 2027년 기준 · 롯데 운영(921만원) 제외 가중 평균 1,001만원</p></div>
 <div><span class="lab">수행 평단가</span><div class="num pur">877 → 900<small>만원</small></div><div class="mini"><i style="width:97.4%"></i></div><p>2027년 기준이 2026년보다 23만원 높은 수준</p></div>
@@ -548,6 +549,7 @@ ${NW.map(i=>`<tr><td><b>${i.name}</b></td><td>${i.bon}본부 · ${i.s}월</td><t
 <p class="note" style="margin-top:8px">합계 약 ${f1(nwA)}억원 · 확보 목표 136억원의 ${Math.round(nwA/136*100)}%. 금액 · Tier는 <a href="#sales">영업 리스트</a> 지정 값 자동 연동</p></div>
 <h2 id="sec2"><span class="no">2</span>제안 · 수주 전략 매트릭스</h2>
 <p class="sub ctr">판정 기준 = 견적 평단가. ${cm(M.win)}만원 이상 수주 (목표 범위 ${cm(M.win)} ~ 1,000만원) · ${cm(M.cond)}만원 이상 조건부 · 검토 · ${cm(M.cond)}만원 미만 불참. 칸의 수치는 참고 지표인 정직원 1MM당 공헌이익</p>
+<div class="callout">견적 평단가 = 1차 판정 기준. 기준 미달 건도 규모 · 기간 · 후속 연계로 이익 총액 확보 시 수주 검토 · 2026년 초과 투입 7건 전부 이익 실현 <a href="#settle" data-goopen="d2">(결산 근거 보기)</a></div>
 <div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>수주 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="win" value="${M.win}"> 만원 이상</label><label>조건부 · 검토 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="cond" value="${M.cond}"> 만원 이상</label></div><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
 <div class="card tbl"><div class="mx"><div class="h" style="background:var(--bg);color:var(--gy)">견적 평단가 ↓<small style="color:var(--gy)">수행 구조 →</small></div>${MX.cols.map(c=>`<div class="h">${c[1]}<small>${c[2]}</small></div>`).join('')}
 ${ROWS.map((rw,i)=>`<div class="rh" style="text-align:center">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(i,j)).join('')}`).join('')}</div>
