@@ -178,16 +178,14 @@ const OVER=[['우리은행 PB AI','1,068 → 1,013','+9.5',36.8,37.8,'+2.68','�
 const LOW8=[['하나은행 비대면','17개월',44.8,59,13.5,10.5],['새마을금고 개인뱅킹','14개월',7.7,55,-2.6,-6.0],['수협 사이버직매장','16개월',7.0,49,7.0,2.3],['CTK 플랫폼 고도화','10개월',7.5,79,7.7,-7.9],
  ['메리츠화재 교육','8개월',5.9,50,12.9,5.9],['DB손보 PA 영업지원','9개월',5.1,57,14.0,8.6],['KB 코어뱅킹 PI','6개월',3.2,33,6.7,11.2],['악사손보 차세대 1단계','3개월',0.3,0,11.7,16.0]];
 const BENCH=[[1.3,.5],[.9,.3],[8.3,2.3],[7.3,4.6],[8.9,2.6],[4.5,1.2],[4.9,1.0],[3.9,.5],[1.8,.2],[1.6,.4],[2.0,0],[6.0,0]];
-const MX={rows:[[1200,'1,200만원 이상','컨설팅 · PI · AX 구축'],[1000,'1,000만원','견적 평단가 기준'],[900,'900만원','주관사 요구 등으로 낮아진 건'],[800,'800만원 이하','단순 운영 · 유지보수']],
- cols:[[0.3,'정직원 중심','외주 MM 25% 이하 · 컨설팅'],[1.6,'혼합 (기준형)','정직원 1 : 외주 1.6 · 구축'],[4.0,'외주 중심','외주 MM 80% 이상 · 운영 · 대형']],
- tx:{'1200,0':'초과 투입이 없을 때만 수주. 비상주 동시 수행 건 우선','1200,1':'최우선 영업 유형','1200,2':'외주비가 계약금액의 50%를 넘으면 본부장 승인',
- '1000,0':'1.5건 동시 수행이 가능한 건만','1000,1':'외주 단가를 계약 전에 확정','1000,2':'외주를 관리할 PM을 정직원으로 확보',
- '900,0':'고정비 미회수. 후속 사업이 확정된 건만 사유 보고','900,1':'외주 단가를 낮추거나 벤치 인력을 투입하는 건','900,2':'평단가는 낮아도 규모가 큰 운영 · 대형 건',
- '800,0':'외주를 늘려도 필요 수준에 미달','800,1':'외주를 늘려도 필요 수준에 미달','800,2':'벤치 해소 목적 3개월 이하 건만 예외'}};
+const MX={cols:[[0.3,'정직원 중심','외주 MM 25% 이하 · 컨설팅'],[1.6,'혼합 (기준형)','정직원 1 : 외주 1.6 · 구축'],[4.0,'외주 중심','외주 MM 80% 이상 · 운영 · 대형']],
+ tx:[['초과 투입 없는 건 · 비상주 1.5건 동시 수행 건 우선','최우선 영업 유형 · 외주 단가는 계약 전 확정','외주 관리 PM을 정직원으로 확보 · 외주비 50% 초과 시 본부장 승인'],
+ ['후속 사업 확정 또는 벤치 인력 투입 건에 한해 검토','외주 단가 인하 또는 벤치 인력 투입 조건으로 검토','규모가 큰 운영 · 대형 건에 한해 검토'],
+ ['불참','불참','불참 · 벤치 해소 목적 3개월 이하 건만 본부장 승인 예외']]};
 const TEAMS=[['IBK 리빌딩팀',7,'구축','IBK 디지털뱅킹 리빌딩','~2027년 7월'],['우리은행 PB AI팀',12,'구축 · AX','우리은행 PB AI 에이전트','~2027년 9월'],['KB 헬스케어팀',5,'구축','KB 헬스케어 플랫폼','~2027년 12월'],
  ['보험 · 금융팀',6,'구축 · 제안','보험 3명: DB 보장분석 등 / 금융 3명: PI · 컨설팅 제안',''],['커머스 · 운영팀',5,'운영 · 구축','롯데면세점 운영 · 이마트24 · 소액 구축','']];
 /* ===== 상태와 계산 ===== */
-const KEY='plan2027-v3';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.tier=st.tier||{};st.bon=st.bon||'all';st.w=!!st.w;const MX0={out:700,over:11,tgt:4.0};st.mx=Object.assign({},MX0,st.mx||{});
+const KEY='plan2027-v3';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.tier=st.tier||{};st.bon=st.bon||'all';st.w=!!st.w;const MX0={out:700,over:11,tgt:4.0,win:950,cond:900};st.mx=Object.assign({},MX0,st.mx||{});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const f1=v=>(Math.round(v*10)/10).toFixed(1),f2=v=>(Math.round(v*100)/100).toFixed(2),sg=v=>(v>=0?'+':'')+f1(v),cm=n=>Math.round(n).toLocaleString('ko-KR');
 const isOn=i=>(i.id in st.on)?st.on[i.id]:!!i.on,rv=i=>(i.id in st.rev)?st.rev[i.id]:i.rev,ou=i=>(i.id in st.out)?st.out[i.id]:i.out;
@@ -302,18 +300,20 @@ function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div
 <div class="b"><div class="lab">인건비 + 직접 · 간접비</div><div class="num">${f1(r.fix)}</div></div><div class="o">＝</div>
 <div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div>
 <p class="note" style="margin-top:10px">인건비 배분 조정 3.9억원 반영 시 영업이익 ${sg(r.op+3.9)}억원 · 배분 조정은 경영전략실 협의 전</p></div>
-<div class="grid g4" style="margin-top:14px">${[['견적 평단가','1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
+<div class="grid g4" style="margin-top:14px">${[['견적 평단가','950~1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
 <p class="note ctr" style="margin-top:14px">본부 구분, 추가 수주의 본부별 배분, DB손보 CM 외주비는 가정 · 확인 필요</p>
 <div class="chips"><a class="chip go" href="#strat">다음: 전략 →</a></div>`}
 /* ===== 전략 ===== */
 function vStrat(){const P=[['영업','영업 리스트 3배수 확보','추가 수주 대상 영업 리스트가 없었음. 실주 51.3억원','17건','6월까지 영업 리스트 확보 · 약 136억원',['주 5회 고객 접촉, 월 3건 등재','기존 고객 후속 · 협력 채널 · AX 신규'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
- ['제안','계획 이익률 20% 이상 견적','계획 이익률 15% 미만으로 4건 착수. 제안 승률 38%','20% 이상','견적의 계획 이익률 · 15% 미만은 불참',['수주 전략 매트릭스로 건별 판단','공수 검증 협의체 2회 (제안 전 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기'],
+ ['제안','견적 평단가 950만원 이상 수주','계획 이익률 15% 미만으로 4건 착수. 제안 승률 38%','950만원 이상','견적 평단가 수주 기준 · 900만원 미만은 불참',['수주 전략 매트릭스로 건별 판단 · 계획 이익률 20% 이상','공수 검증 협의체 2회 (제안 전 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기'],
  ['수행','계약 MM 내 수행 완료','정직원 MM이 계획보다 24% 많았음. 가동률 83.1%','11% 이내','초과 투입 · 수행 단가 900만원 · 가동률 90%',['수행 MM 매월 점검','변경계약 없는 추가 투입은 본부장 승인'],'data-open="sec3"','통제 장치 보기'],
- ['AX','단가 유지 · 투입 MM 절감','UX 단독 수요는 줄고 AX 구축 수요는 늘어남','1,000만원','견적 평단가 유지 · 수행 MM 절감',['외부망 · 비상주 건에 AX 에이전트 적용','반복 제작은 AX와 외주로 전환'],'data-open="sec4"','적용 방법 보기']];
- const M=st.mx,need=(53.9+M.tgt)/473*10000,cond=53.9/473*10000;const cell=(rt,j)=>{const ex=rt/(1+M.over/100),v=ex+MX.cols[j][0]*(ex-M.out);const k=v>=need?['gn','수주']:v>=cond?['am','조건부']:['rd','불참'];return `<div class="c ${k[0]}"><div class="top"><span class="pill ${k[0]}">${k[1]}</span><span class="v">${cm(v)}<small style="font-size:14px">만원</small></span></div><p>${MX.tx[rt+','+j]}</p></div>`};
+ ['AX','단가 유지 · 투입 MM 절감','UX 단독 수요는 줄고 AX 구축 수요는 늘어남','950~1,000만원','견적 평단가 유지 · 수행 MM 절감',['외부망 · 비상주 건에 AX 에이전트 적용','반복 제작은 AX와 외주로 전환'],'data-open="sec4"','적용 방법 보기']];
+ const M=st.mx,need=(53.9+M.tgt)/473*10000,cond=53.9/473*10000;
+ const ROWS=[[M.win,`${cm(M.win)}만원 이상`,`목표 범위 ${cm(M.win)} ~ 1,000만원`,'gn','수주'],[M.cond,`${cm(M.cond)} ~ ${cm(M.win)}만원 미만`,'조건 충족 시 수주','am','조건부 · 검토'],[Math.max(0,M.cond-50),`${cm(M.cond)}만원 미만`,'수주 기준 미달','rd','불참']];
+ const cell=(i,j)=>{const rw=ROWS[i],ex=rw[0]/(1+M.over/100),v=ex+MX.cols[j][0]*(ex-M.out);return `<div class="c ${rw[3]}"><div class="top"><span class="pill ${rw[3]}">${rw[4]}</span><span class="v">${cm(v)}<small style="font-size:14px">만원</small></span></div><p>${MX.tx[i][j]}</p>${i<2&&v<cond?'<p class="neg" style="font-weight:800">고정비 회수 기준 미달 · 보완 조건 필수</p>':''}</div>`};
  const cum=[3,6,9,12,15,17];
  return `<div class="eyebrow">4. 전략</div><h1>이익 확보 전략 4가지: 영업 · 제안 · 수행 · AX</h1>
-<p class="lead">영업 리스트 3배수 확보 · 계획 이익률 20% 이상 견적 · 초과 투입 11% 이내 관리 · AX 기반 단가 유지와 투입 절감</p>
+<p class="lead">영업 리스트 3배수 확보 · 견적 평단가 950만원 이상 수주 · 초과 투입 11% 이내 관리 · AX 기반 단가 유지와 투입 절감</p>
 <div class="card"><h3>필요 공헌이익 57.9억원 확보 현황</h3><div class="stack" style="height:40px"><div style="flex:17.36;background:var(--dk)">계약 완료 17.4</div><div style="flex:17.26;background:var(--md)">영업 리스트 17.3</div><div style="flex:21.81;background:var(--am)">추가 수주 21.8</div><div style="flex:1.47;background:var(--rd)"></div></div>
 <div class="legend"><span style="--c:var(--dk)">확보</span><span style="--c:var(--md)">미계약 · 수주 확률 반영 시 8.9억원</span><span style="--c:var(--am)">대상 미정 · 영업 리스트 필요</span><span style="--c:var(--rd)">부족 1.5억원</span></div></div>
 <div class="grid g4" style="margin-top:14px">${P.map(p=>`<div class="card pillar"><h3 style="font-size:18px;margin-bottom:2px">${p[0]}</h3><p class="sub">${p[1]}</p><div class="from"><b>2026년</b>${p[2]}</div><div class="arrow">▼</div><a class="to" ${p[6]}><div class="num pur">${p[3]}</div><div class="sub">${p[4]}</div><span class="more">${p[7]} →</span></a><ol>${p[5].map(a=>`<li>${a}</li>`).join('')}</ol></div>`).join('')}</div>
@@ -330,15 +330,15 @@ function vStrat(){const P=[['영업','영업 리스트 3배수 확보','추가 �
 <tr><td><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">Tier1 · 90%</span></td></tr></tbody></table></div>
 <p class="note" style="margin-top:8px">금액 산정 3건 약 9.9억원 · 확보 목표 136억원의 7%. <a href="#sales">영업 리스트</a>에서 반영 여부와 Tier 조정</p></div>
 <h2 id="sec2"><span class="no">2</span>제안 · 수주 전략 매트릭스</h2>
-<p class="sub ctr">칸의 수치 = 해당 조건의 정직원 1MM당 공헌이익. ${cm(need)}만원 이상 수주 · ${cm(cond)}만원 이상 조건부 · 미만 불참. 평단가가 낮아도 외주 비율과 규모가 크면 수주 가능</p>
-<div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
+<p class="sub ctr">판정 기준 = 견적 평단가. ${cm(M.win)}만원 이상 수주 (목표 범위 ${cm(M.win)} ~ 1,000만원) · ${cm(M.cond)}만원 이상 조건부 · 검토 · ${cm(M.cond)}만원 미만 불참. 칸의 수치는 참고 지표인 정직원 1MM당 공헌이익</p>
+<div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>수주 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="win" value="${M.win}"> 만원 이상</label><label>조건부 · 검토 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="cond" value="${M.cond}"> 만원 이상</label></div><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
 <div class="card tbl"><div class="mx"><div class="h" style="background:var(--bg);color:var(--gy)">견적 평단가 ↓<small style="color:var(--gy)">수행 구조 →</small></div>${MX.cols.map(c=>`<div class="h">${c[1]}<small>${c[2]}</small></div>`).join('')}
-${MX.rows.map(rw=>`<div class="rh">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(rw[0],j)).join('')}`).join('')}</div>
-<p class="note ctr" style="margin-top:12px">수행 단가 = 견적 평단가 ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%). 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 ${cm(M.out)}만원). 수주 기준 ${cm(need)}만원 = (고정비 53.9억원 + 목표 영업이익 ${f1(M.tgt)}억원) ÷ 정직원 473MM. 예외: 벤치 인력이 있을 때 3개월 이하 건은 한시 수주.</p></div>
+${ROWS.map((rw,i)=>`<div class="rh" style="text-align:center">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(i,j)).join('')}`).join('')}</div>
+<p class="note ctr" style="margin-top:12px">참고 지표 산식: 수행 단가 = 견적 평단가 ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%) · 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 ${cm(M.out)}만원). 각 행은 구간 하한 단가(${cm(ROWS[0][0])} · ${cm(ROWS[1][0])} · ${cm(ROWS[2][0])}만원) 기준. 고정비 회수 기준 ${cm(cond)}만원 = 고정비 53.9억원 ÷ 정직원 473MM · 목표 달성 기준 ${cm(need)}만원 = (고정비 + 목표 영업이익 ${f1(M.tgt)}억원) ÷ 473MM</p></div>
 <h2 id="sec3"><span class="no">3</span>수행 · 초과 투입 통제 장치</h2>
 <div class="grid g3">${[['수행 MM 매월 점검','계약 MM의 100% → 95% → 90%로 단계적 축소'],['추가 투입은 승인제','변경계약 없는 추가 투입은 본부장 승인'],['비상주 동시 수행','비상주 인력 1.5건 동시 수행']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
 <h2 id="sec4"><span class="no">4</span>AX · 단가 유지와 투입 절감</h2>
-<div class="grid g3">${[['리더급 AX 에이전트','외부망 · 비상주 프로젝트부터 적용'],['반복 제작 전환','반복되는 제작 업무는 AX와 외주로 전환'],['AI가 포함된 서비스 구축','견적 평단가 1,000만원을 유지하는 영업 유형']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
+<div class="grid g3">${[['리더급 AX 에이전트','외부망 · 비상주 프로젝트부터 적용'],['반복 제작 전환','반복되는 제작 업무는 AX와 외주로 전환'],['AI가 포함된 서비스 구축','견적 평단가 950 ~ 1,000만원을 유지하는 영업 유형']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
 <div class="chips"><a class="chip go" href="#org">다음: 조직 →</a></div>`}
 /* ===== 조직 ===== */
 function vOrg(){return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부 통합, 도메인별 5개 팀 체제</h1>
