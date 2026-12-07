@@ -329,8 +329,9 @@ const BQ=[['1월',13,'메리츠 운영 종료 7명 · 그 외 6명',9,'KB 헬스
 const KBQ=(7.38-6.56)/12;
 function q1c(){const it=[],d=[0,1,2].map(()=>({rev:0,out:0,cmw:0}));
  for(const i of ITEMS){if(i.kind!=='new'||!isOn(i))continue;const n=i.e-i.s+1,a=rv(i),b=ou(i),p=TP[tr_(i)]/100,m=[1,2,3].map(k=>k>=i.s&&k<=i.e?(a-b)/n:0);[1,2,3].forEach((k,x)=>{if(k>=i.s&&k<=i.e){d[x].rev+=a/n;d[x].out+=b/n;d[x].cmw+=(a-b)/n*p}});it.push({i,m,q:m[0]+m[1]+m[2]})}
- const T=k=>[1,2,3].map(c=>Q1[k][c]),rev=T(0).map((v,x)=>v+KBQ+d[x].rev),out=T(1).map((v,x)=>v+d[x].out),cm=rev.map((v,x)=>v-out[x]),op=T(6).map((v,x)=>v+KBQ+d[x].rev-d[x].out),opw=T(6).map((v,x)=>v+KBQ+d[x].cmw),S=a=>a[0]+a[1]+a[2];
- return{it,rev,out,cm,op,opw,q:S(op),qw:S(opw),nw:S(d.map(x=>x.rev-x.out)),kb:KBQ*3,S}}
+ const exl=[0,0,0];for(const i of ITEMS){if(i.kind!=='sal'||i.s>3||!isOn(i))continue;const n=i.e-i.s+1,p=TP[tr_(i)]/100;[1,2,3].forEach((k,x)=>{if(k>=i.s&&k<=i.e)exl[x]+=(rv(i)-ou(i))/n*(1-p)})}
+ const T=k=>[1,2,3].map(c=>Q1[k][c]),rev=T(0).map((v,x)=>v+KBQ+d[x].rev),out=T(1).map((v,x)=>v+d[x].out),cm=rev.map((v,x)=>v-out[x]),op=T(6).map((v,x)=>v+KBQ+d[x].rev-d[x].out),opw=T(6).map((v,x)=>v+KBQ+d[x].cmw-exl[x]),S=a=>a[0]+a[1]+a[2];
+ return{it,rev,out,cm,op,opw,exl:exl[0]+exl[1]+exl[2],nwl:d.reduce((t,x)=>t+x.rev-x.out-x.cmw,0),q:S(op),qw:S(opw),nw:S(d.map(x=>x.rev-x.out)),kb:KBQ*3,S}}
 function fit2(M){const r=v=>Math.round(v*100+1e-9),sm=a=>a.reduce((t,v)=>t+v,0),G=r(sm(M.map(sm))),lr=tv=>{const a=tv.map(r);let d=G-sm(a),g=0;while(d&&g++<99){const sg_=Math.sign(d);let b=-1,bv=-1e9;tv.forEach((v,k)=>{if(!v)return;const e=sg_*(v*100-a[k]);if(e>bv){bv=e;b=k}});if(b<0)break;a[b]+=sg_;d-=sg_}return a},R=lr(M.map(sm)),C=lr([0,1,2].map(j=>sm(M.map(m=>m[j])))),X=M.map(m=>m.map(r));
  for(let g=0;g<200;g++){const rr=R.map((v,i)=>v-sm(X[i])),cc=C.map((v,j)=>v-sm(X.map(x=>x[j])));let b=null,bv=-1e9;M.forEach((m,i)=>m.forEach((v,j)=>{if(!v||!rr[i]||!cc[j]||Math.sign(rr[i])!==Math.sign(cc[j]))return;const e=Math.sign(rr[i])*(v*100-X[i][j]);if(e>bv){bv=e;b=[i,j,Math.sign(rr[i])]}}));if(!b)break;X[b[0]][b[1]]+=b[2]}
  return{X,R,C,G}}
@@ -342,8 +343,8 @@ return `<div class="eyebrow">2027년 1분기</div><h1>2027년 1분기 영업이�
 <div class="b"><div class="lab">11/30 영업 리스트 기준</div><div class="num neg">${f2(b0)}</div><div class="sub">고객사 감액 2건 반영 (SK SUNI -0.37 · CU Visitor -0.15)</div></div><div class="o">＋</div>
 <div class="b"><div class="lab">KB헬스케어 최종 견적 반영</div><div class="num pos">${h2(F.R[0])}</div><div class="sub">2027년 매출 6.56 → 7.38억원</div></div><div class="o">＋</div>
 <div class="b"><div class="lab">12/7 등재 ${c.it.length}건 · 1~3월 공헌이익</div><div class="num pos">${h2(F.G-F.R[0])}</div><div class="sub">매출 − 외주비 · Tier1</div></div><div class="o">＝</div>
-<div class="b ${c.q<0?'red':'dk'}"><div class="lab">12/7 영업 리스트 기준</div><div class="num">${f2(c.q)}</div><div class="sub" style="color:${c.q<0?'#F7D5D0':'#CFC3E6'}">1월 ${f2(c.op[0])} · 2월 ${f2(c.op[1])} · 3월 ${f2(c.op[2])}</div></div></div>
-<div class="q1m">${[0,1,2].map(x=>`<div><div class="lab">${x+1}월 영업이익</div><div class="q1r"><span>${f2(Q1[6][x+1])}</span><i>→</i><b class="${c.op[x]<0?'neg':'pos'}">${f2(c.op[x])}</b></div><div class="sub">11/30 기준 → 12/7 기준 · ${h2(F.C[x])}</div></div>`).join('')}<div class="tw"><div class="lab">Tier별 수주 확률 반영 시</div><div class="q1r"><b class="${c.qw<0?'neg':'pos'}">${f2(c.qw)}</b></div><div class="sub">12/7 등재 건 공헌이익 × Tier 수주 확률</div></div></div>
+<div class="b ${c.q<0?'red':'dk'}"><div class="lab">12/7 영업 리스트 기준 · 전건 수주 가정</div><div class="num">${f2(c.q)}</div><div class="sub" style="color:${c.q<0?'#F7D5D0':'#CFC3E6'}">1월 ${f2(c.op[0])} · 2월 ${f2(c.op[1])} · 3월 ${f2(c.op[2])}</div></div></div>
+<div class="q1m">${[0,1,2].map(x=>`<div><div class="lab">${x+1}월 영업이익</div><div class="q1r"><span>${f2(Q1[6][x+1])}</span><i>→</i><b class="${c.op[x]<0?'neg':'pos'}">${f2(c.op[x])}</b></div><div class="sub">11/30 기준 → 12/7 기준 · ${h2(F.C[x])}</div></div>`).join('')}<div class="tw"><div class="lab">Tier별 수주 확률 반영 시</div><div class="q1r"><b class="${c.qw<0?'neg':'pos'}">${f2(c.qw)}</b></div><div class="sub">영업 건 전체에 수주 확률 적용 · Tier1 90% · Tier2 60% · Tier3 30%</div></div></div>
 <div class="callout">벤치 인력 4.2MM은 12/7 등재 건 수행에 투입 · 11/30 기준의 벤치 투입 효과 +0.38억원은 등재 건 공헌이익과 중복이므로 별도 가산 제외</div>
 <h3 style="margin-top:22px">1~3월 영업이익에 영향을 주는 영업 리스트 (억원 · 공헌이익 = 매출 − 외주비)</h3>
 <div class="tbl"><table class="q1l"><thead><tr><th>구분</th><th>건</th><th>Tier</th><th>1월</th><th>2월</th><th>3월</th><th>1분기</th><th>반영 상태 · 산정 기준</th></tr></thead><tbody>
@@ -354,10 +355,10 @@ NW.map((x,i)=>{const q=sm(x.m);return`<tr><td style="white-space:nowrap">${x.i.k
 `<tr class="sub"><td colspan="3">12/7 등재 ${c.it.length}건 소계</td>${sub.map(v=>`<td>${h2(v)}</td>`).join('')}<td><span class="hy">${h2(F.G-F.R[0])}</span></td><td>상단 '12/7 등재 ${c.it.length}건'과 같은 값</td></tr>`+
 `</tbody><tfoot><tr><td colspan="3">12/7 신규 반영 합계 (11/30 기준 대비)</td>${F.C.map(v=>`<td><span class="hy">${h2(v)}</span></td>`).join('')}<td><span class="hy">${h2(F.G)}</span></td><td>상단 월별 증감과 같은 값</td></tr>`+
 `<tr class="pl"><td colspan="3">11/30 기준 영업이익</td>${[1,2,3].map(k=>`<td>${f2(Q1[6][k])}</td>`).join('')}<td>${f2(b0)}</td><td>기존 전망</td></tr>`+
-`<tr class="pl"><td colspan="3">12/7 기준 영업이익 (11/30 기준 + 신규 반영 합계)</td>${[0,1,2].map(x=>`<td><span class="hy">${f2(c.op[x])}</span></td>`).join('')}<td><span class="hy">${f2(c.q)}</span></td><td>상단 1 · 2 · 3월 영업이익 · 1분기 전망</td></tr>`+
-`<tr class="pl"><td colspan="3">Tier별 수주 확률 반영 시 영업이익</td>${[0,1,2].map(x=>`<td>${f2(c.opw[x])}</td>`).join('')}<td><span class="hy">${f2(c.qw)}</span></td><td>12/7 등재 건 공헌이익 × Tier 수주 확률 (Tier1 90%)</td></tr>`})()}
+`<tr class="pl"><td colspan="3">12/7 기준 영업이익 · 전건 수주 가정 (수주 확률 100%)</td>${[0,1,2].map(x=>`<td><span class="hy">${f2(c.op[x])}</span></td>`).join('')}<td><span class="hy">${f2(c.q)}</span></td><td>11/30 기준 + 신규 반영 합계</td></tr>`+
+`<tr class="pl"><td colspan="3">Tier별 수주 확률 반영 시 영업이익 (Tier1 90% · Tier2 60% · Tier3 30%)</td>${[0,1,2].map(x=>`<td>${f2(c.opw[x])}</td>`).join('')}<td><span class="hy">${f2(c.qw)}</span></td><td>전건 수주 가정 대비 ${f2(c.qw-c.q)} · 11/30 기준 건 -${f2(c.exl)} · 12/7 등재 건 -${f2(+f2(c.q-c.qw)- +f2(c.exl))}</td></tr>`})()}
 </tfoot></table></div>
-<p class="note ctr" style="margin-top:10px">전건 수주 가정 · 영업 리스트 금액을 착수월~종료월 균등 배분한 추정 (종료월 미정 건은 12월) · 11/30 기준 건의 실제 반영액은 사업계획 워크북의 건별 월 금액 기준 · DB손보 PA(4월) · DB손보 CM(5월) · IBK 디지털뱅킹 2차(11월)는 1분기 영향 없음</p></div>
+<p class="note ctr" style="margin-top:10px">건별 금액은 영업 리스트 금액을 착수월~종료월 균등 배분한 추정 · Tier 반영 값은 건별 공헌이익 × 수주 확률 (계약 건 100%) (종료월 미정 건은 12월) · 11/30 기준 건의 실제 반영액은 사업계획 워크북의 건별 월 금액 기준 · DB손보 PA(4월) · DB손보 CM(5월) · IBK 디지털뱅킹 2차(11월)는 1분기 영향 없음</p></div>
 <h2>월 손익 (12/7 영업 리스트 기준)</h2>
 <div class="card tbl"><table class="q1"><thead><tr><th>항목 (억원)</th><th>1월</th><th>2월</th><th>3월</th><th>1분기</th></tr></thead><tbody>${R.map(q=>`<tr class="${q[2]}"><td>${q[2]===''?'− ':''}${q[0]}</td><td>${f2(q[1][0])}</td><td>${f2(q[1][1])}</td><td>${f2(q[1][2])}</td><td>${f2(q[3]||S(q[1]))}</td></tr>`).join('')}<tr><td>참고 · 11/30 기준 영업이익</td><td>${f2(Q1[6][1])}</td><td>${f2(Q1[6][2])}</td><td>${f2(Q1[6][3])}</td><td>${f2(Q1[6][4])}</td></tr></tbody></table></div>
 <p class="note ctr" style="margin-top:10px">1분기 전망은 경영전략실 배분 54명 기준 · 영업 리스트의 선택 · 금액 · Tier 변경 시 12/7 등재 건 반영분 재산출</p>
