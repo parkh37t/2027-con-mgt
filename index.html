@@ -9,7 +9,7 @@ body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","No
 a{color:inherit}button{font:inherit}
 header{position:sticky;top:0;z-index:30;background:var(--dk);color:#fff}
 .hin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center}
-.brand{font-weight:800;font-size:16px;white-space:nowrap}.brand small{display:block;font-weight:500;font-size:14px;color:#CFC3E6}
+.logo{display:flex;align-items:center;flex:none}.logo img{height:26px;display:block}.brand{border-left:1px solid rgba(255,255,255,.35);padding-left:14px;font-weight:800;font-size:16px;white-space:nowrap}.brand small{display:block;font-weight:500;font-size:14px;color:#CFC3E6}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}nav::-webkit-scrollbar{display:none}
 nav a{color:#E3DAF3;text-decoration:none;padding:8px 13px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
 nav a.on{background:#fff;color:var(--dk)}nav .sep{flex:0 0 1px;background:rgba(255,255,255,.3);margin:6px 6px}
@@ -61,10 +61,10 @@ summary .amt{font-size:20px;white-space:nowrap}summary::after{content:"＋";colo
 details .in{padding:0 18px 18px;scroll-margin-top:70px}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:16px}
-th{background:var(--bg);color:var(--dk);border-bottom:2px solid var(--dk);padding:11px 10px;font-size:14px;text-align:right;white-space:nowrap}th.l,td.l{text-align:left}
-td{padding:12px 10px;border-bottom:1px solid var(--lt);text-align:right;vertical-align:middle}
+th{background:var(--bg);color:var(--dk);border-bottom:2px solid var(--dk);padding:11px 10px;font-size:14px;text-align:center;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--lt);text-align:center;vertical-align:middle}
 tfoot td{font-weight:800;background:var(--bg);border-top:2px solid var(--dk)}tr.off td{color:#b5b0be}tr.off input[type=number]{color:#b5b0be}
-td input[type=number]{width:84px;text-align:right;font:inherit;border:1px solid var(--lt);border-radius:8px;padding:6px;background:#fff}
+td input[type=number]{width:92px;text-align:center;font:inherit;border:1px solid var(--lt);border-radius:8px;padding:6px;background:#fff}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--dk);cursor:pointer;flex:none}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;color:#fff;background:var(--md);white-space:nowrap}
 .pill.gn{background:var(--gn)}.pill.am{background:var(--am)}.pill.rd{background:var(--rd)}.pill.gy{background:var(--gy)}
@@ -111,30 +111,35 @@ h2{justify-content:center;text-align:center}h3{text-align:center}.ctr{text-align
 .card>.sub,.card>p.note,.card>.lab,.card>.big,.pillar>.sub{text-align:center}.card>.lab{display:block}
 .story a{text-align:center;align-items:center}.story .k{min-height:3em;display:flex;align-items:center}
 .ctl{margin:0 0 22px}.ctl .row{margin-bottom:6px}
-.mxin{text-align:center;margin-bottom:14px;background:var(--bg)}.mxin label{font-weight:700;white-space:nowrap}.mxin input{width:86px;text-align:right;font:inherit;font-weight:800;border:1px solid var(--md);border-radius:8px;padding:6px 8px;margin:0 4px}
+.mxin{text-align:center;margin-bottom:14px;background:var(--bg)}.mxin label{font-weight:700;white-space:nowrap}.mxin input{width:86px;text-align:center;font:inherit;font-weight:800;border:1px solid var(--md);border-radius:8px;padding:6px 8px;margin:0 4px}
 .bar .in{justify-content:center}.bar a{margin-left:0}
-summary .tt{text-align:left}
+summary .tt{text-align:center}
+td select{font:inherit;font-weight:800;color:var(--dk);border:1px solid var(--md);border-radius:8px;padding:6px 8px;background:#fff;cursor:pointer}td select.t0{background:var(--gnbg);border-color:var(--gn);color:var(--gn)}td select.t3{background:var(--ambg);border-color:var(--am);color:var(--am)}
+.wide{width:min(1400px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%)}.kpis.wide .num{font-size:36px}.kpis.wide .lab{font-size:16px}.kpi:hover{transform:translateY(-2px)}
+.hl{outline:3px solid var(--md);outline-offset:2px}
+.pillar .from,.team,.pillar ol{text-align:center}.pillar ol{list-style-position:inside;padding-left:0}.team{border-left:0;border-top:5px solid var(--md)}
+.callout .sub{display:block;font-weight:500}
 @media(max-width:900px){
- .g3,.g4,.g5,.story{grid-template-columns:1fr 1fr}.hero,.g2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}
+ .g3,.g4,.g5,.story{grid-template-columns:1fr 1fr}.hero,.g2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.kpis.wide .num{font-size:28px}
  .flow{grid-template-columns:1fr;gap:30px}.step{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;column-gap:10px}.step p{grid-column:1/-1}.step .v{grid-row:1;grid-column:2}.step a{justify-self:start}
  .step:not(:first-child)::before{left:50%;top:-27px;transform:translateX(-50%)}
  .funnel{grid-template-columns:1fr}.funnel .ar b{display:inline}
 }
 @media(max-width:640px){
- body{font-size:16px}.lead{font-size:16px}h2{font-size:20px;margin-top:36px}[id]{scroll-margin-top:130px}.brand small{display:none}.hin{gap:10px;padding:8px 10px}main{padding:18px 14px 60px}
+ body{font-size:16px}.lead{font-size:16px}h2{font-size:20px;margin-top:36px}[id]{scroll-margin-top:130px}.brand{display:none}.logo img{height:22px}.hin{gap:10px;padding:8px 10px;justify-content:flex-start}main{padding:18px 14px 60px}
  .g3,.g4,.g5,.story{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.card{padding:14px}
  .lst,.lst tbody,.lst tfoot{display:block}.lst thead{display:none}
  .lst tr{display:grid;grid-template-columns:34px 1fr 1fr 1fr;gap:6px 10px;padding:14px 2px;border-bottom:1px solid var(--lt);align-items:end}
- .lst td{border:0;padding:0;text-align:left;min-width:0;background:none}.lst td:first-child{grid-row:1/3;align-self:start}
- .lst td.nm,.lst td.meta{grid-column:2/-1}.lst td.meta{font-size:14px;color:var(--gy)}.lst td[data-l]{grid-column:auto}.lst td[data-l]:nth-of-type(4){grid-column:2}
+ .lst td{border:0;padding:0;text-align:center;min-width:0;background:none}.lst td:first-child{grid-row:1/3;align-self:start}
+ .lst td.nm,.lst td.meta,.lst td.tier{grid-column:2/-1}.lst tfoot td.tier,.lst tfoot td.meta{display:none}.lst td select{width:100%;font-size:16px}.lst td.meta{font-size:14px;color:var(--gy)}.lst td[data-l]{grid-column:auto}.lst td.c2{grid-column:2}
  .lst td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--gy);font-weight:700}.lst td input[type=number]{width:100%;font-size:16px}
  .lst td.cm{font-size:16px;padding-bottom:6px}.lst tfoot tr{background:var(--bg);padding:12px 8px;border-radius:10px;border:0;margin-top:8px}.lst tfoot td{border:0;font-size:16px}
- .bar .in{gap:14px;padding:7px 12px;overflow-x:auto}.bar .i.opt{display:none}.bar .i .v{font-size:16px}.bar a{display:none}
+ .wide{width:calc(100vw - 20px)}.bar .in{gap:14px;padding:7px 12px;overflow-x:auto}.bar .i.opt{display:none}.bar .i .v{font-size:16px}.bar a{display:none}
  .hb{grid-template-columns:1fr auto}.hb .track{grid-column:1/-1;order:3}.cols{gap:3px}.cols div{font-size:14px}.cols b{font-size:14px}.eq .o{flex:0 0 100%;justify-content:center;font-size:18px}.eq .b{flex:1 1 100%}.mx .c .v{font-size:18px}
 }
 @media print{header,.bar{display:none}details{break-inside:avoid}}
 </style></head><body>
-<header><div class="hin"><div class="brand">2027 사업계획<small>컨버전스 2 · 3본부</small></div><nav id="nav" aria-label="주 메뉴"></nav></div><div class="bar" id="bar"></div></header>
+<header><div class="hin"><a class="logo" href="#home" aria-label="wylie 홈"><img alt="wylie" src="data:image/png;base64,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"></a><div class="brand">2027 사업계획<small>컨버전스 2 · 3본부</small></div><nav id="nav" aria-label="주 메뉴"></nav></div><div class="bar" id="bar"></div></header>
 <main id="app"></main>
 <script>
 /* ===== 데이터 ===== */
@@ -146,22 +151,22 @@ const ITEMS=[
  {kind:'con',id:'c5',name:'이마트24 앱 리뉴얼',bon:'2',rev:1.20,out:0.28,s:1,e:4,note:'',on:1},
  {kind:'con',id:'c6',name:'DB손보 스마트 보장분석',bon:'3',rev:0.86,out:0.19,s:1,e:5,note:'',on:1},
  {kind:'con',id:'c7',name:'교직원공제회 S2B',bon:'3',rev:0.71,out:0.60,s:1,e:4,note:'잔여분',on:1},
- {kind:'sal',id:'s1',name:'금융결제원 UI/UX 자문',bon:'3',rev:0.27,out:0,s:1,e:12,prob:90,note:'재계약',on:1},
- {kind:'sal',id:'s2',name:'DB손보 PA 모바일 고도화',bon:'2',rev:4.64,out:0.85,s:4,e:12,prob:60,note:'',on:1},
- {kind:'sal',id:'s3',name:'DB손보 CM 장기인수심사 고도화',bon:'2',rev:9.38,out:3.99,s:5,e:12,prob:60,note:'12/7 추가 · 외주비는 가정',on:1},
- {kind:'sal',id:'s4',name:'CU Visitor 외국인 모바일웹',bon:'2',rev:2.00,out:0.62,s:1,e:12,prob:60,note:'',on:1},
- {kind:'sal',id:'s5',name:'IBK 2차 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,prob:60,note:'외주비는 2건 합계를 나눈 값',on:1},
- {kind:'sal',id:'s6',name:'DGB PI 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,prob:60,note:'외주비는 2건 합계를 나눈 값',on:1},
- {kind:'sal',id:'s7',name:'더본코리아 홈페이지',bon:'3',rev:3.49,out:1.04,s:3,e:12,prob:30,note:'',on:1},
- {kind:'sal',id:'s8',name:'현대 이지웰 UI/UX 컨설팅',bon:'3',rev:2.17,out:0.79,s:1,e:12,prob:30,note:'',on:1},
- {kind:'sal',id:'s9',name:'IBK 디지털뱅킹 2차',bon:'2',rev:0.99,out:0.21,s:11,e:12,prob:30,note:'외주비는 2건 합계를 나눈 값',on:1},
- {kind:'sal',id:'s10',name:'SK SUNI UI/UX 진단',bon:'3',rev:0.55,out:0.12,s:12,e:12,prob:30,note:'외주비는 2건 합계를 나눈 값',on:1},
- {kind:'add',id:'a1',name:'추가 수주 목표 · 2본부 몫',bon:'2',rev:15.10,out:7.82,s:5,e:12,note:'대상 미정 · 부족분 비율로 나눈 값',on:1},
- {kind:'add',id:'a2',name:'추가 수주 목표 · 3본부 몫',bon:'3',rev:30.14,out:15.61,s:5,e:12,note:'대상 미정 · 부족분 비율로 나눈 값',on:1},
- {kind:'new',id:'n1',name:'부산은행 AX',bon:'3',rev:9.2,out:0,s:3,e:12,prob:90,note:'금액은 추정 (우리은행 PB AI의 절반) · 외주비 미정',on:0},
- {kind:'new',id:'n2',name:'농협상호금융',bon:'3',rev:0.5,out:0,s:1,e:12,prob:90,note:'금액은 추정 (5MM 이상) · 외주비 미정',on:0},
- {kind:'new',id:'n3',name:'IBK 컨설팅',bon:'2',rev:0,out:0,s:2,e:12,prob:90,note:'5~10MM · 금액 협의 전 (직접 입력)',on:0},
- {kind:'new',id:'n4',name:'IM뱅크 디자인 · 퍼블리싱',bon:'2',rev:0.2,out:0,s:2,e:12,prob:90,note:'금액은 추정 (2MM)',on:0}];
+ {kind:'sal',id:'s1',name:'금융결제원 UI/UX 자문',bon:'3',rev:0.27,out:0,s:1,e:12,tier:1,note:'재계약',on:1},
+ {kind:'sal',id:'s2',name:'DB손보 PA 모바일 고도화',bon:'2',rev:4.64,out:0.85,s:4,e:12,tier:2,note:'',on:1},
+ {kind:'sal',id:'s3',name:'DB손보 CM 장기인수심사 고도화',bon:'2',rev:9.38,out:3.99,s:5,e:12,tier:2,note:'12/7 추가 · 외주비는 가정',on:1},
+ {kind:'sal',id:'s4',name:'CU Visitor 외국인 모바일웹',bon:'2',rev:2.00,out:0.62,s:1,e:12,tier:2,note:'',on:1},
+ {kind:'sal',id:'s5',name:'IBK 2차 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,tier:2,note:'외주비는 2건 합계 안분',on:1},
+ {kind:'sal',id:'s6',name:'DGB PI 컨설팅',bon:'2',rev:0.90,out:0.195,s:2,e:12,tier:2,note:'외주비는 2건 합계 안분',on:1},
+ {kind:'sal',id:'s7',name:'더본코리아 홈페이지',bon:'3',rev:3.49,out:1.04,s:3,e:12,tier:3,note:'',on:1},
+ {kind:'sal',id:'s8',name:'현대 이지웰 UI/UX 컨설팅',bon:'3',rev:2.17,out:0.79,s:1,e:12,tier:3,note:'',on:1},
+ {kind:'sal',id:'s9',name:'IBK 디지털뱅킹 2차',bon:'2',rev:0.99,out:0.21,s:11,e:12,tier:3,note:'외주비는 2건 합계 안분',on:1},
+ {kind:'sal',id:'s10',name:'SK SUNI UI/UX 진단',bon:'3',rev:0.55,out:0.12,s:12,e:12,tier:3,note:'외주비는 2건 합계 안분',on:1},
+ {kind:'add',id:'a1',name:'추가 수주 목표 · 2본부 몫',bon:'2',rev:15.10,out:7.82,s:5,e:12,note:'대상 미정 · 부족분 비율 배분',on:1},
+ {kind:'add',id:'a2',name:'추가 수주 목표 · 3본부 몫',bon:'3',rev:30.14,out:15.61,s:5,e:12,note:'대상 미정 · 부족분 비율 배분',on:1},
+ {kind:'new',id:'n1',name:'부산은행 AX',bon:'3',rev:9.2,out:4.77,s:3,e:12,tier:1,note:'12/7 등재 · 금액 추정 (우리은행 PB AI의 1/2) · 외주비 가정 (52%)',on:1},
+ {kind:'new',id:'n2',name:'농협상호금융',bon:'3',rev:0.5,out:0.26,s:1,e:12,tier:1,note:'12/7 등재 · 금액 추정 (5MM 이상) · 외주비 가정 (52%)',on:1},
+ {kind:'new',id:'n3',name:'IBK 컨설팅',bon:'2',rev:0,out:0,s:2,e:12,tier:1,note:'12/7 등재 · 5~10MM · 금액 협의 전 (직접 입력)',on:1},
+ {kind:'new',id:'n4',name:'IM뱅크 디자인 · 퍼블리싱',bon:'2',rev:0.2,out:0.10,s:2,e:12,tier:1,note:'12/7 등재 · 금액 추정 (2MM) · 외주비 가정 (52%)',on:1}];
 const FIX={'2':27.65,'3':26.25},LAB={'2':21.1,'3':19.6},TGT={'2':2.0,'3':2.0};
 const OVER=[['우리은행 PB AI','1,068 → 1,013','+9.5',36.8,37.8,'+2.68','타당','gn','이익률 최고 · 부산은행 · 농협 AX 영업으로 연결'],
  ['롯데 스마트면세 연동','1,143 → 985','+2.9',22.9,20.3,'+0.42','타당','gn','운영 고객에서 파생된 건'],
@@ -175,21 +180,24 @@ const LOW8=[['하나은행 비대면','17개월',44.8,59,13.5,10.5],['새마을�
 const BENCH=[[1.3,.5],[.9,.3],[8.3,2.3],[7.3,4.6],[8.9,2.6],[4.5,1.2],[4.9,1.0],[3.9,.5],[1.8,.2],[1.6,.4],[2.0,0],[6.0,0]];
 const MX={rows:[[1200,'1,200만원 이상','컨설팅 · PI · AX 구축'],[1000,'1,000만원','견적 평단가 기준'],[900,'900만원','주관사 요구 등으로 낮아진 건'],[800,'800만원 이하','단순 운영 · 유지보수']],
  cols:[[0.3,'정직원 중심','외주 MM 25% 이하 · 컨설팅'],[1.6,'혼합 (기준형)','정직원 1 : 외주 1.6 · 구축'],[4.0,'외주 중심','외주 MM 80% 이상 · 운영 · 대형']],
- tx:{'1200,0':'초과 투입이 없을 때만 수주. 비상주 동시 수행 건 우선','1200,1':'가장 먼저 영업할 유형','1200,2':'외주비가 계약금액의 50%를 넘으면 본부장 승인',
+ tx:{'1200,0':'초과 투입이 없을 때만 수주. 비상주 동시 수행 건 우선','1200,1':'최우선 영업 유형','1200,2':'외주비가 계약금액의 50%를 넘으면 본부장 승인',
  '1000,0':'1.5건 동시 수행이 가능한 건만','1000,1':'외주 단가를 계약 전에 확정','1000,2':'외주를 관리할 PM을 정직원으로 확보',
  '900,0':'고정비 미회수. 후속 사업이 확정된 건만 사유 보고','900,1':'외주 단가를 낮추거나 벤치 인력을 투입하는 건','900,2':'평단가는 낮아도 규모가 큰 운영 · 대형 건',
- '800,0':'외주를 늘려도 필요 수준에 미달','800,1':'외주를 늘려도 필요 수준에 미달','800,2':'벤치 해소용 3개월 이하 건만 예외'}};
+ '800,0':'외주를 늘려도 필요 수준에 미달','800,1':'외주를 늘려도 필요 수준에 미달','800,2':'벤치 해소 목적 3개월 이하 건만 예외'}};
 const TEAMS=[['IBK 리빌딩팀',7,'구축','IBK 디지털뱅킹 리빌딩','~2027년 7월'],['우리은행 PB AI팀',12,'구축 · AX','우리은행 PB AI 에이전트','~2027년 9월'],['KB 헬스케어팀',5,'구축','KB 헬스케어 플랫폼','~2027년 12월'],
  ['보험 · 금융팀',6,'구축 · 제안','보험 3명: DB 보장분석 등 / 금융 3명: PI · 컨설팅 제안',''],['커머스 · 운영팀',5,'운영 · 구축','롯데면세점 운영 · 이마트24 · 소액 구축','']];
 /* ===== 상태와 계산 ===== */
-const KEY='plan2027-v2';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.bon=st.bon||'all';st.w=!!st.w;const MX0={out:700,over:11,tgt:4.0};st.mx=Object.assign({},MX0,st.mx||{});
+const KEY='plan2027-v3';let st=JSON.parse(localStorage.getItem(KEY)||'{}');st.on=st.on||{};st.rev=st.rev||{};st.out=st.out||{};st.tier=st.tier||{};st.bon=st.bon||'all';st.w=!!st.w;const MX0={out:700,over:11,tgt:4.0};st.mx=Object.assign({},MX0,st.mx||{});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const f1=v=>(Math.round(v*10)/10).toFixed(1),f2=v=>(Math.round(v*100)/100).toFixed(2),sg=v=>(v>=0?'+':'')+f1(v),cm=n=>Math.round(n).toLocaleString('ko-KR');
 const isOn=i=>(i.id in st.on)?st.on[i.id]:!!i.on,rv=i=>(i.id in st.rev)?st.rev[i.id]:i.rev,ou=i=>(i.id in st.out)?st.out[i.id]:i.out;
-const wt=i=>(st.w&&i.prob)?i.prob/100:1;
-function calc(bon){const r={rev:0,outCon:0,outSal:0,con:0,sal:0,add:0,m:Array.from({length:12},()=>({rev:0,out:0}))};
- for(const i of ITEMS){if(!isOn(i)||(bon!=='all'&&i.bon!==bon))continue;const w=wt(i),a=rv(i)*w,b=ou(i)*w;r.rev+=a;
-  if(i.kind==='con'){r.outCon+=b;r.con+=a}else{r.outSal+=b;if(i.kind==='sal')r.sal+=a;else r.add+=a}
+const TP=[100,90,60,30],tr_=i=>(i.id in st.tier)?st.tier[i.id]:i.tier;
+const wt=i=>(st.w&&i.tier!=null)?TP[tr_(i)]/100:1;
+function offs(){const o={'2':0,'3':0};for(const i of ITEMS)if(i.kind==='new'&&isOn(i))o[i.bon]+=rv(i)*wt(i);return o}
+function eff(i,o){if(i.kind==='add'){const base=rv(i),left=Math.max(0,base-o[i.bon]);return{a:left,b:base?ou(i)*left/base:0,cut:base-left}}const w=wt(i);return{a:rv(i)*w,b:ou(i)*w}}
+function calc(bon){const r={rev:0,outCon:0,outSal:0,con:0,sal:0,add:0,rows:[],m:Array.from({length:12},()=>({rev:0,out:0}))},o=offs();
+ for(const i of ITEMS){if(!isOn(i)||(bon!=='all'&&i.bon!==bon))continue;const {a,b}=eff(i,o);r.rev+=a;r.rows.push({i,a,b});
+  if(i.kind==='con'){r.outCon+=b;r.con+=a}else{r.outSal+=b;if(i.kind==='add')r.add+=a;else r.sal+=a}
   const n=i.e-i.s+1;for(let k=i.s;k<=i.e;k++){r.m[k-1].rev+=a/n;r.m[k-1].out+=b/n}}
  r.fix=bon==='all'?FIX['2']+FIX['3']:FIX[bon];r.lab=bon==='all'?LAB['2']+LAB['3']:LAB[bon];r.dir=r.fix-r.lab;r.target=bon==='all'?4.0:TGT[bon];
  r.out=r.outCon+r.outSal;r.cm=r.rev-r.out;r.op=r.cm-r.fix;return r}
@@ -199,34 +207,34 @@ function nav(cur){const n=document.getElementById('nav');n.innerHTML=PAGES.map(p
 const hb=(n,v,max,lab,col)=>`<div class="hb"><span class="n">${n}</span><span class="track"><span class="fill" style="width:${Math.max(1,v/max*100)}%;background:${col||'var(--md)'}"></span></span><span class="v">${lab}</span></div>`;
 const dv=(n,v,max,lab)=>`<div class="div"><span class="n">${n}</span><span class="l">${v<0?`<b class="neg">${lab}</b><i style="width:${-v/max*70}%"></i>`:''}</span><span class="r">${v>=0?`<i style="width:${v/max*70}%"></i><b class="pos">${lab}</b>`:''}</span></div>`;
 const seg=()=>`<div class="seg" role="group" aria-label="본부 선택">${[['all','합산'],['2','2본부'],['3','3본부']].map(b=>`<button data-bon="${b[0]}" class="${st.bon===b[0]?'on':''}">${b[1]}</button>`).join('')}</div>`;
-function kpis(r){const k=(h,cls,l,v,d)=>`<a class="kpi ${cls}" href="#${h}"><div class="lab">${l}</div><div class="num">${v}<small>억원</small></div><div class="d">${d}</div><span class="go">보기 →</span></a>`;return `<div class="kpis">
-${k('projects','','매출',f1(r.rev),`계약 ${f1(r.con)} · 영업 ${f1(r.sal)} · 추가 ${f1(r.add)}`)}${k('projects','','외주비 · 계약분',f1(r.outCon),'이미 계약된 건')}${k('sales','','외주비 · 영업분',f1(r.outSal),'영업 리스트 + 추가 수주')}
-${k('org','','내부인건비',f1(r.lab),'인력 51명 기준')}${k('goal','','직접비 · 간접비',f1(r.dir),'경영전략실 배분 기준')}${k('sim','op '+(r.op<0?'neg':''),'영업이익',sg(r.op),`목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원`)}</div>`}
+function kpis(r){const k=(h,cls,l,v,d)=>`<a class="kpi ${cls}" href="#sim" data-goopen="${h}"><div class="lab">${l}</div><div class="num">${v}<small>억원</small></div><div class="d">${d}</div><span class="go">산출 내역 →</span></a>`;return `<div class="kpis wide">
+${k('b-rev','','매출',f1(r.rev),`계약 ${f1(r.con)} · 영업 ${f1(r.sal)} · 추가 수주 ${f1(r.add)}`)}${k('b-outc','','외주비 · 계약분',f1(r.outCon),'계약 완료 건')}${k('b-outs','','외주비 · 영업분',f1(r.outSal),'영업 리스트 + 추가 수주 목표')}
+${k('b-lab','','내부인건비',f1(r.lab),'인력 51명 기준')}${k('b-dir','','직접비 · 간접비',f1(r.dir),'경영전략실 배분 기준')}${k('b-op','op '+(r.op<0?'neg':''),'영업이익',sg(r.op),`목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원`)}</div>`}
 /* ===== 한눈에 ===== */
-function vHome(){const r=calc('all');const S=[['settle','결산','2026년에 무엇이 문제였나','-1.2억원','neg','목표 13.5억원에 14.7억원 미달'],['diag','진단','왜 손해가 났는가','-22만원','neg','정직원 한 사람이 한 달에 모자란 돈'],
- ['goal','목표','2027년에 얼마를 남기는가','+4.0억원','pos','매출 114.3억원 · 본부별 2.0억원'],['strat','전략','어떻게 이익을 낼 것인가','3배수','pur','영업 리스트 17건 · 약 136억원 확보'],['org','조직','누가 어떻게 움직이는가','5개 팀','pur','2 · 3본부 통합 · 51명']];
- return `<div class="eyebrow">컨버전스 2 · 3본부</div><h1>2026년은 1.2억원 손실, 2027년은 4.0억원 이익을 목표로 합니다</h1>
-<p class="lead">다섯 화면을 순서대로 보시면 됩니다. 각 화면 안에서 근거를 펼쳐 볼 수 있습니다.</p>
-<div class="story">${S.map((s,i)=>`<a href="#${s[0]}"><span class="k">${i+1}. ${s[2]}</span><span class="t">${s[1]}</span><span class="big ${s[4]}" style="font-size:36px;margin:10px 0 4px">${s[3]}</span><span class="sub">${s[5]}</span><span class="m">자세히 보기 →</span></a>`).join('')}</div>
-<h2>2027년 예상 손익</h2><p class="sub ctr">프로젝트 리스트와 영업 리스트에서 선택한 건을 모두 더한 값입니다. 박스를 누르면 해당 화면으로 갑니다.</p>${kpis(r)}
-<div class="card" style="margin-top:16px"><h3>월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}</div>
+function vHome(){const r=calc('all');const S=[['settle','결산','2026년 실적과 목표 대비 차이','-1.2억원','neg','목표 13.5억원 대비 14.7억원 미달'],['diag','진단','손실 원인 분석','-22만원','neg','정직원 1MM당 공헌이익 부족액'],
+ ['goal','목표','2027년 손익 목표','+4.0억원','pos','매출 114.3억원 · 본부별 2.0억원'],['strat','전략','이익 확보 전략','3배수','pur','영업 리스트 17건 · 약 136억원 확보'],['org','조직','조직 · 인력 운영','5개 팀','pur','2 · 3본부 통합 · 51명']];
+ return `<div class="eyebrow">컨버전스 2 · 3본부</div><h1>2026년 영업이익 -1.2억원 → 2027년 목표 +4.0억원</h1>
+<p class="lead">결산 · 진단 · 목표 · 전략 · 조직 순 구성 · 화면별 근거 자료 포함</p>
+<div class="story">${S.map((s,i)=>`<a href="#${s[0]}"><span class="k">${i+1}. ${s[2]}</span><span class="t">${s[1]}</span><span class="big ${s[4]}" style="font-size:36px;margin:10px 0 4px">${s[3]}</span><span class="sub">${s[5]}</span><span class="m">상세 →</span></a>`).join('')}</div>
+<h2>2027년 예상 손익</h2><p class="sub ctr">프로젝트 리스트 · 영업 리스트 선택 건 합계 기준 · 항목 선택 시 산출 내역으로 이동</p>${kpis(r)}
+<div class="card wide" style="margin-top:16px"><h3 style="font-size:20px">월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}</div>
 <div class="chips"><a class="chip go" href="#sim">손익 추이</a><a class="chip" href="#projects">프로젝트 리스트</a><a class="chip" href="#sales">영업 리스트</a></div>`}
 /* ===== 결산 ===== */
 function vSettle(){const mx=Math.max(...BENCH.map(b=>b[0]+b[1]));
- return `<div class="eyebrow">1. 결산</div><h1>2026년 영업이익은 -1.2억원, 목표보다 14.7억원 모자랐습니다</h1>
-<p class="lead">손해가 난 곳은 세 곳입니다. 계획만큼 수주하지 못했고, 낮게 견적하고 더 많이 투입했고, 프로젝트에 들어가지 못한 인력이 있었습니다.</p>
-<div class="card"><h3>목표 13.5억원이 -1.2억원이 된 과정</h3><div class="flow">
-<div class="step s"><div class="t">목표</div><div class="v">+13.5<small>억원</small></div><p>연초에 세운 영업이익 목표</p></div>
-<div class="step" data-op="−"><div class="t">① 매출 미달</div><div class="v">-7.5<small>억원</small></div><p>수주가 계획에 못 미침. 매출이 목표의 74%</p><a data-open="d1">근거 보기</a></div>
-<div class="step" data-op="−"><div class="t">② 이익률 미달</div><div class="v">-4.8<small>억원</small></div><p>낮게 견적하고 계획보다 많이 투입함</p><a data-open="d2">근거 보기</a></div>
-<div class="step" data-op="−"><div class="t">③ 비가동</div><div class="v">-7.9<small>억원</small></div><p>프로젝트에 투입되지 못함. 가동률 83.1%</p><a data-open="d3">근거 보기</a></div>
-<div class="step g" data-op="＋"><div class="t">간접비 배부 감소</div><div class="v">+5.6<small>억원</small></div><p>전사 간접비 배부가 줄어듦. 본부 활동과 무관</p></div>
+ return `<div class="eyebrow">1. 결산</div><h1>2026년 영업이익 -1.2억원, 목표 대비 14.7억원 미달</h1>
+<p class="lead">손실 요인 3가지: 수주 부진에 따른 매출 미달, 저가 견적과 초과 투입에 따른 이익률 미달, 미투입 인력의 비가동</p>
+<div class="card"><h3>영업이익 목표 대비 차이 분석 (+13.5억원 → -1.2억원)</h3><div class="flow">
+<div class="step s"><div class="t">목표</div><div class="v">+13.5<small>억원</small></div><p>연초 영업이익 목표</p></div>
+<div class="step" data-op="−"><div class="t">① 매출 미달</div><div class="v">-7.5<small>억원</small></div><p>수주 계획 미달 · 매출 달성률 74%</p><a data-open="d1">근거 보기</a></div>
+<div class="step" data-op="−"><div class="t">② 이익률 미달</div><div class="v">-4.8<small>억원</small></div><p>저가 견적 · 계획 대비 초과 투입</p><a data-open="d2">근거 보기</a></div>
+<div class="step" data-op="−"><div class="t">③ 비가동</div><div class="v">-7.9<small>억원</small></div><p>프로젝트 미투입 · 가동률 83.1%</p><a data-open="d3">근거 보기</a></div>
+<div class="step g" data-op="＋"><div class="t">간접비 배부 감소</div><div class="v">+5.6<small>억원</small></div><p>전사 간접비 배부 감소 · 본부 활동과 무관</p></div>
 <div class="step e" data-op="＝"><div class="t">실적</div><div class="v">-1.2<small>억원</small></div><p>2본부 -5.9억원 · 3본부 +4.7억원</p></div></div></div>
 <div class="grid g3" style="margin-top:14px">
-<div class="card"><h3>번 돈과 쓴 돈</h3>${hb('번 돈',50.55,51.8,'50.6억원','var(--md)')}<div class="sub">공헌이익 = 매출 105.7 - 외주비 55.2</div>${hb('쓴 돈',51.8,51.8,'51.8억원','var(--gy)')}<div class="sub">인건비 40.1 + 직접비 1.4 + 간접비 10.3</div><div class="callout red">번 돈이 쓴 돈보다 <span class="neg">1.2억원 적음</span></div></div>
-<div class="card"><h3>언제 손해가 났나</h3>${dv('1~4월',-9.5,9.5,'-9.5억원')}${dv('5~10월',-0.2,9.5,'-0.2억원')}${dv('11~12월',8.5,9.5,'+8.5억원')}<div class="callout red">손실은 <span class="neg">1~4월에 집중</span>, 11~12월에 만회</div></div>
-<div class="card"><h3>어느 본부에서</h3>${dv('2본부',-5.88,6,'-5.9억원')}${dv('3본부',4.69,6,'+4.7억원')}<div class="callout">3본부에는 우리은행 PB AI 매출 8.3억원 포함</div></div></div>
-<h2>세 가지 원인의 근거</h2>
+<div class="card"><h3>공헌이익과 총원가</h3>${hb('공헌이익',50.55,51.8,'50.6억원','var(--md)')}<div class="sub">공헌이익 = 매출 105.7 - 외주비 55.2</div>${hb('총원가',51.8,51.8,'51.8억원','var(--gy)')}<div class="sub">인건비 40.1 + 직접비 1.4 + 간접비 10.3</div><div class="callout red">공헌이익이 총원가에 <span class="neg">1.2억원 미달</span></div></div>
+<div class="card"><h3>기간별 영업이익</h3>${dv('1~4월',-9.5,9.5,'-9.5억원')}${dv('5~10월',-0.2,9.5,'-0.2억원')}${dv('11~12월',8.5,9.5,'+8.5억원')}<div class="callout red">손실은 <span class="neg">1~4월에 집중</span>, 11~12월에 회복</div></div>
+<div class="card"><h3>본부별 영업이익</h3>${dv('2본부',-5.88,6,'-5.9억원')}${dv('3본부',4.69,6,'+4.7억원')}<div class="callout">3본부에는 우리은행 PB AI 매출 8.3억원 포함</div></div></div>
+<h2>손실 요인별 근거</h2>
 <details id="d1"><summary><span class="no">1</span><span class="tt">매출 미달<small>제안 결과가 나온 13건 중 5건만 수주</small></span><span class="amt neg">-7.5억원</span></summary><div class="in">
 <div class="grid g2"><div><h3>2026년 제안 22건의 결과</h3><div class="stack"><div style="flex:5;background:var(--gn)">수주 5</div><div style="flex:10;background:var(--rd)">실주 10</div><div style="flex:3;background:var(--gy)">드랍 3</div><div style="flex:3;background:var(--lv)">미진행 3</div><div style="flex:1;background:var(--am)">1</div></div>
 <div class="legend"><span style="--c:var(--gn)">수주 5건 · 40.4억원</span><span style="--c:var(--rd)">실주 10건 · 51.3억원</span><span style="--c:var(--gy)">드랍 3건</span><span style="--c:var(--lv)">미진행 3건</span><span style="--c:var(--am)">대기 1건</span></div>
@@ -235,106 +243,106 @@ function vSettle(){const mx=Math.max(...BENCH.map(b=>b[0]+b[1]));
 <div class="callout red">실주 금액의 77%가 가격 경쟁과 수행 지연에 따른 신뢰 하락</div></div></div></div></details>
 <details id="d2"><summary><span class="no">2</span><span class="tt">이익률 미달<small>계약한 것보다 76MM을 더 투입</small></span><span class="amt neg">-4.8억원</span></summary><div class="in">
 <div class="grid g2"><div><h3>계약한 MM과 실제 수행한 MM</h3>${hb('계약',833,909,'833MM','var(--lv)')}${hb('수행',909,909,'909MM','var(--rd)')}<div class="callout red">초과 투입 +76MM (7건)</div></div>
-<div><h3>수행 평단가란</h3><div class="eq"><div class="b"><div class="lab">계약금액</div></div><div class="o">÷</div><div class="b"><div class="lab">실제 수행 MM</div><div class="sub">계약 MM + 초과 투입</div></div><div class="o">=</div><div class="b dk"><div class="lab">수행 평단가</div><div class="num">877<small>만원</small></div></div></div>
-<p class="note" style="margin-top:8px">계약 평단가는 965만원이었습니다. 사람을 더 넣으면 수행 평단가는 낮아지지만, 이익이 났는지는 계획 이익률로 따로 봐야 합니다.</p></div></div>
-<h3 style="margin-top:18px">초과 투입 7건, 해야 했던 프로젝트였나</h3>
-<div class="tbl"><table><thead><tr><th class="l">프로젝트</th><th>계약 → 수행 평단가 (만원)</th><th>초과 투입 (MM)</th><th>계획 → 실적 이익률</th><th>이익 (억원)</th><th class="l">2027년 기준 판단</th></tr></thead><tbody>
-${OVER.map(o=>`<tr><td class="l"><b>${o[0]}</b></td><td>${o[1]}</td><td class="neg"><b>${o[2]}</b></td><td>${o[3]==null?'미설정':o[3]+'%'} → <b class="${o[4]>=15?'pos':o[4]>=10?'':'amb'}">${o[4]}%</b></td><td>${o[5]}</td><td class="l"><span class="pill ${o[7]}">${o[6]}</span><div class="note">${o[8]}</div></td></tr>`).join('')}</tbody></table></div>
-<div class="callout">7건 모두 이익은 냈습니다. 문제는 계획 이익률 15% 미만으로 착수한 4건이며, 수행이 아니라 견적 단계의 문제입니다.</div></div></details>
+<div><h3>수행 평단가 산식</h3><div class="eq"><div class="b"><div class="lab">계약금액</div></div><div class="o">÷</div><div class="b"><div class="lab">실제 수행 MM</div><div class="sub">계약 MM + 초과 투입</div></div><div class="o">=</div><div class="b dk"><div class="lab">수행 평단가</div><div class="num">877<small>만원</small></div></div></div>
+<p class="note" style="margin-top:8px">계약 평단가 965만원. 초과 투입 시 수행 평단가는 하락하나, 이익 여부는 계획 이익률로 별도 판단</p></div></div>
+<h3 style="margin-top:18px">초과 투입 7건의 수주 타당성 점검</h3>
+<div class="tbl"><table><thead><tr><th>프로젝트</th><th>계약 → 수행 평단가 (만원)</th><th>초과 투입 (MM)</th><th>계획 → 실적 이익률</th><th>이익 (억원)</th><th>2027년 기준 판단</th></tr></thead><tbody>
+${OVER.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td class="neg"><b>${o[2]}</b></td><td>${o[3]==null?'미설정':o[3]+'%'} → <b class="${o[4]>=15?'pos':o[4]>=10?'':'amb'}">${o[4]}%</b></td><td>${o[5]}</td><td><span class="pill ${o[7]}">${o[6]}</span><div class="note">${o[8]}</div></td></tr>`).join('')}</tbody></table></div>
+<div class="callout">7건 모두 이익 실현. 쟁점은 계획 이익률 15% 미만으로 착수한 4건 · 수행이 아닌 견적 단계의 문제</div></div></details>
 <details id="d3"><summary><span class="no">3</span><span class="tt">비가동<small>가동률 83.1%, 벤치의 절반이 3~5월에 집중</small></span><span class="amt neg">-7.9억원</span></summary><div class="in">
 <div class="grid g2"><div><h3>가동률</h3>${hb('2026년',83.1,100,'83.1%','var(--rd)')}${hb('현실 하한',85,100,'85%','var(--lv)')}${hb('2027 목표',90,100,'90%','var(--dk)')}
 <div class="callout">벤치 64.9MM 중 휴가는 13.6MM. 나머지 51.3MM이 실제 벤치</div><p class="note" style="margin-top:8px">공통 · 제안 · 벤치 인건비 7.45억원 + 공통 직접비 0.48억원</p></div>
 <div><h3>월별 벤치 MM</h3><div class="cols">${BENCH.map((b,i)=>`<div><b>${f1(b[0]+b[1])}</b><i style="height:${b[1]/mx*100}px;background:var(--lv);border-radius:6px 6px 0 0"></i><i style="height:${b[0]/mx*100}px;border-radius:0;background:${i>=2&&i<=4?'var(--rd)':'var(--md)'}"></i>${i+1}월</div>`).join('')}</div>
 <div class="legend" style="margin-top:8px"><span style="--c:var(--md)">실제 벤치</span><span style="--c:var(--lv)">휴가</span><span style="--c:var(--rd)">3~5월 (실제 벤치의 48%)</span></div></div></div></div></details>
-<div class="chips"><a class="chip go" href="#diag">다음: 왜 손해가 났는가 →</a></div>`}
+<div class="chips"><a class="chip go" href="#diag">다음: 진단 →</a></div>`}
 /* ===== 진단 ===== */
-function vDiag(){return `<div class="eyebrow">2. 진단</div><h1>정직원 한 사람이 한 달에 943만원을 벌고 966만원을 썼습니다</h1>
-<p class="lead">일할수록 22만원씩 모자랐습니다. 원인은 낮은 견적과 초과 투입이 절반씩입니다.</p>
-<div class="card"><h3>정직원 한 사람이 한 달에 벌어온 돈과 든 돈</h3><div class="eq">
-<div class="b"><div class="lab">벌어온 돈 · 공헌이익</div><div class="num pur">943<small>만원</small></div><div class="sub">매출 - 외주비</div></div><div class="o neg">&lt;</div>
-<div class="b"><div class="lab">든 돈 · 총원가</div><div class="num">966<small>만원</small></div><div class="sub">인건비 + 직접비 + 간접비</div></div><div class="o">→</div>
-<div class="b rd"><div class="lab">모자란 돈</div><div class="num neg">22<small>만원</small></div><div class="sub">2026년 영업이익 -1.2억원</div></div><div class="o">→</div>
-<div class="b dk"><div class="lab">2027년에 필요한 돈</div><div class="num">1,224<small>만원</small></div><div class="sub" style="color:#CFC3E6">총원가 + 목표 영업이익</div></div></div></div>
+function vDiag(){return `<div class="eyebrow">2. 진단</div><h1>정직원 1MM당 공헌이익 943만원, 총원가 966만원</h1>
+<p class="lead">1MM당 22만원 손실 구조. 원인은 저가 견적(영업)과 초과 투입(관리)이 각각 절반</p>
+<div class="card"><h3>정직원 1MM당 공헌이익과 총원가</h3><div class="eq">
+<div class="b"><div class="lab">공헌이익</div><div class="num pur">943<small>만원</small></div><div class="sub">매출 - 외주비</div></div><div class="o neg">&lt;</div>
+<div class="b"><div class="lab">총원가</div><div class="num">966<small>만원</small></div><div class="sub">인건비 + 직접비 + 간접비</div></div><div class="o">→</div>
+<div class="b rd"><div class="lab">부족액</div><div class="num neg">22<small>만원</small></div><div class="sub">2026년 영업이익 -1.2억원</div></div><div class="o">→</div>
+<div class="b dk"><div class="lab">2027년 필요 공헌이익</div><div class="num">1,224<small>만원</small></div><div class="sub" style="color:#CFC3E6">총원가 + 목표 영업이익</div></div></div></div>
 <div class="grid g2" style="margin-top:14px">
-<div class="card" style="border-top:5px solid var(--rd)"><h3>원인 ① 낮은 견적 · 영업의 문제</h3><p class="sub">이익은 수주할 때 이미 정해집니다</p>
+<div class="card" style="border-top:5px solid var(--rd)"><h3>원인 ① 저가 견적 (영업)</h3><p class="sub">이익은 수주 시점에 결정</p>
 ${hb('20% 이상 계획 10건',24.3,24.3,'24.3%','var(--gn)')}${hb('15% 미만 계획 8건',5.1,24.3,'5.1%','var(--rd)')}
-<div class="callout red">수행 단가를 <span class="neg">99만원</span> 낮춤. 계약 단가를 올려야 해결됩니다</div></div>
-<div class="card" style="border-top:5px solid var(--am)"><h3>원인 ② 초과 투입 · 관리의 문제</h3><p class="sub">계약한 MM보다 더 많이 투입했습니다</p>
+<div class="callout red">수행 단가 <span class="neg">99만원</span> 하락 요인 · 계약 단가 인상으로 해소</div></div>
+<div class="card" style="border-top:5px solid var(--am)"><h3>원인 ② 초과 투입 (관리)</h3><p class="sub">계약 MM 대비 초과 투입</p>
 ${hb('정직원 MM 계획',363.5,451.7,'363.5MM','var(--lv)')}${hb('정직원 MM 실적',451.7,451.7,'451.7MM (+24%)','var(--am)')}
-<div class="callout am">수행 단가를 <span class="amb">91만원</span> 낮춤. 수행 MM을 계약 안에서 끝내야 해결됩니다</div></div></div>
-<div class="card" style="margin-top:14px"><h3>그래서 2027년 수행 단가는</h3><div class="eq">
+<div class="callout am">수행 단가 <span class="amb">91만원</span> 하락 요인 · 계약 MM 내 수행 완료로 해소</div></div></div>
+<div class="card" style="margin-top:14px"><h3>2027년 수행 단가 목표</h3><div class="eq">
 <div class="b"><div class="lab">2026년 수행 단가</div><div class="num pur">711<small>만원</small></div></div><div class="o">＋</div>
 <div class="b am"><div class="lab">관리 · 초과 투입 해소</div><div class="num amb">+91<small>만원</small></div></div><div class="o">＋</div>
 <div class="b rd"><div class="lab">영업 · 계약 단가 인상</div><div class="num neg">+99<small>만원</small></div></div><div class="o">＝</div>
 <div class="b dk"><div class="lab">2027년 수행 단가</div><div class="num">900<small>만원</small></div></div></div>
-<div class="callout">외주를 늘리는 것으로는 해결되지 않습니다. 2026년 외주 1MM당 남은 돈은 55만원이라, 외주를 2배로 늘려도 +1.8억원에 그칩니다.</div></div>
+<div class="callout">외주 확대로는 해소 불가. 2026년 외주 1MM당 마진 55만원 · 외주를 2배로 늘려도 +1.8억원 수준</div></div>
 <h2>근거</h2>
 <details><summary><span class="no">1</span><span class="tt">이익률 15% 미만으로 계획한 8건<small>외주 · 매입이 많은 6건은 모두 계획보다 더 떨어짐</small></span></summary><div class="in">
-<div class="tbl"><table><thead><tr><th class="l">프로젝트</th><th>기간</th><th>매출 (억원)</th><th>외주 · 매입 비중</th><th>계획 이익률</th><th>실적 이익률</th></tr></thead><tbody>
-${LOW8.map(o=>`<tr><td class="l"><b>${o[0]}</b></td><td>${o[1]}</td><td>${f1(o[2])}</td><td>${o[3]?o[3]+'%':'-'}</td><td>${o[4]}%</td><td><b class="${o[5]<o[4]?'neg':'pos'}">${o[5]}% ${o[5]<o[4]?'▼':'▲'}</b></td></tr>`).join('')}</tbody></table></div>
-<div class="callout red">8건의 매출은 81.5억원으로 3년간 종료 24건 매출의 54%입니다. 매출은 크지만 이익은 작았습니다.</div></div></details>
-<details><summary><span class="no">2</span><span class="tt">초과 투입 7건의 점검<small>결산 화면의 "이익률 미달" 근거와 같습니다</small></span></summary><div class="in"><a class="chip" href="#settle" data-goopen="d2">결산의 초과 투입 7건 보기</a></div></details>
-<div class="chips"><a class="chip go" href="#goal">다음: 2027년 목표 →</a></div>`}
+<div class="tbl"><table><thead><tr><th>프로젝트</th><th>기간</th><th>매출 (억원)</th><th>외주 · 매입 비중</th><th>계획 이익률</th><th>실적 이익률</th></tr></thead><tbody>
+${LOW8.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${f1(o[2])}</td><td>${o[3]?o[3]+'%':'-'}</td><td>${o[4]}%</td><td><b class="${o[5]<o[4]?'neg':'pos'}">${o[5]}% ${o[5]<o[4]?'▼':'▲'}</b></td></tr>`).join('')}</tbody></table></div>
+<div class="callout red">8건 매출 81.5억원 · 3년간 종료 24건 매출의 54%. 매출 규모 대비 이익 기여 저조</div></div></details>
+<details><summary><span class="no">2</span><span class="tt">초과 투입 7건의 점검<small>결산 화면의 "이익률 미달" 근거와 동일</small></span></summary><div class="in"><a class="chip" href="#settle" data-goopen="d2">결산 · 초과 투입 7건 점검</a></div></details>
+<div class="chips"><a class="chip go" href="#goal">다음: 목표 →</a></div>`}
 /* ===== 목표 ===== */
 function bonCard(b,nm){const r=calc(b),t=r.rev||1;return `<div class="card" style="${b==='all'?'border:2px solid var(--dk)':''}"><div class="row" style="margin:0 0 6px;justify-content:space-between"><h3 style="margin:0">${nm}</h3><span class="pill ${r.op>=r.target?'gn':'rd'}">목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}</span></div>
 <div class="lab">매출 목표</div><div class="big pur">${f1(r.rev)}<small>억원</small></div>
-<div class="lab" style="margin-top:10px">어디서 버는가</div><div class="stack"><div style="flex:${r.con};background:var(--dk)">${f1(r.con)}</div><div style="flex:${r.sal};background:var(--md)">${f1(r.sal)}</div><div style="flex:${r.add};background:var(--lv);color:var(--dk)">${f1(r.add)}</div></div>
+<div class="lab" style="margin-top:10px">매출 구성</div><div class="stack"><div style="flex:${r.con};background:var(--dk)">${f1(r.con)}</div><div style="flex:${r.sal};background:var(--md)">${f1(r.sal)}</div><div style="flex:${r.add};background:var(--lv);color:var(--dk)">${f1(r.add)}</div></div>
 <div class="legend"><span style="--c:var(--dk)">계약 완료</span><span style="--c:var(--md)">영업 리스트</span><span style="--c:var(--lv)">추가 수주</span></div>
-<div class="lab" style="margin-top:12px">어디에 쓰는가</div>
+<div class="lab" style="margin-top:12px">비용 구성</div>
 ${hb('외주비 · 계약분',r.outCon,t,f1(r.outCon)+'억원','var(--am)')}${hb('외주비 · 영업분',r.outSal,t,f1(r.outSal)+'억원','#E8B93A')}${hb('내부인건비',r.lab,t,f1(r.lab)+'억원','var(--md)')}${hb('직접비 · 간접비',r.dir,t,f1(r.dir)+'억원','var(--gy)')}
-<div class="callout ${r.op<0?'red':r.op>=r.target?'gn':''}" style="display:flex;justify-content:space-between;align-items:center"><span>남는 돈 · 영업이익</span><span class="num ${r.op<0?'neg':'pur'}">${sg(r.op)}<small>억원</small></span></div></div>`}
-function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div><h1>2027년 목표는 매출 114.3억원, 영업이익 4.0억원입니다</h1>
-<p class="lead">2본부와 3본부가 2.0억원씩 맡습니다. 외주비는 이미 계약된 건과 앞으로 영업할 건으로 나누어 관리합니다. 아래 숫자는 리스트에서 선택한 건을 더해 계산합니다.</p>
-<div class="chips"><a class="chip go" href="#projects">프로젝트 리스트에서 고르기</a><a class="chip go" href="#sales">영업 리스트에서 고르기</a><a class="chip" href="#sim">월별 손익 추이</a></div>
+<div class="callout ${r.op<0?'red':r.op>=r.target?'gn':''}" style="display:flex;justify-content:space-between;align-items:center"><span>남는 이익 · 영업이익<span class="sub">목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원</span></span><span class="num ${r.op<0?'neg':'pur'}">${sg(r.op)}<small>억원</small></span></div></div>`}
+function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div><h1>2027년 목표: 매출 114.3억원, 영업이익 4.0억원</h1>
+<p class="lead">본부별 영업이익 목표 2.0억원. 외주비는 계약분과 영업분으로 구분 관리. 아래 수치는 리스트 선택 건 기준 자동 산출</p>
+<div class="chips"><a class="chip go" href="#projects">프로젝트 리스트</a><a class="chip go" href="#sales">영업 리스트</a><a class="chip" href="#sim">월별 손익 추이</a></div>
 <div class="grid g3">${bonCard('2','2본부')}${bonCard('3','3본부')}${bonCard('all','2 · 3본부 합산')}</div>
-<div class="card" style="margin-top:14px"><h3>합산 손익의 흐름</h3><div class="eq">
+<div class="card" style="margin-top:14px"><h3>합산 손익 구조</h3><div class="eq">
 <div class="b"><div class="lab">매출</div><div class="num pur">${f1(r.rev)}</div></div><div class="o">−</div>
 <div class="b am"><div class="lab">외주비</div><div class="num">${f1(r.out)}</div><div class="sub">계약분 ${f1(r.outCon)} + 영업분 ${f1(r.outSal)}</div></div><div class="o">＝</div>
 <div class="b"><div class="lab">공헌이익</div><div class="num pur">${f1(r.cm)}</div></div><div class="o">−</div>
 <div class="b"><div class="lab">인건비 + 직접 · 간접비</div><div class="num">${f1(r.fix)}</div></div><div class="o">＝</div>
 <div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div>
-<p class="note" style="margin-top:10px">인건비 배분 조정 3.9억원이 반영되면 영업이익은 ${sg(r.op+3.9)}억원입니다. 배분 조정은 경영전략실 협의 전입니다.</p></div>
+<p class="note" style="margin-top:10px">인건비 배분 조정 3.9억원 반영 시 영업이익 ${sg(r.op+3.9)}억원 · 배분 조정은 경영전략실 협의 전</p></div>
 <div class="grid g4" style="margin-top:14px">${[['견적 평단가','1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
-<p class="note ctr" style="margin-top:14px">본부 구분과 추가 수주의 본부별 몫, DB손보 CM의 외주비는 가정이며 확인이 필요합니다.</p>
-<div class="chips"><a class="chip go" href="#strat">다음: 어떻게 이익을 낼 것인가 →</a></div>`}
+<p class="note ctr" style="margin-top:14px">본부 구분, 추가 수주의 본부별 배분, DB손보 CM 외주비는 가정 · 확인 필요</p>
+<div class="chips"><a class="chip go" href="#strat">다음: 전략 →</a></div>`}
 /* ===== 전략 ===== */
-function vStrat(){const P=[['영업','영업 리스트를 3배수로','추가 수주 대상 영업 리스트가 없었음. 실주 51.3억원','17건','6월까지 영업 리스트 확보 · 약 136억원',['주 5회 고객 접촉, 월 3건 등재','기존 고객 후속 · 협력 채널 · AX 신규'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
- ['제안','이익이 남는 견적만','계획 이익률 15% 미만으로 4건 착수. 제안 승률 38%','20% 이상','견적의 계획 이익률 · 15% 미만은 불참',['수주 전략 매트릭스로 건별 판단','공수 검증 협의체 2회 (제안 전 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기'],
- ['수행','계약 MM 안에서 끝내기','정직원 MM이 계획보다 24% 많았음. 가동률 83.1%','11% 이내','초과 투입 · 수행 단가 900만원 · 가동률 90%',['수행 MM 매월 점검','변경계약 없는 추가 투입은 본부장 승인'],'data-open="sec3"','막는 장치 보기'],
- ['AX','단가는 지키고 MM은 줄이기','UX 단독 수요는 줄고 AX 구축 수요는 늘어남','1,000만원','견적 평단가 유지 · 수행 MM 절감',['외부망 · 비상주 건에 AX 에이전트 적용','반복 제작은 AX와 외주로 전환'],'data-open="sec4"','적용 방법 보기']];
+function vStrat(){const P=[['영업','영업 리스트 3배수 확보','추가 수주 대상 영업 리스트가 없었음. 실주 51.3억원','17건','6월까지 영업 리스트 확보 · 약 136억원',['주 5회 고객 접촉, 월 3건 등재','기존 고객 후속 · 협력 채널 · AX 신규'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
+ ['제안','계획 이익률 20% 이상 견적','계획 이익률 15% 미만으로 4건 착수. 제안 승률 38%','20% 이상','견적의 계획 이익률 · 15% 미만은 불참',['수주 전략 매트릭스로 건별 판단','공수 검증 협의체 2회 (제안 전 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기'],
+ ['수행','계약 MM 내 수행 완료','정직원 MM이 계획보다 24% 많았음. 가동률 83.1%','11% 이내','초과 투입 · 수행 단가 900만원 · 가동률 90%',['수행 MM 매월 점검','변경계약 없는 추가 투입은 본부장 승인'],'data-open="sec3"','통제 장치 보기'],
+ ['AX','단가 유지 · 투입 MM 절감','UX 단독 수요는 줄고 AX 구축 수요는 늘어남','1,000만원','견적 평단가 유지 · 수행 MM 절감',['외부망 · 비상주 건에 AX 에이전트 적용','반복 제작은 AX와 외주로 전환'],'data-open="sec4"','적용 방법 보기']];
  const M=st.mx,need=(53.9+M.tgt)/473*10000,cond=53.9/473*10000;const cell=(rt,j)=>{const ex=rt/(1+M.over/100),v=ex+MX.cols[j][0]*(ex-M.out);const k=v>=need?['gn','수주']:v>=cond?['am','조건부']:['rd','불참'];return `<div class="c ${k[0]}"><div class="top"><span class="pill ${k[0]}">${k[1]}</span><span class="v">${cm(v)}<small style="font-size:14px">만원</small></span></div><p>${MX.tx[rt+','+j]}</p></div>`};
  const cum=[3,6,9,12,15,17];
- return `<div class="eyebrow">4. 전략</div><h1>이익을 내는 방법은 네 가지입니다</h1>
-<p class="lead">영업 리스트를 3배수로 확보하고, 계획 이익률 20% 이상으로 견적하고, 초과 투입을 11% 이내로 막고, AX로 단가를 지키면서 투입을 줄입니다.</p>
-<div class="card"><h3>필요한 공헌이익 57.9억원, 어디까지 확보됐나</h3><div class="stack" style="height:40px"><div style="flex:17.36;background:var(--dk)">계약 완료 17.4</div><div style="flex:17.26;background:var(--md)">영업 리스트 17.3</div><div style="flex:21.81;background:var(--am)">추가 수주 21.8</div><div style="flex:1.47;background:var(--rd)"></div></div>
+ return `<div class="eyebrow">4. 전략</div><h1>이익 확보 전략 4가지: 영업 · 제안 · 수행 · AX</h1>
+<p class="lead">영업 리스트 3배수 확보 · 계획 이익률 20% 이상 견적 · 초과 투입 11% 이내 관리 · AX 기반 단가 유지와 투입 절감</p>
+<div class="card"><h3>필요 공헌이익 57.9억원 확보 현황</h3><div class="stack" style="height:40px"><div style="flex:17.36;background:var(--dk)">계약 완료 17.4</div><div style="flex:17.26;background:var(--md)">영업 리스트 17.3</div><div style="flex:21.81;background:var(--am)">추가 수주 21.8</div><div style="flex:1.47;background:var(--rd)"></div></div>
 <div class="legend"><span style="--c:var(--dk)">확보</span><span style="--c:var(--md)">미계약 · 수주 확률 반영 시 8.9억원</span><span style="--c:var(--am)">대상 미정 · 영업 리스트 필요</span><span style="--c:var(--rd)">부족 1.5억원</span></div></div>
 <div class="grid g4" style="margin-top:14px">${P.map(p=>`<div class="card pillar"><h3 style="font-size:18px;margin-bottom:2px">${p[0]}</h3><p class="sub">${p[1]}</p><div class="from"><b>2026년</b>${p[2]}</div><div class="arrow">▼</div><a class="to" ${p[6]}><div class="num pur">${p[3]}</div><div class="sub">${p[4]}</div><span class="more">${p[7]} →</span></a><ol>${p[5].map(a=>`<li>${a}</li>`).join('')}</ol></div>`).join('')}</div>
 <h2 id="sec1"><span class="no">1</span>영업 · 영업 리스트 확보 계획 (안)</h2>
 <div class="card"><div class="funnel"><div class="f" style="background:var(--lt)"><div class="lab">고객 접촉</div><div class="num pur">120회</div><div class="sub">주 5회 × 24주</div></div><div class="ar"><b>→</b>7회당 1건 (가정)</div>
-<div class="f" style="background:var(--md);color:#fff"><div class="lab" style="color:#E3DAF3">영업 리스트 등재</div><div class="num">17건 · 136억원</div><div style="font-size:14px">월 3건 · 추가 수주의 3배수</div><a href="#sales" data-goopen="pipe" style="display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:14px">지금까지 등재된 건 보기 →</a></div><div class="ar"><b>→</b>3건 중 1건 수주</div>
+<div class="f" style="background:var(--md);color:#fff"><div class="lab" style="color:#E3DAF3">영업 리스트 등재</div><div class="num">17건 · 136억원</div><div style="font-size:14px">월 3건 · 추가 수주의 3배수</div><a href="#sales" data-goopen="pipe" style="display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:14px">등재 현황 →</a></div><div class="ar"><b>→</b>3건 중 1건 수주</div>
 <div class="f" style="background:var(--dk);color:#fff"><div class="lab" style="color:#CFC3E6">추가 수주</div><div class="num">5건 · 45.2억원</div><div style="font-size:14px">구축 4건 + 운영 1건</div></div></div></div>
 <div class="grid g3" style="margin-top:14px">
-<div class="card"><h3>누가 주 몇 회 만나는가</h3>${[['영업대표 2명','주 3회','신규 고객 · 협력 채널'],['본부장','주 1회','기존 고객 임원'],['팀장 5명','주 1회','수행 고객의 후속 건 (돌아가며)'],['사업관리 2명','매주','영업 리스트 갱신 · 견적 검증']].map(w=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><b style="flex:0 0 96px">${w[0]}</b><span class="pill">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('')}</div>
-<div class="card"><h3>어디서 17건을 만드는가</h3>${hb('기존 고객 후속',7,7,'7건','var(--dk)')}${hb('협력 채널',4,7,'4건')}${hb('AX 구축 신규',4,7,'4건')}${hb('실주 고객 재접촉',2,7,'2건','var(--lv)')}</div>
-<div class="card"><h3>월별 누적 등재 목표</h3><div class="cols" style="height:120px">${cum.map((c,i)=>`<div><b>${c}건</b><i style="height:${c/17*80}px"></i>${i+1}월</div>`).join('')}</div><p class="note" style="margin-top:8px">3월까지 확정하면 5월 착수 2건, 5~6월 확정은 7~8월 착수 2건, 7~8월 확정은 9월 이후 1건</p></div></div>
-<div class="card" style="margin-top:14px"><h3>추가 영업 리스트 현황 (12/7 등재 4건)</h3><div class="tbl"><table><thead><tr><th class="l">건</th><th>투입 시점</th><th>규모</th><th>수주 확률</th></tr></thead><tbody>
-<tr><td class="l"><b>부산은행 AX</b></td><td>3~4월</td><td>약 9.2억원 (추정)</td><td><span class="pill gn">90%</span></td></tr><tr><td class="l"><b>농협상호금융</b></td><td>1월</td><td>5MM 이상 · 0.5억원 이상</td><td><span class="pill gn">90%</span></td></tr>
-<tr><td class="l"><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">90%</span></td></tr><tr><td class="l"><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">90%</span></td></tr></tbody></table></div>
-<p class="note" style="margin-top:8px">금액을 잡은 3건은 약 9.9억원으로 목표 136억원의 7%입니다. <a href="#sales">영업 리스트</a>에서 체크하면 손익에 반영됩니다.</p></div>
+<div class="card"><h3>고객 접촉 주체와 빈도</h3>${[['영업대표 2명','주 3회','신규 고객 · 협력 채널'],['본부장','주 1회','기존 고객 임원'],['팀장 5명','주 1회','수행 고객의 후속 건 (돌아가며)'],['사업관리 2명','매주','영업 리스트 갱신 · 견적 검증']].map(w=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><b style="flex:0 0 96px">${w[0]}</b><span class="pill">${w[1]}</span><span class="sub">${w[2]}</span></div>`).join('')}</div>
+<div class="card"><h3>17건 발굴 경로</h3>${hb('기존 고객 후속',7,7,'7건','var(--dk)')}${hb('협력 채널',4,7,'4건')}${hb('AX 구축 신규',4,7,'4건')}${hb('실주 고객 재접촉',2,7,'2건','var(--lv)')}</div>
+<div class="card"><h3>월별 누적 등재 목표</h3><div class="cols" style="height:120px">${cum.map((c,i)=>`<div><b>${c}건</b><i style="height:${c/17*80}px"></i>${i+1}월</div>`).join('')}</div><p class="note" style="margin-top:8px">3월까지 확정 시 5월 착수 2건 · 5~6월 확정 시 7~8월 착수 2건 · 7~8월 확정 시 9월 이후 1건</p></div></div>
+<div class="card" style="margin-top:14px"><h3>12/7 등재 4건 현황</h3><div class="tbl"><table><thead><tr><th>건</th><th>투입 시점</th><th>규모</th><th>Tier (수주 확률)</th></tr></thead><tbody>
+<tr><td><b>부산은행 AX</b></td><td>3~4월</td><td>약 9.2억원 (추정)</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>농협상호금융</b></td><td>1월</td><td>5MM 이상 · 0.5억원 이상</td><td><span class="pill gn">Tier1 · 90%</span></td></tr>
+<tr><td><b>IBK 컨설팅</b></td><td>2월</td><td>5~10MM · 협의 전</td><td><span class="pill gn">Tier1 · 90%</span></td></tr><tr><td><b>IM뱅크 디자인 · 퍼블리싱</b></td><td>2월 중순</td><td>2MM · 0.2억원</td><td><span class="pill gn">Tier1 · 90%</span></td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">금액 산정 3건 약 9.9억원 · 확보 목표 136억원의 7%. <a href="#sales">영업 리스트</a>에서 반영 여부와 Tier 조정</p></div>
 <h2 id="sec2"><span class="no">2</span>제안 · 수주 전략 매트릭스</h2>
-<p class="sub ctr">칸의 숫자는 그 조건에서 정직원 한 사람이 한 달에 남기는 공헌이익입니다. ${cm(need)}만원 이상이면 수주, ${cm(cond)}만원 이상이면 조건부, 그 아래는 불참입니다. 평단가가 낮아도 외주 비율이 높고 규모가 크면 수주할 수 있습니다.</p>
-<div class="card mxin"><b>기준 숫자를 바꾸면 아래 칸이 다시 계산됩니다</b><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준 숫자를 원래대로</button></div></div>
+<p class="sub ctr">칸의 수치 = 해당 조건의 정직원 1MM당 공헌이익. ${cm(need)}만원 이상 수주 · ${cm(cond)}만원 이상 조건부 · 미만 불참. 평단가가 낮아도 외주 비율과 규모가 크면 수주 가능</p>
+<div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
 <div class="card tbl"><div class="mx"><div class="h" style="background:var(--bg);color:var(--gy)">견적 평단가 ↓<small style="color:var(--gy)">수행 구조 →</small></div>${MX.cols.map(c=>`<div class="h">${c[1]}<small>${c[2]}</small></div>`).join('')}
 ${MX.rows.map(rw=>`<div class="rh">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(rw[0],j)).join('')}`).join('')}</div>
 <p class="note ctr" style="margin-top:12px">수행 단가 = 견적 평단가 ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%). 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 ${cm(M.out)}만원). 수주 기준 ${cm(need)}만원 = (고정비 53.9억원 + 목표 영업이익 ${f1(M.tgt)}억원) ÷ 정직원 473MM. 예외: 벤치 인력이 있을 때 3개월 이하 건은 한시 수주.</p></div>
-<h2 id="sec3"><span class="no">3</span>수행 · 초과 투입을 막는 장치</h2>
-<div class="grid g3">${[['수행 MM 매월 점검','계약 MM의 100% → 95% → 90%로 단계적으로 줄임'],['추가 투입은 승인제','변경계약 없는 추가 투입은 본부장 승인'],['비상주 동시 수행','비상주 인력은 1.5건을 동시에 수행']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
-<h2 id="sec4"><span class="no">4</span>AX · 단가는 지키고 투입은 줄이기</h2>
+<h2 id="sec3"><span class="no">3</span>수행 · 초과 투입 통제 장치</h2>
+<div class="grid g3">${[['수행 MM 매월 점검','계약 MM의 100% → 95% → 90%로 단계적 축소'],['추가 투입은 승인제','변경계약 없는 추가 투입은 본부장 승인'],['비상주 동시 수행','비상주 인력 1.5건 동시 수행']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
+<h2 id="sec4"><span class="no">4</span>AX · 단가 유지와 투입 절감</h2>
 <div class="grid g3">${[['리더급 AX 에이전트','외부망 · 비상주 프로젝트부터 적용'],['반복 제작 전환','반복되는 제작 업무는 AX와 외주로 전환'],['AI가 포함된 서비스 구축','견적 평단가 1,000만원을 유지하는 영업 유형']].map(a=>`<div class="card"><h3>${a[0]}</h3><p style="margin:0">${a[1]}</p></div>`).join('')}</div>
 <div class="chips"><a class="chip go" href="#org">다음: 조직 →</a></div>`}
 /* ===== 조직 ===== */
-function vOrg(){return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부를 통합해 도메인별 5개 팀으로 운영합니다</h1>
-<p class="lead">2027년 1월 인력은 51명입니다. 수주와 투입은 공수 검증 협의체가 먼저 보고 본부장이 결정합니다.</p>
+function vOrg(){return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부 통합, 도메인별 5개 팀 체제</h1>
+<p class="lead">2027년 1월 인력 51명. 수주와 투입은 공수 검증 협의체 사전 검토 후 본부장 결정</p>
 <div class="grid g3"><div class="card" style="text-align:center"><div class="lab">전체</div><div class="big pur">51<small>명</small></div><div class="sub">2본부 28명 · 3본부 23명</div></div>
 <div class="card" style="text-align:center"><div class="lab">가동</div><div class="big pos">46<small>명</small></div><div class="sub">기획 23 · 디자인 13 · 퍼블리싱 6 · PM 4</div></div>
 <div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">5<small>명</small></div><div class="sub">본부장 2 · 영업대표 1 · 신규 PMO 2</div></div></div>
@@ -343,56 +351,82 @@ function vOrg(){return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부를 
 <div class="grid g2" style="width:100%;max-width:640px"><div class="card" style="text-align:center;background:var(--bg)"><b>영업대표 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="card" style="text-align:center;background:var(--bg)"><b>사업관리 2명</b><div class="sub">투입 · 손익 검증 (외주 관리 병행)</div></div></div><div class="ln"></div></div>
 <div class="grid g5">${TEAMS.map(t=>`<div class="card team"><h3 style="margin-bottom:2px">${t[0]}</h3><div class="cnt">${t[1]}<small style="font-size:14px">명</small></div><span class="pill">${t[2]}</span><p style="font-size:14px;margin:8px 0 0">${t[3]}</p>${t[4]?`<div class="note">${t[4]}</div>`:''}</div>`).join('')}</div>
 <div class="stack" style="margin-top:14px"><div style="flex:24;background:var(--dk)">구축 3팀 24</div><div style="flex:6;background:var(--md)">보험 · 금융 6</div><div style="flex:5;background:var(--lv);color:var(--dk)">커머스 5</div><div style="flex:9;background:var(--am)">벤치 9</div></div>
-<p class="note">팀 44명 기준. 스태프 4명과 휴직 2명은 팀 정원 밖입니다.</p></div>
-<div class="grid g2" style="margin-top:14px"><div class="card"><h3>공수 검증 협의체가 보는 세 가지</h3>${[['입찰 · 제안 심사','수주 전'],['투입 인력 계획','수주 전'],['실행계획 심사','착수']].map((a,i)=>`<div class="row" style="margin:8px 0"><span class="pill">${i+1}</span><b>${a[0]}</b><span class="sub">${a[1]}</span></div>`).join('')}<p class="note">팀장 · PM과 월 1회, 안건이 생길 때마다 협의하고 본부장이 결정합니다.</p></div>
-<div class="card"><h3>팀 정원은 계약 매출로 정합니다</h3><div class="eq"><div class="b"><div class="lab">월 계약매출</div></div><div class="o">÷</div><div class="b"><div class="num pur" style="font-size:24px">1,000만원</div></div><div class="o">＝</div><div class="b dk"><div class="lab">팀 정원</div></div></div>
-<div class="callout">정원을 넘는 인원은 본부장이 다음 투입처를 정합니다. 추가 수주는 3 · 5 · 7월에 점검하고, 투입처가 정해지지 않은 인원은 그 달에 타 본부 지원과 전배를 검토합니다.</div></div></div>`}
+<p class="note ctr">팀 44명 기준 · 스태프 4명과 휴직 2명은 팀 정원 외</p></div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h3>공수 검증 협의체 심의 사항</h3>${[['입찰 · 제안 심사','수주 전'],['투입 인력 계획','수주 전'],['실행계획 심사','착수']].map((a,i)=>`<div class="row" style="margin:8px 0"><span class="pill">${i+1}</span><b>${a[0]}</b><span class="sub">${a[1]}</span></div>`).join('')}<p class="note ctr">팀장 · PM과 월 1회 정례 · 안건 발생 시 수시 협의 · 최종 결정은 본부장</p></div>
+<div class="card"><h3>팀 정원 산정 기준 (계약 매출)</h3><div class="eq"><div class="b"><div class="lab">월 계약매출</div></div><div class="o">÷</div><div class="b"><div class="num pur" style="font-size:24px">1,000만원</div></div><div class="o">＝</div><div class="b dk"><div class="lab">팀 정원</div></div></div>
+<div class="callout">정원 초과 인원은 본부장이 차기 투입처 지정. 추가 수주는 3 · 5 · 7월 점검 · 투입처 미정 인원은 해당 월에 타 본부 지원과 전배 검토</div></div></div>`}
 /* ===== 손익 추이 ===== */
-function chart(r){const W=1100,H=460,L=50,R=14,T=40,B=62,pw=(W-L-R)/12,fm=r.fix/12;const ms=r.m.map(m=>({rev:m.rev,cost:m.out+fm,op:m.rev-m.out-fm}));let c=0;const cum=ms.map(m=>c+=m.op);
+function chart(r){const W=1100,H=560,L=58,R=14,T=46,B=78,pw=(W-L-R)/12,fm=r.fix/12;const ms=r.m.map(m=>({rev:m.rev,cost:m.out+fm,op:m.rev-m.out-fm}));let c=0;const cum=ms.map(m=>c+=m.op);
  const hi=Math.max(...ms.map(m=>Math.max(m.rev,m.cost)),...cum,1),lo=Math.min(0,...cum),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let g='';const stp=hi-lo>40?10:hi-lo>16?4:2;
- for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#6B6577':'#ece8f3'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="16" fill="#6B6577">${v}</text>`;
- ms.forEach((m,i)=>{const x=L+i*pw,bw=pw*.3;g+=`<rect x="${x+pw*.16}" y="${y(m.rev)}" width="${bw}" height="${y(0)-y(m.rev)}" fill="#6A4C9C" rx="3"><title>${i+1}월 매출 ${f2(m.rev)}억원</title></rect><rect x="${x+pw*.16+bw+3}" y="${y(m.cost)}" width="${bw}" height="${y(0)-y(m.cost)}" fill="#B9A8D9" rx="3"><title>${i+1}월 비용 ${f2(m.cost)}억원</title></rect>
- <text x="${x+pw/2}" y="${H-B+26}" text-anchor="middle" font-size="18" font-weight="700">${i+1}월</text><text x="${x+pw/2}" y="${H-B+50}" text-anchor="middle" font-size="17" font-weight="700" fill="${m.op<0?'#C0392B':'#2E8B57'}">${sg(m.op)}</text>`});
- g+=`<polyline points="${cum.map((v,i)=>`${L+i*pw+pw/2},${y(v)}`).join(' ')}" fill="none" stroke="#2E8B57" stroke-width="3.5"/>`;
- cum.forEach((v,i)=>g+=`<circle cx="${L+i*pw+pw/2}" cy="${y(v)}" r="6" fill="${v<0?'#C0392B':'#2E8B57'}"/><text x="${L+i*pw+pw/2}" y="${y(v)-12}" text-anchor="middle" font-size="17" font-weight="800" fill="${v<0?'#C0392B':'#2E8B57'}">${sg(v)}</text>`);
- return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="min-width:680px;width:100%" role="img" aria-label="월별 매출, 비용, 누적 영업이익 그래프">${g}</svg></div><div class="legend ctr"><span style="--c:var(--md)">매출</span><span style="--c:var(--lv)">비용 (외주비 + 인건비 + 직접 · 간접비)</span><span style="--c:var(--gn)">누적 영업이익 (선)</span></div>`}
-const ctl=()=>`<div class="ctl"><div class="row">${seg()}<label class="chip"><input type="checkbox" id="wchk" ${st.w?'checked':''}> 영업 건은 금액 × 수주 확률로 계산</label><button class="btn" id="reset">선택과 금액을 원래 계획으로 되돌리기</button></div>
-<p class="note ctr">${st.w?'지금은 영업 건의 매출과 외주비에 수주 확률을 곱해 계산합니다. 예: 9.38억원 × 60% = 5.63억원':'지금은 영업 건을 모두 수주한다고 보고 금액 전체를 더합니다. 위 항목을 켜면 금액에 수주 확률을 곱합니다. 예: 9.38억원 × 60% = 5.63억원'}</p></div>`;
-function vSim(){const r=calc(st.bon);return `<div class="eyebrow">손익 추이</div><h1>2027년 예상 손익과 월별 추이</h1><p class="lead">프로젝트 리스트와 영업 리스트에서 선택한 건을 모두 더한 값입니다. 리스트에서 선택을 바꾸거나 금액을 고치면 바로 다시 계산됩니다.</p>${ctl()}${kpis(r)}
-<div class="card" style="margin-top:14px"><h3>월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}
-<p class="note" style="margin-top:8px">월별 숫자는 착수월부터 종료월까지 매출을 똑같이 나눈 추정입니다. 종료월이 자료에 없는 영업 건은 12월 종료로 두었습니다. 인건비와 직접 · 간접비는 12개월로 나누었습니다. 월 아래 숫자는 그 달의 영업이익입니다.</p></div>
-<div class="chips"><a class="chip go" href="#projects">프로젝트 리스트에서 고르기</a><a class="chip go" href="#sales">영업 리스트에서 고르기</a></div>`}
+ for(let v=Math.ceil(lo/stp)*stp;v<=hi;v+=stp)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#6B6577':'#ece8f3'}"/><text x="${L-8}" y="${y(v)+6}" text-anchor="end" font-size="19" fill="#6B6577">${v}</text>`;
+ ms.forEach((m,i)=>{const x=L+i*pw,bw=pw*.34;g+=`<rect x="${x+pw*.14}" y="${y(m.rev)}" width="${bw}" height="${y(0)-y(m.rev)}" fill="#6A4C9C" rx="3"><title>${i+1}월 매출 ${f2(m.rev)}억원</title></rect><rect x="${x+pw*.14+bw+3}" y="${y(m.cost)}" width="${bw}" height="${y(0)-y(m.cost)}" fill="#B9A8D9" rx="3"><title>${i+1}월 비용 ${f2(m.cost)}억원</title></rect>
+ <text x="${x+pw/2}" y="${H-B+32}" text-anchor="middle" font-size="22" font-weight="800">${i+1}월</text><text x="${x+pw/2}" y="${H-B+62}" text-anchor="middle" font-size="21" font-weight="800" fill="${m.op<0?'#C0392B':'#2E8B57'}">${sg(m.op)}</text>`});
+ g+=`<polyline points="${cum.map((v,i)=>`${L+i*pw+pw/2},${y(v)}`).join(' ')}" fill="none" stroke="#2E8B57" stroke-width="4"/>`;
+ cum.forEach((v,i)=>g+=`<circle cx="${L+i*pw+pw/2}" cy="${y(v)}" r="7" fill="${v<0?'#C0392B':'#2E8B57'}"/><text x="${L+i*pw+pw/2}" y="${y(v)-14}" text-anchor="middle" font-size="21" font-weight="800" fill="${v<0?'#C0392B':'#2E8B57'}" stroke="#fff" stroke-width="5" paint-order="stroke">${sg(v)}</text>`);
+ return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="min-width:860px;width:100%" role="img" aria-label="월별 매출, 비용, 누적 영업이익 그래프">${g}</svg></div><div class="legend ctr" style="font-size:16px"><span style="--c:var(--md)">매출</span><span style="--c:var(--lv)">비용 (외주비 + 인건비 + 직접 · 간접비)</span><span style="--c:var(--gn)">누적 영업이익 (선)</span></div>`}
+const ctl=()=>`<div class="ctl"><div class="row">${seg()}<div class="seg" role="group" aria-label="영업 리스트 산정 기준"><button data-w="0" class="${st.w?'':'on'}">전건 수주 가정</button><button data-w="1" class="${st.w?'on':''}">수주 확률 가중</button></div><button class="btn" id="reset">선택과 금액을 원래 계획으로 되돌리기</button></div>
+<p class="note ctr">${st.w?'영업 리스트 매출 · 외주비 = 금액 × Tier별 수주 확률 (예: 9.38억원 × 60% = 5.63억원). 미수주 예상분만큼 매출 감소 → 영업이익 하락. 하락 폭이 추가로 확보해야 할 수주 규모':'영업 리스트 전건 수주 가정 · 금액 100% 반영. "수주 확률 가중" 선택 시 금액 × Tier별 수주 확률로 산출'}</p></div>`;
+function brk(r){const bs=st.bon==='all'?['2','3']:[st.bon],HC={'2':28,'3':23},K={con:'계약 완료',sal:'영업 리스트',new:'영업 리스트',add:'추가 수주 목표 잔여'};
+ const nm=x=>x.i.kind==='add'?`추가 수주 목표 잔여 · ${x.i.bon}본부`:x.i.name;
+ const sec=(id,no,t,sm,amt,body)=>`<details id="${id}"><summary><span class="no" style="background:var(--dk)">${no}</span><span class="tt">${t}<small>${sm}</small></span><span class="amt ${amt[0]==='-'?'neg':'pur'}">${amt}억원</span></summary><div class="in">${body}</div></details>`;
+ const con=r.rows.filter(x=>x.i.kind==='con'),sal=r.rows.filter(x=>x.i.kind!=='con');
+ const revT=`<div class="eq"><div class="b"><div class="lab">계약 완료</div><div class="num pur">${f1(r.con)}</div></div><div class="o">＋</div><div class="b"><div class="lab">영업 리스트</div><div class="num pur">${f1(r.sal)}</div></div><div class="o">＋</div><div class="b"><div class="lab">추가 수주 목표 잔여</div><div class="num pur">${f1(r.add)}</div></div><div class="o">＝</div><div class="b dk"><div class="lab">매출 (억원)</div><div class="num">${f1(r.rev)}</div></div></div>
+<div class="tbl" style="margin-top:14px"><table><thead><tr><th>사업명</th><th>본부</th><th>구분</th><th>매출 (억원)</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td><b>${nm(x)}</b></td><td>${x.i.bon}본부</td><td>${K[x.i.kind]}</td><td>${f2(x.a)}</td></tr>`).join('')}</tbody><tfoot><tr><td>합계</td><td></td><td></td><td>${f2(r.rev)}</td></tr></tfoot></table></div>`;
+ const outT=(rows,tot)=>`<div class="tbl"><table><thead><tr><th>사업명</th><th>본부</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>외주비 비중</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${nm(x)}</b></td><td>${x.i.bon}본부</td><td>${f2(x.a)}</td><td><b>${f2(x.b)}</b></td><td>${x.a?Math.round(x.b/x.a*100)+'%':'-'}</td></tr>`).join('')}</tbody><tfoot><tr><td>합계</td><td></td><td>${f2(rows.reduce((s,x)=>s+x.a,0))}</td><td>${f2(tot)}</td><td>${rows.length&&rows.reduce((s,x)=>s+x.a,0)?Math.round(tot/rows.reduce((s,x)=>s+x.a,0)*100)+'%':'-'}</td></tr></tfoot></table></div>`;
+ const fixT=(h,f,ft)=>`<div class="tbl"><table style="min-width:0"><thead><tr><th>본부</th><th>인원</th><th>${h} (억원)</th></tr></thead><tbody>${bs.map(b=>`<tr><td><b>${b}본부</b></td><td>${HC[b]}명</td><td>${f2(f(b))}</td></tr>`).join('')}</tbody><tfoot><tr><td>합계</td><td>${bs.reduce((s,b)=>s+HC[b],0)}명</td><td>${f2(ft)}</td></tr></tfoot></table></div>`;
+ return `<h2>손익 산출 내역</h2><p class="sub ctr">위 6개 항목의 구성. 항목 선택 시 해당 내역으로 이동${st.w?' · 영업 리스트는 수주 확률 가중 후 금액':''}</p>
+${sec('b-rev',1,'매출','계약 완료 + 영업 리스트 + 추가 수주 목표 잔여',f1(r.rev),revT)}
+${sec('b-outc',2,'외주비 · 계약분','계약 완료 건의 외주비 합계',f1(r.outCon),outT(con,r.outCon))}
+${sec('b-outs',3,'외주비 · 영업분','영업 리스트 + 추가 수주 목표 잔여의 외주비 합계',f1(r.outSal),outT(sal,r.outSal)+'<p class="note ctr" style="margin-top:8px">추가 수주 목표의 외주비는 목표 매출 대비 52% 가정. 12/7 등재 건의 외주비도 같은 비율 가정</p>')}
+${sec('b-lab',4,'내부인건비','2027년 1월 인력 51명 기준 연간 인건비',f1(r.lab),fixT('내부인건비',b=>LAB[b],r.lab)+'<p class="note ctr" style="margin-top:8px">인건비 배분 조정 3.9억원은 미반영 (경영전략실 협의 전)</p>')}
+${sec('b-dir',5,'직접비 · 간접비','경영전략실 배분 기준',f1(r.dir),fixT('직접비 · 간접비',b=>FIX[b]-LAB[b],r.dir)+'<p class="note ctr" style="margin-top:8px">참고: 2026년 실적은 직접비 1.4억원 + 간접비 10.3억원 = 11.7억원 (2 · 3본부 합산)</p>')}
+${sec('b-op',6,'영업이익','매출 − 외주비 − 내부인건비 − 직접비 · 간접비',sg(r.op),`<div class="eq"><div class="b"><div class="lab">매출</div><div class="num pur">${f1(r.rev)}</div></div><div class="o">−</div><div class="b am"><div class="lab">외주비</div><div class="num">${f1(r.out)}</div></div><div class="o">−</div><div class="b"><div class="lab">내부인건비</div><div class="num">${f1(r.lab)}</div></div><div class="o">−</div><div class="b"><div class="lab">직접비 · 간접비</div><div class="num">${f1(r.dir)}</div></div><div class="o">＝</div><div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div><div class="callout ${r.op>=r.target?'gn':'red'}">목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원</div>`)}`}
+function vSim(){const r=calc(st.bon);return `<div class="eyebrow">손익 추이</div><h1>2027년 예상 손익과 월별 추이</h1><p class="lead">프로젝트 리스트 · 영업 리스트 선택 건 합계 기준. 선택 · Tier · 금액 변경 시 즉시 재산출</p>${ctl()}${kpis(r)}
+<div class="card wide" style="margin-top:14px"><h3 style="font-size:20px">월별 매출 · 비용과 누적 영업이익 (억원)</h3>${chart(r)}
+<p class="note ctr" style="margin-top:8px">월별 수치는 착수월~종료월 균등 배분 추정 · 종료월 미정 영업 건은 12월 종료 가정 · 인건비와 직접 · 간접비는 12개월 균등 배분 · 월 아래 수치는 당월 영업이익</p></div>
+${brk(r)}
+<div class="chips"><a class="chip go" href="#projects">프로젝트 리스트</a><a class="chip go" href="#sales">영업 리스트</a></div>`}
 /* ===== 리스트 ===== */
-function tbl(kinds,title,prob){const its=ITEMS.filter(i=>kinds.includes(i.kind));let tr=0,to=0;const rows=its.map(i=>{const on=isOn(i);if(on){tr+=rv(i);to+=ou(i)}
- return `<tr class="${on?'':'off'}"><td><input type="checkbox" data-on="${i.id}" ${on?'checked':''} aria-label="${i.name} 반영"></td><td class="l nm"><b>${i.name}</b>${i.note?`<div class="note">${i.note}</div>`:''}</td>
- <td class="l meta">${i.bon}본부 · ${i.s===i.e?i.s+'월':i.s+'~'+i.e+'월'}${prob&&i.prob?` · <span class="pill ${i.prob>=90?'gn':i.prob>=60?'':'am'}">확률 ${i.prob}%</span>`:''}</td>
- <td data-l="매출 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-rev="${i.id}" value="${f2(rv(i))}" aria-label="${i.name} 매출"></td><td data-l="외주비 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-out="${i.id}" value="${f2(ou(i))}" aria-label="${i.name} 외주비"></td><td class="cm" data-l="공헌이익 (억원)"><b>${f2(rv(i)-ou(i))}</b></td></tr>`}).join('');
- return `<h2>${title}</h2><div class="card"><table class="lst"><thead><tr><th class="l">반영</th><th class="l">사업명</th><th class="l">본부 · 기간</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>공헌이익 (억원)</th></tr></thead><tbody>${rows}</tbody>
- <tfoot><tr><td></td><td class="l nm">선택한 건 합계</td><td class="meta"></td><td data-l="매출 (억원)">${f2(tr)}</td><td data-l="외주비 (억원)">${f2(to)}</td><td class="cm" data-l="공헌이익 (억원)">${f2(tr-to)}</td></tr></tfoot></table></div>`}
-function vProj(){return `<div class="eyebrow">프로젝트 리스트</div><h1>계약이 끝난 프로젝트</h1><p class="lead">체크를 끄면 그 건이 빠진 손익이 아래 막대와 손익 추이에 바로 반영됩니다. 매출과 외주비는 직접 고칠 수 있습니다.</p>${ctl()}${tbl(['con'],'계약 완료 7건',false)}<div class="chips"><a class="chip go" href="#sales">영업 리스트 →</a><a class="chip" href="#sim">손익 추이</a></div>`}
-function pipe(){const n=ITEMS.filter(i=>i.kind==='new'),amt=n.reduce((a,i)=>a+rv(i),0);return `<h2 id="pipe">추가 수주용 영업 리스트 · 17건 확보 목표</h2>
-<div class="card"><div class="grid g3"><div><div class="lab">확보 목표 (6월까지)</div><div class="num pur">17건 · 136억원</div><div class="sub">추가 수주 45.2억원의 3배수</div></div><div><div class="lab">지금까지 등재</div><div class="num pur">${n.length}건 · ${f1(amt)}억원</div><div class="sub">금액은 추정 포함</div></div><div><div class="lab">남은 것</div><div class="num neg">${17-n.length}건 · ${f1(136-amt)}억원</div><div class="sub">월 3건씩 등재</div></div></div>
-<div class="lab" style="margin-top:14px">건수 기준 ${Math.round(n.length/17*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${n.length};background:var(--md)"></div><div style="flex:${17-n.length};background:var(--bg)"></div></div>
-<div class="lab" style="margin-top:10px">금액 기준 ${Math.round(amt/136*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${amt};background:var(--md)"></div><div style="flex:${136-amt};background:var(--bg)"></div></div>
-<p class="note" style="margin-top:10px">등재된 건은 바로 아래 표에 있습니다. <a href="#strat" data-goopen="sec1">확보 계획 보기</a></p></div>`}
-function vSales(){return `<div class="eyebrow">영업 리스트</div><h1>수주할 것으로 보는 건만 체크해 보십시오</h1><p class="lead">체크하거나 금액을 고치면 매출, 비용, 영업이익이 바로 바뀝니다.</p>${ctl()}
-${tbl(['sal'],'영업 리스트 10건',true)}${pipe()}${tbl(['new'],'추가 영업 리스트 (12/7 등재 · 기본은 미반영)',true)}${tbl(['add'],'추가 수주 목표 (대상 미정)',false)}
-<p class="note ctr" style="margin-top:14px">추가 영업 리스트를 선택할 때는 그만큼 추가 수주 목표의 금액을 줄여야 이중으로 잡히지 않습니다. 본부 구분과 일부 외주비는 가정이며 확인이 필요합니다.</p><div class="chips"><a class="chip go" href="#sim">손익 추이 보기 →</a></div>`}
+function tbl(kinds,title,tier){const its=ITEMS.filter(i=>kinds.includes(i.kind));let tr=0,to=0;const rows=its.map(i=>{const on=isOn(i);if(on){tr+=rv(i);to+=ou(i)}
+ return `<tr class="${on?'':'off'}"><td><input type="checkbox" data-on="${i.id}" ${on?'checked':''} aria-label="${i.name} 반영"></td><td class="nm"><b>${i.name}</b>${i.note?`<div class="note">${i.note}</div>`:''}</td>
+ ${tier?`<td class="tier"><select data-tier="${i.id}" class="t${tr_(i)}" aria-label="${i.name} Tier">${[0,1,2,3].map(t=>`<option value="${t}" ${tr_(i)===t?'selected':''}>Tier${t} · ${TP[t]}%</option>`).join('')}</select></td>`:''}<td class="meta">${i.bon}본부 · ${i.s===i.e?i.s+'월':i.s+'~'+i.e+'월'}</td>
+ <td class="c2" data-l="매출 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-rev="${i.id}" value="${f2(rv(i))}" aria-label="${i.name} 매출"></td><td data-l="외주비 (억원)"><input type="number" inputmode="decimal" step="0.01" min="0" data-out="${i.id}" value="${f2(ou(i))}" aria-label="${i.name} 외주비"></td><td class="cm" data-l="공헌이익 (억원)"><b>${f2(rv(i)-ou(i))}</b></td></tr>`}).join('');
+ return `<h2>${title} ${its.length}건</h2><div class="card"><table class="lst"><thead><tr><th>반영</th><th>사업명</th>${tier?'<th>Tier (수주 확률)</th>':''}<th>본부 · 기간</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>공헌이익 (억원)</th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><td></td><td class="nm">선택한 건 합계</td>${tier?'<td class="tier"></td>':''}<td class="meta"></td><td class="c2" data-l="매출 (억원)">${f2(tr)}</td><td data-l="외주비 (억원)">${f2(to)}</td><td class="cm" data-l="공헌이익 (억원)">${f2(tr-to)}</td></tr></tfoot></table></div>`}
+function addTbl(){const o=offs();let ta=0,tb=0,tc=0,tg=0;const rows=ITEMS.filter(i=>i.kind==='add').map(i=>{const on=isOn(i),x=eff(i,o);if(on){ta+=x.a;tb+=x.b;tc+=x.cut;tg+=rv(i)}
+ return `<tr class="${on?'':'off'}"><td><input type="checkbox" data-on="${i.id}" ${on?'checked':''} aria-label="추가 수주 목표 ${i.bon}본부 반영"></td><td><b>${i.bon}본부</b></td><td><input type="number" inputmode="decimal" step="0.01" min="0" data-rev="${i.id}" value="${f2(rv(i))}" aria-label="${i.bon}본부 추가 수주 목표"></td><td>${x.cut?'-'+f2(x.cut):'0.00'}</td><td><b>${f2(x.a)}</b></td><td>${f2(x.b)}</td><td><b>${f2(x.a-x.b)}</b></td></tr>`}).join('');
+ return `<h2>추가 수주 목표 · 대상 미정 잔여</h2><div class="card tbl"><table><thead><tr><th>반영</th><th>본부</th><th>추가 수주 목표 (억원)</th><th>12/7 등재분 차감 (억원)</th><th>잔여 매출 (억원)</th><th>잔여 외주비 (억원)</th><th>공헌이익 (억원)</th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><td></td><td>합계</td><td>${f2(tg)}</td><td>${tc?'-'+f2(tc):'0.00'}</td><td>${f2(ta)}</td><td>${f2(tb)}</td><td>${f2(ta-tb)}</td></tr></tfoot></table></div>
+ <p class="note ctr" style="margin-top:10px">12/7 등재 건을 영업 리스트에서 선택하면 그 금액만큼 추가 수주 목표에서 차감 · 총매출 이중 계상 방지</p>`}
+function vProj(){return `<div class="eyebrow">프로젝트 리스트</div><h1>계약 완료 프로젝트</h1><p class="lead">선택 해제 시 해당 건 제외 손익을 상단 요약과 손익 추이에 즉시 반영. 매출 · 외주비 직접 수정 가능</p>${ctl()}${tbl(['con'],'계약 완료',false)}<div class="chips"><a class="chip go" href="#sales">영업 리스트 →</a><a class="chip" href="#sim">손익 추이</a></div>`}
+function pipe(){const n=ITEMS.filter(i=>i.kind==='new'),amt=n.reduce((a,i)=>a+rv(i),0);return `<h2 id="pipe">추가 수주용 영업 리스트 확보 현황 · 목표 17건</h2>
+<div class="card"><div class="grid g3 ctr"><div><div class="lab">확보 목표 (6월까지)</div><div class="num pur">17건 · 136억원</div><div class="sub">추가 수주 45.2억원의 3배수</div></div><div><div class="lab">등재 현황 (12/7)</div><div class="num pur">${n.length}건 · ${f1(amt)}억원</div><div class="sub">금액은 추정 포함</div></div><div><div class="lab">잔여</div><div class="num neg">${17-n.length}건 · ${f1(136-amt)}억원</div><div class="sub">월 3건 등재</div></div></div>
+<div class="lab ctr" style="margin-top:14px">건수 기준 ${Math.round(n.length/17*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${n.length};background:var(--md)"></div><div style="flex:${17-n.length};background:var(--bg)"></div></div>
+<div class="lab ctr" style="margin-top:10px">금액 기준 ${Math.round(amt/136*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${amt};background:var(--md)"></div><div style="flex:${136-amt};background:var(--bg)"></div></div>
+<p class="note ctr" style="margin-top:10px">등재 건은 위 영업 리스트에 포함 (12/7 등재 표기). <a href="#strat" data-goopen="sec1">확보 계획 보기</a></p></div>`}
+function vSales(){return `<div class="eyebrow">영업 리스트</div><h1>영업 리스트 · 수주 예상 건 관리</h1><p class="lead">선택 · Tier · 금액 변경 시 매출, 비용, 영업이익 즉시 재산출</p>${ctl()}
+${tbl(['sal','new'],'영업 리스트',true)}
+<p class="note ctr" style="margin-top:10px">Tier별 수주 확률: Tier0 100% (수주 확정 단계) · Tier1 90% · Tier2 60% · Tier3 30%</p>
+${pipe()}${addTbl()}
+<p class="note ctr" style="margin-top:14px">본부 구분과 일부 외주비는 가정 · 확인 필요</p><div class="chips"><a class="chip go" href="#sim">손익 추이 →</a></div>`}
 function bar(id){const b=document.getElementById('bar');const show=['goal','sim','projects','sales'].includes(id);b.style.display=show?'':'none';if(!show)return;const r=calc(st.bon),nm=st.bon==='all'?'2 · 3본부 합산':st.bon+'본부';
  b.innerHTML=`<div class="in"><div class="i"><div class="l">선택한 건 합계</div><div class="v" style="font-size:16px">${nm}${st.w?' · 확률 반영':''}</div></div><div class="i"><div class="l">매출</div><div class="v">${f1(r.rev)}억원</div></div><div class="i opt"><div class="l">외주비</div><div class="v">${f1(r.out)}억원</div></div><div class="i opt"><div class="l">인건비 · 직접 · 간접비</div><div class="v">${f1(r.fix)}억원</div></div>
  <div class="i key"><div class="l">영업이익</div><div class="v ${r.op<0?'neg':'pos'}">${sg(r.op)}억원</div></div><div class="i"><div class="l">목표 ${f1(r.target)}억원 대비</div><div class="v ${r.op-r.target<0?'neg':'pos'}">${sg(r.op-r.target)}억원</div></div>${id==='sim'?'':'<a class="chip go" href="#sim">월별 추이 보기</a>'}</div>`}
 const V={home:vHome,settle:vSettle,diag:vDiag,goal:vGoal,strat:vStrat,org:vOrg,sim:vSim,projects:vProj,sales:vSales};
 let pendOpen=null;
-function render(keep){let id=(location.hash||'#home').slice(1);if(!V[id])id='home';const y=window.scrollY;document.getElementById('app').innerHTML=V[id]();nav(id);bar(id);document.title=PAGES.find(p=>p[0]===id)[1]+' - 2027 사업계획';
- if(pendOpen){const d=document.getElementById(pendOpen);pendOpen=null;if(d){d.open=true;d.scrollIntoView();return}}
+function openAt(id){const d=document.getElementById(id);if(!d)return false;if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView();d.classList.add('hl');setTimeout(()=>d.classList.remove('hl'),1800);return true}
+function render(keep){let id=(location.hash||'#home').slice(1);if(!V[id])id='home';const y=window.scrollY;const op=[...document.querySelectorAll('details[open][id]')].map(d=>d.id);document.getElementById('app').innerHTML=V[id]();nav(id);bar(id);document.title=PAGES.find(p=>p[0]===id)[1]+' - 2027 사업계획';
+ if(keep)op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});
+ if(pendOpen){const p=pendOpen;pendOpen=null;if(openAt(p))return}
  window.scrollTo(0,keep?y:0)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-goopen],[data-bon],#reset,#mxreset');if(!t)return;
- if(t.dataset.open){const d=document.getElementById(t.dataset.open);d.open=true;d.scrollIntoView();return}
- if(t.dataset.goopen){pendOpen=t.dataset.goopen;return}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-goopen],[data-bon],[data-w],#reset,#mxreset');if(!t)return;
+ if(t.dataset.open){openAt(t.dataset.open);return}
+ if(t.dataset.goopen){const h=(t.getAttribute('href')||'').slice(1),cur=(location.hash||'#home').slice(1);if(h===cur){e.preventDefault();openAt(t.dataset.goopen)}else pendOpen=t.dataset.goopen;return}
  if(t.dataset.bon){st.bon=t.dataset.bon;save();render(true);return}
- if(t.id==='reset'){st={on:{},rev:{},out:{},bon:st.bon,w:false,mx:st.mx};save();render(true);return}
+ if(t.dataset.w){st.w=t.dataset.w==='1';save();render(true);return}
+ if(t.id==='reset'){st={on:{},rev:{},out:{},tier:{},bon:st.bon,w:false,mx:st.mx};save();render(true);return}
  if(t.id==='mxreset'){st.mx=Object.assign({},MX0);save();render(true)}});
 document.addEventListener('change',e=>{const t=e.target,n=()=>Math.max(0,parseFloat(t.value)||0);
- if(t.dataset.on)st.on[t.dataset.on]=t.checked;else if(t.dataset.rev)st.rev[t.dataset.rev]=n();else if(t.dataset.out)st.out[t.dataset.out]=n();else if(t.id==='wchk')st.w=t.checked;else if(t.dataset.mx)st.mx[t.dataset.mx]=n();else return;save();render(true)});
+ if(t.dataset.on)st.on[t.dataset.on]=t.checked;else if(t.dataset.rev)st.rev[t.dataset.rev]=n();else if(t.dataset.out)st.out[t.dataset.out]=n();else if(t.dataset.tier)st.tier[t.dataset.tier]=+t.value;else if(t.dataset.mx)st.mx[t.dataset.mx]=n();else return;save();render(true)});
 window.addEventListener('hashchange',()=>render(false));render(false);
 </script></body></html>
