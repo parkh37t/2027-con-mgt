@@ -353,7 +353,7 @@ return `<div class="eyebrow">2027년 1분기</div><h1>2027년 1분기 영업이�
 <div class="card"><h3>1분기 영업이익 변동 (억원)</h3><div class="eq">
 <div class="b"><div class="lab">11/30 영업 리스트 기준</div><div class="num neg">${f2(b0)}</div><div class="sub">고객사 감액 2건 반영 (SK SUNI -0.37 · CU Visitor -0.15)</div></div><div class="o">＋</div>
 <div class="b"><div class="lab">KB헬스케어 최종 견적 반영</div><div class="num pos">${h2(F.R[0])}</div><div class="sub">2027년 매출 6.56 → 7.38억원</div></div><div class="o">＋</div>
-<div class="b"><div class="lab">12/7 등재 ${c.it.length}건 · 1~3월 공헌이익</div><div class="num pos">${h2(F.G-F.R[0])}</div><div class="sub">매출 − 외주비 · Tier1</div></div><div class="o">＝</div>
+<div class="b"><div class="lab">12/7 등재 ${c.it.length}건 · 1~3월 영업이익 증가분</div><div class="num pos">${h2(F.G-F.R[0])}</div><div class="sub">1~3월 매출 − 외주비 · 인건비 · 간접비는 11/30 기준에 반영 완료</div></div><div class="o">＝</div>
 <div class="b ${c.q<0?'red':'dk'}"><div class="lab">12/7 영업 리스트 기준 · 전건 수주 가정</div><div class="num">${f2(c.q)}</div><div class="sub" style="color:${c.q<0?'#F7D5D0':'#CFC3E6'}">1월 ${f2(c.op[0])} · 2월 ${f2(c.op[1])} · 3월 ${f2(c.op[2])}</div></div></div>
 <div class="q1m">${[0,1,2].map(x=>`<div><div class="lab">${x+1}월 영업이익</div><div class="q1r"><span>${f2(Q1[6][x+1])}</span><i>→</i><b class="${c.op[x]<0?'neg':'pos'}">${f2(c.op[x])}</b></div><div class="sub">11/30 기준 → 12/7 기준 · ${h2(F.C[x])}</div></div>`).join('')}</div>
 <div class="callout">벤치 인력 4.2MM은 12/7 등재 건 수행에 투입 · 11/30 기준의 벤치 투입 효과 +0.38억원은 등재 건 공헌이익과 중복이므로 별도 가산 제외</div>
