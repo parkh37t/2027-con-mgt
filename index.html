@@ -52,6 +52,13 @@ p{margin:0 0 10px}.lead{font-size:18px;color:#3a3447;max-width:780px;margin-bott
 .flow3{display:flex;gap:10px;align-items:stretch;justify-content:center;margin-top:16px;flex-wrap:wrap}.flow3>div{flex:1 1 200px;border:1px solid var(--lt);border-radius:14px;padding:12px 14px;text-align:center}.flow3>div span{display:block;font-size:14px;color:var(--gy);font-weight:700}.flow3>div b{font-size:16px;color:var(--dk)}.flow3>div.dk{background:var(--dk);border-color:var(--dk)}.flow3>div.dk span{color:#D9CFEA}.flow3>div.dk b{color:#fff}.flow3>i{font-style:normal;font-weight:800;font-size:24px;color:var(--md);align-self:center}
 @media(max-width:900px){.flow3>i{flex-basis:100%;text-align:center}}
 .callout{border-radius:12px;padding:13px 16px;background:var(--bg);font-weight:700;font-size:16px;margin-top:14px}.callout.red{background:var(--rdbg)}
+.dg{display:grid;grid-template-columns:190px 1fr;gap:10px 16px;align-items:center;padding:16px 0;border-top:1px dashed var(--lt)}.dg:first-of-type{border-top:0;padding-top:8px}
+.dgs{text-align:center}.dgs b{display:block;font-size:18px;color:var(--dk);margin:6px 0 2px}.dgs small{font-size:14px;color:var(--gy)}
+.dgn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--dk);color:#fff;font-weight:800;font-size:14px;align-items:center;justify-content:center}
+.dg .eq .sub{font-size:14px;color:var(--gy);margin-top:2px}
+.dgb{grid-column:2;display:flex;flex-direction:column;gap:6px}.dgb>div{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center}.dgb span{font-size:14px;font-weight:700;color:var(--gy);text-align:center}
+.dgb .bar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--bg)}.dgb .bar i{font-style:normal;color:#fff;font-size:14px;font-weight:800;text-align:center;line-height:22px}
+@media(max-width:900px){.dg{grid-template-columns:1fr}.dgb{grid-column:1}}
 .pv{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .pvh,.pvr{display:grid;grid-template-columns:1.2fr 2fr .7fr 1.4fr;gap:12px;align-items:center;text-align:center;font-size:14px}
 .pvh{color:var(--gy);font-weight:700;padding:0 12px}.pvr{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:16px}.pvr>span{font-weight:800}
@@ -479,14 +486,21 @@ ${P17.map(a=>{const dm=a[4]-a[2],dp=a[6]||a[5]-a[3],ov=OVER.find(o=>a[0].startsW
 function vDiag(){return `<div class="eyebrow">2. 진단</div><h1>정직원 1MM당 공헌이익 943만원, 총원가 966만원</h1>
 <p class="lead">정직원 1MM당 22만원 적자 (943 − 966만원). 원인은 저가 견적(영업)과 초과 투입(관리)이 각각 절반</p>
 <div class="defs"><span><b>견적 평단가</b>견적 금액 ÷ 견적 MM</span><span><b>수행 단가</b>계약 금액 ÷ 실제 투입 MM (정직원 + 외주)</span><span><b>정직원 1MM당 공헌이익</b>(매출 − 외주비) ÷ 정직원 MM = 수행 단가 + 외주 마진</span></div>
-<div class="card"><h3 style="font-size:18px">정직원 1MM당 공헌이익 · 같은 기준으로 비교 (만원)</h3><div class="cmp">
-<div class="n">2026년 공헌이익<small>실적 · 외주 마진 포함</small></div><div class="bw"><div class="bar"><i style="width:${943/1300*100}%;background:var(--md)">943</i></div><div class="fx">(매출 105.69 − 외주비 55.15 = 50.55억원) ÷ 정직원 535.8MM</div></div><div class="r pur">943<small>만원</small></div>
-<div class="n">2026년 총원가<small>실적 · 충당해야 할 금액</small></div><div class="bw"><div class="bar"><i style="width:${966/1300*100}%;background:var(--gy)">966</i></div><div class="fx">(인건비 40.07 + 직접비 1.37 + 간접비 10.31 = 51.75억원) ÷ 정직원 535.8MM</div></div><div class="r">966<small>만원</small><em class="neg">차이 -22만원 = 영업이익 -1.20억원</em></div>
-<hr>
-<div class="n">2027년 필요 공헌이익<small>목표 · 외주 마진 포함</small></div><div class="bw"><div class="bar"><i style="width:${1140/1300*100}%;background:var(--dk)">고정비 1,140</i><i style="width:${84/1300*100}%;background:var(--am)">84</i></div><div class="fx">(고정비 53.9 + 목표 영업이익 4.0 = 57.9억원) ÷ 2027년 정직원 가동 473MM · 고정비 = 인건비 40.7 + 직접 · 간접비 13.2</div></div><div class="r pur">1,224<small>만원</small><em class="amb">목표 영업이익분 84만원</em></div></div>
-<div class="jump"><div><div class="lab">2026년 실적 (1~12월)</div><div class="num pur">943<small>만원</small></div></div><div class="ar"><b>→</b>+281만원</div><div class="dk"><div class="lab">2027년 필요 수준</div><div class="num">1,224<small>만원</small></div></div><div class="ar"><b>＝</b></div>
-<div class="ol"><div class="lab">2027년 기준 구조 (정직원 1 : 외주 1.6)</div><div class="num pur" style="font-size:24px">수행 단가 900 + 외주 마진 320</div><div class="sub">외주 마진 = 외주 1.6MM × (수행 900 − 외주 700만원) · 합계 1,220만원</div></div></div>
-<p class="note ctr" style="margin-top:12px">세 값 모두 같은 지표 (공헌이익 ÷ 정직원 MM · 외주 마진 포함). 2026년 1~10월 결산 기준 구성 = 수행 단가 711 + 외주 마진 40 (외주 0.73MM × 55만원) = 751만원</p></div>
+<div class="card"><h3 style="font-size:18px">정직원 1MM당 공헌이익 · 2026년 실적과 2027년 필요 수준 (만원)</h3>
+<div class="dg"><div class="dgs"><span class="dgn">1</span><b>2026년 실적</b><small>정직원 1MM당 22만원 적자</small></div>
+<div class="eq"><div class="b"><div class="lab">공헌이익</div><div class="num pur">943<small>만원</small></div><div class="sub">(매출 105.69 − 외주비 55.15) ÷ 정직원 535.8MM</div></div><div class="o">−</div>
+<div class="b"><div class="lab">총원가</div><div class="num">966<small>만원</small></div><div class="sub">(인건비 40.07 + 직접비 1.37 + 간접비 10.31) ÷ 535.8MM</div></div><div class="o">＝</div>
+<div class="b"><div class="lab">과부족</div><div class="num neg">-22<small>만원</small></div><div class="sub">영업이익 -1.20억원 ÷ 535.8MM</div></div></div></div>
+<div class="dg"><div class="dgs"><span class="dgn">2</span><b>2027년 필요 수준</b><small>2026년 실적 대비 +281만원</small></div>
+<div class="eq"><div class="b"><div class="lab">고정비 회수</div><div class="num">1,140<small>만원</small></div><div class="sub">고정비 53.9억원 ÷ 정직원 가동 473MM</div></div><div class="o">＋</div>
+<div class="b am"><div class="lab">목표 영업이익</div><div class="num amb">84<small>만원</small></div><div class="sub">목표 4.0억원 ÷ 473MM</div></div><div class="o">＝</div>
+<div class="b dk"><div class="lab">필요 공헌이익</div><div class="num">1,224<small>만원</small></div><div class="sub" style="color:#CFC3E6">943만원 → 1,224만원</div></div></div>
+<div class="dgb"><div><span>2026년 실적</span><div class="bar"><i style="width:${943/1224*100}%;background:var(--md)">943</i></div></div><div><span>2027년 필요</span><div class="bar"><i style="width:${943/1224*100}%;background:var(--dk)">943</i><i style="width:${281/1224*100}%;background:var(--am)">+281</i></div></div></div></div>
+<div class="dg"><div class="dgs"><span class="dgn">3</span><b>달성 구조</b><small>정직원 1MM : 외주 1.6MM 기준</small></div>
+<div class="eq"><div class="b"><div class="lab">수행 단가</div><div class="num pur">900<small>만원</small></div><div class="sub">계약 금액 ÷ 실제 투입 MM</div></div><div class="o">＋</div>
+<div class="b"><div class="lab">외주 마진</div><div class="num pur">320<small>만원</small></div><div class="sub">외주 1.6MM × (수행 900 − 외주 700만원)</div></div><div class="o">＝</div>
+<div class="b dk"><div class="lab">정직원 1MM당 공헌이익</div><div class="num">1,220<small>만원</small></div><div class="sub" style="color:#CFC3E6">필요 수준 1,224만원에 근접</div></div></div></div>
+<p class="note ctr" style="margin-top:12px">세 단계 모두 같은 지표 (공헌이익 ÷ 정직원 MM · 외주 마진 포함)</p></div>
 <div class="grid g2" style="margin-top:14px">
 <div class="card"><h3>원인 ① 저가 견적 (영업)</h3><p class="sub">이익은 수주 시점에 결정</p>
 ${hb('20% 이상 계획 10건',24.3,24.3,'24.3%','var(--gn)')}${hb('15% 미만 계획 8건',5.1,24.3,'5.1%','var(--rd)')}
