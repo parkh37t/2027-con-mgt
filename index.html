@@ -163,6 +163,7 @@ th{background:none;border-bottom:1px solid var(--dk);color:var(--gy);font-weight
 .pj b{font-weight:700;color:var(--dk)}.pj span{font-weight:800}.pj small{flex-basis:100%;font-size:14px;color:var(--gy)}
 .pj em,.pjg em{font-style:normal;font-size:14px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
 em.c{background:var(--dk);color:#fff}em.s{background:#fff;color:var(--dk);box-shadow:inset 0 0 0 1.5px var(--dk)}em.x{background:#e6e3ec;color:#555}
+.nm2{display:block;font-size:14px;font-weight:700;color:var(--dk);margin-top:6px;line-height:1.5}.pj small.nm2{color:var(--dk);margin-top:0}
 .pjh{font-size:14px;font-weight:800;color:var(--dk);margin-top:10px;padding-top:10px;border-top:1px dashed #b9d8c5}
 .pjg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:14px 0 10px;font-size:14px;color:var(--gy)}.pjg span{display:flex;align-items:center;gap:6px}
 @media(max-width:900px){.orgc .teams{grid-template-columns:1fr 1fr}.tm::before,.orgc .hl2{display:none}.orgc .top{grid-template-columns:1fr}.bq{grid-template-columns:1fr 1fr}.bq .o{display:none}.bq .m{grid-column:1/-1}.flowv .f{grid-template-columns:1fr}
@@ -359,7 +360,9 @@ function vHome(){const r=calc('all');const S=[['settle','결산','2026년 실적
 <div class="chips"><a class="chip go" href="#sim">손익 추이</a><a class="chip" href="#projects">프로젝트 리스트</a><a class="chip" href="#sales">영업 리스트</a></div>`}
 /* ===== 1분기 ===== */
 const Q1=[['매출 (진행 7건 + 영업 9건)',6.52,6.65,6.55,19.72,'b'],['외주비',3.27,3.15,2.93,9.35,''],['공헌이익 (매출 − 외주비)',3.25,3.50,3.62,10.37,'b'],['인건비 (경영전략실 배분 · 54명)',3.39,3.39,3.39,10.18,''],['직접비 (경영전략실 배분)',0.12,0.12,0.12,0.35,''],['간접비',0.98,0.98,0.98,2.95,''],['영업이익',-1.24,-0.99,-0.87,-3.10,'op']];
-const PJK={c:'확정',s:'영업',x:'전배'},pjl=a=>'<div class="pjl">'+a.map(r=>`<div class="pj"><em class="${r[0]}">${PJK[r[0]]}</em><b>${r[1]}</b><span>${typeof r[2]==='number'?r[2]+'명':r[2]}</span>${r[3]?`<small>${r[3]}</small>`:''}</div>`).join('')+'</div>';
+/*NM*/const BNM=null;/*NM*/
+const nmt=t=>t?`<span class="nm2">${t}</span>`:'';
+const PJK={c:'확정',s:'영업',x:'전배'},pjl=(a,n)=>'<div class="pjl">'+a.map((r,k)=>`<div class="pj"><em class="${r[0]}">${PJK[r[0]]}</em><b>${r[1]}</b><span>${typeof r[2]==='number'?r[2]+'명':r[2]}</span>${r[3]?`<small>${r[3]}</small>`:''}${n&&n[k]?`<small class="nm2">${n[k]}</small>`:''}</div>`).join('')+'</div>';
 const BQ=[['1월',13,'메리츠 운영 종료 7명 · 그 외 6명',9,[['c','KB헬스케어',5],['s','CU Visitor 외 타 본부 프로젝트',3],['x','1본부 전배 (검토 중)',1]],4,1,'신규 수주 건 1명 · 영업 건 1명 · 2월 투입 2명',[['s','DB손보 CM','2명','PM · 기획PL'],['s','현대 이지웰','1명','기획']]],['2월',9,'철수 5명 · 전월 벤치 4명',4,[['c','KB헬스케어',2],['s','컨설팅 2건',2]],5,3,'신규 수주 건 3명 · 영업 건 2명',[['s','DB손보 CM','+2명','기획 · 디자인 · 누계 4명'],['s','IBK 컨설팅','2명','기획 · 디자인']]],['3월',7,'철수 2명 · 전월 벤치 5명',3,[['c','KB헬스케어',1],['s','더본코리아',1],['s','IBK 2차',1]],4,3,'신규 수주 건 3명 · 영업 건 1명',[['s','DB손보 CM','4명','계속'],['s','IBK 컨설팅','2명','계속'],['s','현대 이지웰','1명','계속']]]];
 const KBQ=(7.38-6.56)/12;
 function q1c(){const it=[],d=[0,1,2].map(()=>({rev:0,out:0,cmw:0}));
@@ -399,7 +402,7 @@ NW.map((x,i)=>{const q=sm(x.m);return`<tr><td style="white-space:nowrap">${x.i.k
 <h2>1~3월 월별 벤치 인력과 재배치 계획 (11/30 영업 리스트 기준)</h2>
 <p class="sub ctr">1~3월 프로젝트 철수 20명 중 16명은 후속 투입 계획 확정. 벤치 인력 1~3명은 1분기 신규 수주 건에, 나머지는 영업 건과 다음 달 투입에 배치</p>
 <div class="card"><div class="bq"><div class="o"></div><div class="hd">배치 대상 · 철수 20명<span class="t">그 달 철수 + 전월 벤치</span></div><div class="o"></div><div class="hd">후속 투입 확정 16명<span class="t">확정 건 · 영업 건 · 전배</span></div><div class="o"></div><div class="hd">벤치 인력 · 월 4~5명<span class="t">배치 대상 − 후속 투입</span></div><div class="o"></div><div class="hd">벤치 인력의 배치 · 신규 1~3명<span class="t">신규 수주 건 · 영업 건 · 다음 달 투입</span></div>
-${BQ.map(b=>`<div class="m">${b[0]}</div><div><span class="n">${b[1]}명</span><span class="t">${b[2]}</span></div><div class="o">−</div><div><span class="n pur">${b[3]}명</span>${pjl(b[4])}</div><div class="o">＝</div><div style="background:var(--rdbg)"><span class="n neg">${b[5]}명</span><span class="t">벤치</span></div><div class="o">→</div><div style="background:var(--gnbg)"><span class="n pos">${b[6]}명</span><span class="t">${b[7]}</span><span class="pjh">12/8 정직원 투입 계획</span>${pjl(b[8])}</div>`).join('')}</div>
+${BQ.map((b,q)=>{const N=BNM?BNM[q]:{};return `<div class="m">${b[0]}</div><div><span class="n">${b[1]}명</span><span class="t">${b[2]}</span>${nmt(N.a)}</div><div class="o">−</div><div><span class="n pur">${b[3]}명</span>${pjl(b[4],N.f)}</div><div class="o">＝</div><div style="background:var(--rdbg)"><span class="n neg">${b[5]}명</span><span class="t">벤치</span>${nmt(N.b)}</div><div class="o">→</div><div style="background:var(--gnbg)"><span class="n pos">${b[6]}명</span><span class="t">${b[7]}</span>${nmt(N.p)}<span class="pjh">12/8 정직원 투입 계획</span>${pjl(b[8],N.n)}</div>`}).join('')}</div>
 <div class="pjg"><span><em class="c">확정</em>계약 완료 프로젝트</span><span><em class="s">영업</em>영업 리스트 건 · 수주 전</span><span><em class="x">전배</em>타 본부 전배</span></div><div class="callout">벤치 1~3명은 1분기 내 신규 수주 건에 투입 · 5월 이후 벤치 인력은 추가 수주 건에 투입 · 인원 표는 11/30 기준, 12/8 투입 계획 인원은 그 외 역할 외주 전제 · 벤치 인원 재산정 전</div></div>
 <div class="chips"><a class="chip" href="#home">← 요약으로 가기</a><a class="chip go" href="#settle">다음: 결산 →</a><a class="chip" href="#sales">영업 리스트</a></div>`}
 /* ===== 결산 ===== */
