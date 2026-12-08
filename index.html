@@ -491,7 +491,14 @@ ${P17.map(a=>{const dm=a[4]-a[2],dp=a[6]||a[5]-a[3],ov=OVER.find(o=>a[0].startsW
 function vDiag(){return `<div class="eyebrow">2. 진단</div><h1>정직원 1MM당 공헌이익 943만원, 총원가 966만원</h1>
 <p class="lead">정직원 1MM당 22만원 적자 (943 − 966만원). 원인은 저가 견적(영업)과 초과 투입(관리)이 각각 절반</p>
 <div class="defs"><span><b>견적 평단가</b>견적 금액 ÷ 견적 MM</span><span><b>수행 단가</b>계약 금액 ÷ 실제 투입 MM (정직원 + 외주)</span><span><b>정직원 1MM당 공헌이익</b>(매출 − 외주비) ÷ 정직원 MM = 수행 단가 + 외주 마진</span></div>
-<div class="card"><h3 style="font-size:18px">정직원 1MM당 공헌이익 · 2026년 실적과 2027년 필요 수준 (만원)</h3>
+<div class="grid g2">
+<div class="card"><h3>원인 ① 저가 견적 (영업)</h3><p class="sub">이익은 수주 시점에 결정</p>
+${hb('20% 이상 계획 10건',24.3,24.3,'24.3%','var(--gn)')}${hb('15% 미만 계획 8건',5.1,24.3,'5.1%','var(--rd)')}
+<div class="callout red">수행 단가 <span class="neg">99만원</span> 하락 요인 · 계약 단가 인상으로 해소</div></div>
+<div class="card"><h3>원인 ② 초과 투입 (관리)</h3><p class="sub">계약 MM 대비 초과 투입</p>
+${hb('정직원 MM 계획',363.5,451.7,'363.5MM','var(--lv)')}${hb('정직원 MM 실적',451.7,451.7,'451.7MM (+24%)','var(--am)')}
+<div class="callout am">수행 단가 <span class="amb">91만원</span> 하락 요인 · 계약 MM 내 수행 완료로 해소</div></div></div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:18px">정직원 1MM당 공헌이익 · 2026년 실적과 2027년 필요 수준 (만원)</h3>
 <div class="dg"><div class="dgs"><span class="dgn">1</span><b>2026년 실적</b><small>정직원 1MM당 22만원 적자</small></div>
 <div class="eq"><div class="b"><div class="lab">공헌이익</div><div class="num pur">943<small>만원</small></div><div class="sub">(매출 105.69 − 외주비 55.15) ÷ 정직원 535.8MM</div></div><div class="o">−</div>
 <div class="b"><div class="lab">총원가</div><div class="num">966<small>만원</small></div><div class="sub">(인건비 40.07 + 직접비 1.37 + 간접비 10.31) ÷ 535.8MM</div></div><div class="o">＝</div>
@@ -506,13 +513,6 @@ function vDiag(){return `<div class="eyebrow">2. 진단</div><h1>정직원 1MM�
 <div class="b"><div class="lab">외주 마진</div><div class="num pur">320<small>만원</small></div><div class="sub">외주 1.6MM × (수행 900 − 외주 700만원)</div></div><div class="o">＝</div>
 <div class="b dk"><div class="lab">정직원 1MM당 공헌이익</div><div class="num">1,220<small>만원</small></div><div class="sub" style="color:#CFC3E6">필요 수준 1,224만원에 근접</div></div></div></div>
 <p class="note ctr" style="margin-top:12px">세 단계 모두 같은 지표 (공헌이익 ÷ 정직원 MM · 외주 마진 포함)</p></div>
-<div class="grid g2" style="margin-top:14px">
-<div class="card"><h3>원인 ① 저가 견적 (영업)</h3><p class="sub">이익은 수주 시점에 결정</p>
-${hb('20% 이상 계획 10건',24.3,24.3,'24.3%','var(--gn)')}${hb('15% 미만 계획 8건',5.1,24.3,'5.1%','var(--rd)')}
-<div class="callout red">수행 단가 <span class="neg">99만원</span> 하락 요인 · 계약 단가 인상으로 해소</div></div>
-<div class="card"><h3>원인 ② 초과 투입 (관리)</h3><p class="sub">계약 MM 대비 초과 투입</p>
-${hb('정직원 MM 계획',363.5,451.7,'363.5MM','var(--lv)')}${hb('정직원 MM 실적',451.7,451.7,'451.7MM (+24%)','var(--am)')}
-<div class="callout am">수행 단가 <span class="amb">91만원</span> 하락 요인 · 계약 MM 내 수행 완료로 해소</div></div></div>
 <div class="card" style="margin-top:14px"><h3>2027년 수행 단가 목표</h3><div class="eq">
 <div class="b"><div class="lab">2026년 수행 단가 (1~10월 결산)</div><div class="num pur">711<small>만원</small></div></div><div class="o">＋</div>
 <div class="b am"><div class="lab">관리 · 초과 투입 해소</div><div class="num amb">+91<small>만원</small></div></div><div class="o">＋</div>
