@@ -722,5 +722,6 @@ const tipEl=document.getElementById('tip');function showTip(e){const h=e.target.
 document.addEventListener('mousemove',showTip);document.addEventListener('click',showTip);window.addEventListener('scroll',()=>tipEl.style.display='none',{passive:true});
 document.getElementById('goback').addEventListener('click',()=>{const b=backTo;backTo=null;backFor=null;if(b)location.hash='#'+b});
 const tt=document.getElementById('totop');tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>tt.classList.toggle('on',window.scrollY>400),{passive:true});
-document.querySelector('#cover .clogo').src=document.querySelector('.logo img').src;window.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('cov'))location.hash='#home'});window.addEventListener('hashchange',()=>render(false));render(false);
+document.querySelector('#cover .clogo').src=document.querySelector('.logo img').src;window.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('cov'))location.hash='#home'});try{const nt=(performance.getEntriesByType('navigation')[0]||{}).type;if(location.hash&&location.hash!=='#cover'&&nt!=='reload'&&nt!=='back_forward')history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+window.addEventListener('hashchange',()=>render(false));render(false);
 </script></body></html>
