@@ -404,6 +404,7 @@ function vHome(){const r=calc('all');const S=[['settle','결산','2026년 실적
 <a class="card" href="#q1" style="display:block;text-decoration:none;text-align:center"><div class="grid g3"><div><div class="lab">11/30 영업 리스트 기준</div><div class="num" style="color:var(--gy)">${f2(Q1[6][4])}<small>억원</small></div><div class="sub">기존 전망</div></div><div><div class="lab">12/7 영업 리스트 기준 (현재 전망)</div><div class="num ${q1c().q<0?'neg':'pos'}">${f2(q1c().q)}<small>억원</small></div><div class="sub">11/30 기준 대비 <b class="pos">${s2(q1c().q-Q1[6][4])}억원</b></div></div><div><div class="lab">1~3월 철수 20명 중 후속 투입 확정</div><div class="num pur">17<small>명</small></div><div class="sub">벤치 인력 월 3~5명</div></div></div><span class="chip go" style="margin-top:14px">1분기 손익 전망 · 벤치 재배치 계획 →</span></a>
 <div class="rv"><h2 data-fs>2027년 예상 손익</h2><p class="sub ctr">프로젝트 리스트 · 영업 리스트 선택 건 합계 기준 · 항목 선택 시 산출 내역으로 이동</p>${kpis(r)}
 <div class="card wide" data-fe style="margin-top:16px"><h3 style="font-size:20px">영업이익 목표 대비 진행 (2027년)</h3>${chart(r)}</div></div>
+<div class="rv">${w33()}</div>
 <div class="chips"><a class="chip go" href="#sim">손익 추이</a><a class="chip" href="#projects">프로젝트 리스트</a><a class="chip" href="#sales">영업 리스트</a></div>`}
 /* ===== 1분기 ===== */
 const Q1=[['매출 (진행 7건 + 영업 9건)',6.52,6.65,6.55,19.72,'b'],['외주비',3.27,3.15,2.93,9.35,''],['공헌이익 (매출 − 외주비)',3.25,3.50,3.62,10.37,'b'],['인건비 (경영전략실 배분 · 54명)',3.39,3.39,3.39,10.18,''],['직접비 (경영전략실 배분)',0.12,0.12,0.12,0.35,''],['간접비',0.98,0.98,0.98,2.95,''],['영업이익',-1.24,-0.99,-0.87,-3.10,'op']];
@@ -584,6 +585,14 @@ ${(()=>{const out=r.outCon+r.outSal,cm_=r.rev-out,fx=r.lab+r.dir,need=fx+r.targe
 <div class="why"><b>목표 ${f1(r.target)}억원 달성 구조 (억원)</b><div class="wbar"><i style="flex:${Math.max(r.op,0.01)};background:var(--md)">현재 계획 ${f2(r.op)}</i>${gap>0.005?`<i style="flex:${gap};background:var(--am)">추가 확보 ${f2(gap)}</i>`:''}</div>
 <div class="we"><span><small>현재 계획</small>${p2(r.op)}</span><i>＋</i><span class="n"><small>추가 확보</small>${p2(gap)}</span><i>＝</i><span class="k"><small>목표</small>${f2(r.target)}</span></div>
 <p>현재 계획 = 공헌이익 ${f2(cm_)} (매출 ${f2(r.rev)} − 외주비 ${f2(out)}) − 고정비 ${f2(fx)}</p>${gap>0.005?`<b style="margin-top:12px">추가 확보 ${f2(gap)}억원의 방법 (각각 단독 달성 기준 환산)</b><div class="wm"><div><em>① 추가 수주</em><strong>매출 ${f1(gap/0.48)}억원</strong><small>외주비 52% 기준 공헌이익 환산</small></div><div><em>② 외주비 절감</em><strong>${f1(gap/out*100)}%</strong><small>외주비 ${f1(out)}억원 중 ${f2(gap)}억원 · 외주 단가 · 투입 구조 사전 확정</small></div><div><em>③ 정직원 추가 가동</em><strong>${Math.round(gap*10000/900)}MM</strong><small>수행 단가 900만원 기준 · 벤치 축소 · 초과 투입 해소</small></div></div><p><a class="chip" href="#strat">전략 4단계에서 실행 방법 보기 →</a></p>`:''}</div>`})()}</div>`}
+function w33(){const r=calc('all'),k=0.33,x=1-k,sal=r.sal,ol=r.outList,c=sal-ol,R={rev:r.rev-x*sal,out:r.out-x*ol},op=r.op-x*c;R.cm=R.rev-R.out;
+ const row=(n,a,b,cls)=>`<tr class="${cls||''}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${s2(+b-+a)}</td></tr>`;
+ return `<div class="card tbl" style="margin-top:14px"><h3>영업 리스트 반영 기준 비교 · 수주율 33% 병기</h3><p class="sub ctr" style="margin:0 0 10px">12/8 사업계획 보고 회의 지시 · 영업 리스트 수주율 약 33% (드랍 포함 30% 미만) · 계약 완료 · 추가 수주 목표는 그대로</p>
+<table class="vt"><thead><tr><th>항목 (억원)</th><th>전건 수주 가정 (현재)</th><th>수주율 33% 반영 시</th><th>차이</th></tr></thead><tbody>
+${row('영업 리스트 매출',f2(sal),f2(sal*k))}${row('영업 리스트 공헌이익',f2(c),f2(c*k))}${row('총매출',f2(r.rev),f2(R.rev))}${row('외주비',f2(r.out),f2(R.out))}${row('공헌이익',f2(r.cm),f2(R.cm))}
+<tr class="b"><td>영업이익</td><td>${s2(r.op)}</td><td class="${op<0?'neg':''}">${s2(op)}</td><td>${s2(+f2(op)-+f2(r.op))}</td></tr>
+<tr><td>목표 ${f1(r.target)}억원 대비</td><td>${s2(r.op-r.target)}</td><td class="neg">${s2(op-r.target)}</td><td></td></tr></tbody></table>
+<p class="note ctr" style="margin-top:8px">수주율 33% 반영 = 영업 리스트 선택 건의 매출 · 외주비 × 33% · 참고 지표 (손익 전망 숫자는 전건 수주 가정 유지)</p></div>`}
 function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div><h1>2027년 목표: 매출 114.3억원, 영업이익 4.0억원</h1>
 <p class="lead">본부별 영업이익 목표 2.0억원. 외주비는 계약 프로젝트(확정)와 영업 리스트 · 추가 수주(예상)로 구분 관리. 아래 수치는 리스트 선택 건 기준 자동 산출</p>
 <div class="chips"><a class="chip go" href="#projects">프로젝트 리스트</a><a class="chip go" href="#sales">영업 리스트</a><a class="chip" href="#sim">월별 손익 추이</a></div>
@@ -595,6 +604,7 @@ function vGoal(){const r=calc('all');return `<div class="eyebrow">3. 목표</div
 <div class="b"><div class="lab">인건비 + 직접 · 간접비</div><div class="num">${f1(r.fix)}</div></div><div class="o">＝</div>
 <div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div>
 <div class="callout am" style="font-weight:500;font-size:14px"><b style="font-size:16px">경영전략실 확인 사항 · 인건비 배분 조정 3.9억원</b><br>경영전략실 배분 인건비 40.7억원 = 54명 기준. 본부 실제 인력과의 차이 62MM × 628만원 = 3.9억원 (재충원 없는 퇴직 2명 24MM · 휴직 9MM · 명단 차이 12MM · 전배 · 휴직 17MM)<br>조정 반영 시 인건비 36.8억원 · 영업이익 ${sg(r.op+3.9)}억원. 현재 손익에는 미반영</div></div>
+${w33()}
 <div class="grid g4" style="margin-top:14px">${[['견적 평단가','950~1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
 <p class="note ctr" style="margin-top:14px">본부 구분, 추가 수주의 본부별 배분, DB손보 CM 외주비는 가정 · 확인 필요</p>
 <div class="chips"><a class="chip go" href="#strat">다음: 전략 →</a></div>`}
