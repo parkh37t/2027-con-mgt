@@ -857,4 +857,100 @@ document.getElementById('goback').addEventListener('click',()=>{if(backEl){const
 const tt=document.getElementById('totop');tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>tt.classList.toggle('on',window.scrollY>400),{passive:true});
 document.querySelector('#cover .clogo').src=document.querySelector('.logo img').src;window.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.body.classList.contains('cov'))location.hash='#home'});try{const nt=(performance.getEntriesByType('navigation')[0]||{}).type;if(location.hash&&location.hash!=='#cover'&&nt!=='reload'&&nt!=='back_forward')history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 window.addEventListener('hashchange',()=>render(false));render(false);
+/*REVIEW-MEMO*/
+(function(){
+if(!/(^|[?&])review\b/.test(location.search.slice(1)))return;
+const MEMO_URL='';/*MEMO_URL*/
+const LS='rvMemo_v1',LK='rvMemo_who',LC='rvMemo_code';
+const css=`@media(min-width:1760px){body.rvm{padding-right:360px}}
+#rvm{position:fixed;top:0;right:0;bottom:0;width:360px;z-index:60;background:#fff;border-left:1px solid var(--lt);box-shadow:-8px 0 24px rgba(67,48,107,.08);display:flex;flex-direction:column;font-size:14px;transition:transform .2s}
+#rvm.off{transform:translateX(100%)}
+#rvm .hd{background:var(--dk);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:8px}
+#rvm .hd b{font-size:16px;flex:1}
+#rvm .hd button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:2px 10px;font:inherit;cursor:pointer}
+#rvm .bd{padding:12px 16px;overflow:auto;flex:1}
+#rvm label{display:block;color:var(--gy);margin:8px 0 4px}
+#rvm input,#rvm textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--lv);border-radius:8px;padding:8px}
+#rvm textarea{min-height:110px;resize:vertical}
+#rvm .pg{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:4px}
+#rvm .pg b{color:var(--dk)}
+#rvm .sv{width:100%;margin-top:8px;background:var(--dk);color:#fff;border:0;border-radius:8px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+#rvm .sv:disabled{opacity:.5}
+#rvm .ms{color:var(--gy);min-height:20px;margin-top:6px;text-align:center}
+#rvm .tb{display:flex;gap:6px;margin:14px 0 6px}
+#rvm .tb button{flex:1;border:1px solid var(--lv);background:#fff;border-radius:8px;padding:6px;font:inherit;cursor:pointer}
+#rvm .tb button.on{background:var(--lt);border-color:var(--md);font-weight:700}
+#rvm .it{border:1px solid var(--lt);border-radius:8px;padding:8px 10px;margin-top:8px}
+#rvm .it .m{white-space:pre-wrap;margin:4px 0}
+#rvm .it .w{color:var(--gy);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#rvm .it .w a{margin-left:auto;color:var(--rd);cursor:pointer}
+#rvm .it .pend{color:var(--am);font-weight:700}
+#rvm .ft{border-top:1px solid var(--lt);padding:10px 16px;display:flex;gap:6px}
+#rvm .ft button{flex:1;border:1px solid var(--lv);background:#fff;border-radius:8px;padding:8px;font:inherit;cursor:pointer}
+#rvmTab{position:fixed;right:0;top:45%;z-index:59;background:var(--dk);color:#fff;border:0;border-radius:10px 0 0 10px;padding:12px 8px;font:inherit;font-size:14px;font-weight:700;writing-mode:vertical-rl;cursor:pointer;box-shadow:-4px 4px 12px rgba(67,48,107,.25)}
+body.rvm #rvmTab{display:none}
+body.rvm #totop{right:396px}
+@media(max-width:1100px){#rvm{top:auto;width:100%;height:62vh;border-left:0;border-top:1px solid var(--lt);border-radius:16px 16px 0 0}#rvm.off{transform:translateY(100%)}body.rvm #totop{right:20px;bottom:calc(64vh + 8px)}}
+@media print{#rvm,#rvmTab{display:none}}`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const el=(t,a,txt)=>{const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}};
+const keep=a=>localStorage.setItem(LS,JSON.stringify(a));
+const pgId=()=>{const h=(location.hash||'#home').slice(1);return(!h||h==='cover')?'cover':h};
+const pgName=id=>{if(id==='cover')return'표지';const p=(typeof PAGES!=='undefined'?PAGES:[]).find(x=>x[0]===id);return p?p[1]:id};
+const spot=()=>{const hs=[...document.querySelectorAll('#app h2,#app h3,#app .card > b,#app summary')].filter(e=>e.offsetParent);let best=null;for(const h of hs){const t=h.getBoundingClientRect().top;if(t<=innerHeight*.45)best=h;else{if(!best)best=h;break}}return best?best.textContent.replace(/\s+/g,' ').trim().slice(0,60):''};
+const fmt=d=>{const x=new Date(d);if(isNaN(x))return String(d||'');const p=n=>String(n).padStart(2,'0');return`${x.getMonth()+1}/${x.getDate()} ${p(x.getHours())}:${p(x.getMinutes())}`};
+let remote=null,view='page';
+// panel
+const P=el('aside',{id:'rvm','aria-label':'검토 메모'});
+const hd=el('div',{class:'hd'});hd.append(el('b',null,'검토 메모'));const hide=el('button',{type:'button'},'닫기');hd.append(hide);
+const bd=el('div',{class:'bd'});
+const who=el('input',{type:'text',placeholder:'예: 홍길동 본부장',maxlength:'20'});who.value=localStorage.getItem(LK)||'';
+const code=el('input',{type:'password',placeholder:'본부장에게 받은 검토코드',maxlength:'40'});code.value=localStorage.getItem(LC)||'';
+const pg=el('div',{class:'pg'});
+const ta=el('textarea',{placeholder:'수정할 내용을 적어주세요 (화면과 위치는 자동으로 함께 저장)'});
+const sv=el('button',{type:'button',class:'sv'},'메모 저장');
+const ms=el('div',{class:'ms',role:'status'});
+const tb=el('div',{class:'tb'});const b1=el('button',{type:'button',class:'on'},'이 화면 메모');const b2=el('button',{type:'button'},'전체 메모');tb.append(b1,b2);
+const ls=el('div');
+bd.append(el('label',null,'검토자 이름'),who);
+if(MEMO_URL)bd.append(el('label',null,'검토코드'),code);
+bd.append(el('label',null,'지금 보는 화면'),pg,el('label',null,'메모'),ta,sv,ms,tb,ls);
+const ft=el('div',{class:'ft'});const ex=el('button',{type:'button'},'메모 내보내기 (엑셀용 CSV)');const rf=el('button',{type:'button'},'새로고침');ft.append(ex);if(MEMO_URL)ft.append(rf);
+P.append(hd,bd,ft);
+const tab=el('button',{id:'rvmTab',type:'button'},'검토 메모 열기');
+document.body.append(P,tab);
+const open=o=>{P.classList.toggle('off',!o);document.body.classList.toggle('rvm',o);localStorage.setItem('rvMemo_open',o?'1':'0')};
+hide.onclick=()=>open(false);tab.onclick=()=>open(true);
+open(localStorage.getItem('rvMemo_open')!=='0');
+const upd=()=>{pg.textContent='';const b=el('b',null,pgName(pgId()));pg.append(b);const s=spot();if(s)pg.append(document.createTextNode(' · '+s));};
+const rows=()=>{const loc=load();if(!remote)return loc.filter(m=>!m.del);const ids=new Set(remote.map(r=>r.id));return remote.concat(loc.filter(m=>!m.sent&&!m.del&&!ids.has(m.id)))};
+const draw=()=>{upd();ls.textContent='';let a=rows();const id=pgId();if(view==='page')a=a.filter(m=>m.pid===id||m.page===pgName(id));a=a.slice().sort((x,y)=>new Date(y.t)-new Date(x.t));if(!a.length){ls.append(el('div',{class:'ms'},view==='page'?'이 화면에 남긴 메모 없음':'남긴 메모 없음'));return}
+ for(const m of a){const it=el('div',{class:'it'});const w=el('div',{class:'w'});w.append(el('b',null,m.who||'—'),el('span',null,fmt(m.t)));if(view!=='page')w.append(el('span',null,'· '+(m.page||'')));if(m.sent===false&&MEMO_URL)w.append(el('span',{class:'pend'},'미전송'));
+  if((m.who||'')===who.value.trim()){const d=el('a',{role:'button',tabindex:'0'},'삭제');d.onclick=()=>del(m);w.append(d)}
+  it.append(w);if(m.spot)it.append(el('div',{class:'w'},'위치: '+m.spot));it.append(el('div',{class:'m'},m.memo));ls.append(it)}};
+const api=async(body)=>{const r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify(body)});return r.json()};
+const pull=async()=>{if(!MEMO_URL||!code.value.trim())return;try{const r=await fetch(MEMO_URL+'?k='+encodeURIComponent(code.value.trim()));const j=await r.json();if(!j.ok){ms.textContent=j.err==='code'?'검토코드 확인 필요':'불러오기 실패';return}
+ remote=j.rows.filter(r=>r[4]!=='삭제').map(r=>{const[pgn,sp]=String(r[2]).split(' | ');return{t:r[0],who:r[1],page:pgn,spot:sp||'',memo:r[3],id:r[5],sent:true}});draw()}catch(e){ms.textContent='불러오기 실패 · 네트워크 확인'}};
+const push=async m=>{if(!MEMO_URL)return false;try{const j=await api({k:code.value.trim(),who:m.who,page:m.page+(m.spot?' | '+m.spot:''),memo:m.memo,id:m.id});return!!j.ok}catch(e){return false}};
+const retry=async()=>{const a=load();let ch=false;for(const m of a)if(!m.sent&&!m.del&&await push(m)){m.sent=true;ch=true}if(ch)keep(a)};
+const del=async m=>{const a=load();const x=a.find(y=>y.id===m.id);if(x){x.del=true;keep(a)}if(MEMO_URL&&m.sent!==false){try{await api({k:code.value.trim(),op:'del',id:m.id})}catch(e){}}if(remote)remote=remote.filter(r=>r.id!==m.id);draw()};
+sv.onclick=async()=>{const w=who.value.trim(),t=ta.value.trim();if(!w){ms.textContent='검토자 이름을 먼저 입력';who.focus();return}if(!t){ms.textContent='메모 내용 입력';ta.focus();return}if(MEMO_URL&&!code.value.trim()){ms.textContent='검토코드 입력';code.focus();return}
+ localStorage.setItem(LK,w);localStorage.setItem(LC,code.value.trim());
+ const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:new Date().toISOString(),who:w,pid:pgId(),page:pgName(pgId()),spot:spot(),memo:t,sent:false};
+ const a=load();a.push(m);keep(a);ta.value='';sv.disabled=true;ms.textContent='저장 중…';
+ if(MEMO_URL){const ok=await push(m);if(ok){const b=load();const x=b.find(y=>y.id===m.id);if(x)x.sent=true;keep(b);ms.textContent='저장 완료 · 공유 시트에 기록';await pull()}else ms.textContent='이 브라우저에만 저장됨 (전송 실패 · 나중에 자동 재전송)'}
+ else ms.textContent='저장 완료 · 이 브라우저에 보관 (내보내기로 전달)';
+ sv.disabled=false;draw()};
+ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')sv.onclick()});
+who.onchange=()=>{localStorage.setItem(LK,who.value.trim());draw()};
+code.onchange=()=>{localStorage.setItem(LC,code.value.trim());pull().then(retry)};
+b1.onclick=()=>{view='page';b1.classList.add('on');b2.classList.remove('on');draw()};
+b2.onclick=()=>{view='all';b2.classList.add('on');b1.classList.remove('on');draw()};
+rf.onclick=()=>{ms.textContent='';retry().then(pull)};
+ex.onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const a=rows().slice().sort((x,y)=>new Date(x.t)-new Date(y.t));const csv='﻿'+[['시각','검토자','화면','위치','메모'].map(q).join(',')].concat(a.map(m=>[fmt(m.t),m.who,m.page,m.spot,m.memo].map(q).join(','))).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=el('a',{href:u,download:'2027사업계획_검토메모_'+(who.value.trim()||'검토자')+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+window.addEventListener('hashchange',()=>setTimeout(draw,50));
+let sc;window.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(upd,150)},{passive:true});
+draw();retry().then(pull);
+})();
 </script></body></html>
