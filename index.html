@@ -884,7 +884,7 @@ const css=`@media(min-width:1760px){body.rvm{padding-right:360px}}
 #rvm .it .m{white-space:pre-wrap;margin:4px 0}
 #rvm .it .w{color:var(--gy);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #rvm .it .w a{margin-left:auto;color:var(--rd);cursor:pointer}
-#rvm .it .pend{color:var(--am);font-weight:700}
+#rvm .it .pend{color:var(--am);font-weight:700}#rvm .it .done{color:var(--gn);font-weight:700}
 #rvm .ft{border-top:1px solid var(--lt);padding:10px 16px;display:flex;gap:6px}
 #rvm .ft button{flex:1;border:1px solid var(--lv);background:#fff;border-radius:8px;padding:8px;font:inherit;cursor:pointer}
 #rvmTab{position:fixed;right:0;top:45%;z-index:59;background:var(--dk);color:#fff;border:0;border-radius:10px 0 0 10px;padding:12px 8px;font:inherit;font-size:14px;font-weight:700;writing-mode:vertical-rl;cursor:pointer;box-shadow:-4px 4px 12px rgba(67,48,107,.25)}
@@ -916,7 +916,7 @@ const ls=el('div');
 bd.append(el('label',null,'검토자 이름'),who);
 if(MEMO_URL)bd.append(el('label',null,'검토코드'),code);
 bd.append(el('label',null,'지금 보는 화면'),pg,el('label',null,'메모'),ta,sv,ms,tb,ls);
-const ft=el('div',{class:'ft'});const ex=el('button',{type:'button'},'메모 내보내기 (엑셀용 CSV)');const rf=el('button',{type:'button'},'새로고침');ft.append(ex);if(MEMO_URL)ft.append(rf);
+const ft=el('div',{class:'ft'});const ex=el('button',{type:'button'},'전체 메모 엑셀 다운로드');const rf=el('button',{type:'button'},'새로고침');ft.append(ex);if(MEMO_URL)ft.append(rf);
 P.append(hd,bd,ft);
 const tab=el('button',{id:'rvmTab',type:'button'},'검토 메모 열기');
 document.body.append(P,tab);
@@ -925,13 +925,13 @@ hide.onclick=()=>open(false);tab.onclick=()=>open(true);
 open(localStorage.getItem('rvMemo_open')!=='0');
 const upd=()=>{pg.textContent='';const b=el('b',null,pgName(pgId()));pg.append(b);const s=spot();if(s)pg.append(document.createTextNode(' · '+s));};
 const rows=()=>{const loc=load();if(!remote)return loc.filter(m=>!m.del);const ids=new Set(remote.map(r=>r.id));return remote.concat(loc.filter(m=>!m.sent&&!m.del&&!ids.has(m.id)))};
-const draw=()=>{upd();ls.textContent='';let a=rows();const id=pgId();if(view==='page')a=a.filter(m=>m.pid===id||m.page===pgName(id));a=a.slice().sort((x,y)=>new Date(y.t)-new Date(x.t));if(!a.length){ls.append(el('div',{class:'ms'},view==='page'?'이 화면에 남긴 메모 없음':'남긴 메모 없음'));return}
- for(const m of a){const it=el('div',{class:'it'});const w=el('div',{class:'w'});w.append(el('b',null,m.who||'—'),el('span',null,fmt(m.t)));if(view!=='page')w.append(el('span',null,'· '+(m.page||'')));if(m.sent===false&&MEMO_URL)w.append(el('span',{class:'pend'},'미전송'));
+const draw=()=>{upd();ls.textContent='';let a=rows();const id=pgId();if(view==='page')a=a.filter(m=>m.pid===id||m.page===pgName(id));a=a.slice().reverse();if(!a.length){ls.append(el('div',{class:'ms'},view==='page'?'이 화면에 남긴 메모 없음':'남긴 메모 없음'));return}
+ for(const m of a){const it=el('div',{class:'it'});const w=el('div',{class:'w'});w.append(el('b',null,m.who||'—'),el('span',null,fmt(m.t)));if(view!=='page')w.append(el('span',null,'· '+(m.page||'')));if(m.sent===false&&MEMO_URL)w.append(el('span',{class:'pend'},'미전송'));if(m.st)w.append(el('span',{class:'done'},m.st));
   if((m.who||'')===who.value.trim()){const d=el('a',{role:'button',tabindex:'0'},'삭제');d.onclick=()=>del(m);w.append(d)}
   it.append(w);if(m.spot)it.append(el('div',{class:'w'},'위치: '+m.spot));it.append(el('div',{class:'m'},m.memo));ls.append(it)}};
 const api=async(body)=>{const r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify(body)});return r.json()};
 const pull=async()=>{if(!MEMO_URL||!code.value.trim())return;try{const r=await fetch(MEMO_URL+'?k='+encodeURIComponent(code.value.trim()));const j=await r.json();if(!j.ok){ms.textContent=j.err==='code'?'검토코드 확인 필요':'불러오기 실패';return}
- remote=j.rows.filter(r=>r[4]!=='삭제').map(r=>{const[pgn,sp]=String(r[2]).split(' | ');return{t:r[0],who:r[1],page:pgn,spot:sp||'',memo:r[3],id:r[5],sent:true}});draw()}catch(e){ms.textContent='불러오기 실패 · 네트워크 확인'}};
+ remote=j.rows.filter(r=>r[4]!=='삭제').map(r=>{const[pgn,sp]=String(r[2]).split(' | ');return{t:r[0],who:r[1],page:pgn,spot:sp||'',memo:r[3],st:r[4],id:r[5],sent:true}});draw()}catch(e){ms.textContent='불러오기 실패 · 네트워크 확인'}};
 const push=async m=>{if(!MEMO_URL)return false;try{const j=await api({k:code.value.trim(),who:m.who,page:m.page+(m.spot?' | '+m.spot:''),memo:m.memo,id:m.id});return!!j.ok}catch(e){return false}};
 const retry=async()=>{const a=load();let ch=false;for(const m of a)if(!m.sent&&!m.del&&await push(m)){m.sent=true;ch=true}if(ch)keep(a)};
 const del=async m=>{const a=load();const x=a.find(y=>y.id===m.id);if(x){x.del=true;keep(a)}if(MEMO_URL&&m.sent!==false){try{await api({k:code.value.trim(),op:'del',id:m.id})}catch(e){}}if(remote)remote=remote.filter(r=>r.id!==m.id);draw()};
@@ -948,7 +948,11 @@ code.onchange=()=>{localStorage.setItem(LC,code.value.trim());pull().then(retry)
 b1.onclick=()=>{view='page';b1.classList.add('on');b2.classList.remove('on');draw()};
 b2.onclick=()=>{view='all';b2.classList.add('on');b1.classList.remove('on');draw()};
 rf.onclick=()=>{ms.textContent='';retry().then(pull)};
-ex.onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const a=rows().slice().sort((x,y)=>new Date(x.t)-new Date(y.t));const csv='﻿'+[['시각','검토자','화면','위치','메모'].map(q).join(',')].concat(a.map(m=>[fmt(m.t),m.who,m.page,m.spot,m.memo].map(q).join(','))).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=el('a',{href:u,download:'2027사업계획_검토메모_'+(who.value.trim()||'검토자')+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+ex.onclick=async()=>{ex.disabled=true;ms.textContent='최신 메모 불러오는 중…';await retry();await pull();ms.textContent='';ex.disabled=false;
+ const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const ord=pn=>{const k=(typeof PAGES!=='undefined'?PAGES:[]).filter(x=>x[1]).findIndex(x=>x[1]===pn);return k<0?99:k};
+ const a=rows().slice().sort((x,y)=>ord(x.page)-ord(y.page));const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const csv='\ufeff'+[['번호','화면','위치','검토자','작성 시각','메모','반영 상태','반영 내용','id'].map(q).join(',')].concat(a.map((m,i)=>[i+1,m.page,m.spot,m.who,fmt(m.t),m.memo,m.st||'','',m.id].map(q).join(','))).join('\r\n');
+ const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=el('a',{href:u,download:'2027사업계획_검토메모_전체_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);ms.textContent=a.length+'건 다운로드'};
 window.addEventListener('hashchange',()=>setTimeout(draw,50));
 let sc;window.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(upd,150)},{passive:true});
 draw();retry().then(pull);
