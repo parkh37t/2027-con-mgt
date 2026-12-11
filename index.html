@@ -932,14 +932,14 @@ const draw=()=>{upd();ls.textContent='';let a=rows();const id=pgId();if(view==='
 const api=async(body)=>{const r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify(body)});return r.json()};
 const pull=async()=>{if(!MEMO_URL||!code.value.trim())return;try{const r=await fetch(MEMO_URL+'?k='+encodeURIComponent(code.value.trim()));const j=await r.json();if(!j.ok){ms.textContent=j.err==='code'?'검토코드 확인 필요':'불러오기 실패';return}
  remote=j.rows.filter(r=>r[4]!=='삭제').map(r=>{const[pgn,sp]=String(r[2]).split(' | ');return{t:r[0],who:r[1],page:pgn,spot:sp||'',memo:r[3],st:r[4],id:r[5],sent:true}});draw()}catch(e){ms.textContent='불러오기 실패 · 네트워크 확인'}};
-const push=async m=>{if(!MEMO_URL)return false;try{const j=await api({k:code.value.trim(),who:m.who,page:m.page+(m.spot?' | '+m.spot:''),memo:m.memo,id:m.id});return!!j.ok}catch(e){return false}};
+let why='';const push=async m=>{if(!MEMO_URL)return false;let r;try{r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify({k:code.value.trim(),who:m.who,page:m.page+(m.spot?' | '+m.spot:''),memo:m.memo,id:m.id})})}catch(e){why='net';return false}let t='';try{t=await r.text();const j=JSON.parse(t);if(j.ok)return true;why=j.err==='code'?'code':'srv';return false}catch(e){why='srv:'+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120);return false}};
 const retry=async()=>{const a=load();let ch=false;for(const m of a)if(!m.sent&&!m.del&&await push(m)){m.sent=true;ch=true}if(ch)keep(a)};
 const del=async m=>{const a=load();const x=a.find(y=>y.id===m.id);if(x){x.del=true;keep(a)}if(MEMO_URL&&m.sent!==false){try{await api({k:code.value.trim(),op:'del',id:m.id})}catch(e){}}if(remote)remote=remote.filter(r=>r.id!==m.id);draw()};
 sv.onclick=async()=>{const w=who.value.trim(),t=ta.value.trim();if(!w){ms.textContent='검토자 이름을 먼저 입력';who.focus();return}if(!t){ms.textContent='메모 내용 입력';ta.focus();return}if(MEMO_URL&&!code.value.trim()){ms.textContent='검토코드 입력';code.focus();return}
  localStorage.setItem(LK,w);localStorage.setItem(LC,code.value.trim());
  const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:new Date().toISOString(),who:w,pid:pgId(),page:pgName(pgId()),spot:spot(),memo:t,sent:false};
  const a=load();a.push(m);keep(a);ta.value='';sv.disabled=true;ms.textContent='저장 중…';
- if(MEMO_URL){const ok=await push(m);if(ok){const b=load();const x=b.find(y=>y.id===m.id);if(x)x.sent=true;keep(b);ms.textContent='저장 완료 · 공유 시트에 기록';await pull()}else ms.textContent='이 브라우저에만 저장됨 (전송 실패 · 나중에 자동 재전송)'}
+ if(MEMO_URL){const ok=await push(m);if(ok){const b=load();const x=b.find(y=>y.id===m.id);if(x)x.sent=true;keep(b);ms.textContent='저장 완료 · 공유 시트에 기록';await pull()}else ms.textContent=why==='code'?'검토코드 불일치 · 이 브라우저에만 저장됨':why==='net'?'네트워크 차단 · 이 브라우저에만 저장됨':'시트 저장 오류 · 이 브라우저에만 저장됨'+(why.startsWith('srv:')?' ('+why.slice(4)+')':'')}
  else ms.textContent='저장 완료 · 이 브라우저에 보관 (내보내기로 전달)';
  sv.disabled=false;draw()};
 ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')sv.onclick()});
