@@ -183,6 +183,37 @@ em.c{background:var(--dk);color:#fff}em.s{background:#fff;color:var(--dk);box-sh
 .nm2{display:block;font-size:14px;font-weight:700;color:var(--dk);margin-top:6px;line-height:1.5}.pj small.nm2{color:var(--dk);margin-top:0}
 .pjh{font-size:14px;font-weight:800;color:var(--dk);margin-top:10px;padding-top:10px;border-top:1px dashed #b9d8c5}
 .pjg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:14px 0 10px;font-size:14px;color:var(--gy)}.pjg span{display:flex;align-items:center;gap:6px}
+/* 벤치 표 v2 (12/13) */
+.orgc .head.hb{display:grid;grid-template-columns:1fr 2px 1fr;gap:0 18px;align-items:center;padding:16px 26px 12px}.orgc .head.hb>div b{display:block;font-size:20px}.orgc .head.hb>i{height:40px;background:rgba(255,255,255,.3)}.orgc .head.hb>span{grid-column:1/-1;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600;color:#CFC3E6}
+.utm{margin:22px 0 6px;padding:18px 20px;border-radius:14px;background:var(--bg)}.utm h3{margin:0 0 12px;text-align:center}
+.utg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ui{background:#fff;border-radius:12px;padding:14px 16px;text-align:left}.ui>b{font-size:16px;color:var(--dk)}
+.ub{position:relative;height:12px;border-radius:6px;background:#EEEAF4;margin:10px 0 8px;display:flex;overflow:visible}.ub i{display:block;height:100%;background:var(--dk);border-radius:6px 0 0 6px}.ub i.s{background:#A99BC9;border-radius:0}.ub u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--am)}
+.uv{display:flex;justify-content:space-between;font-size:14px;color:var(--gy)}.uv b{font-size:16px;color:var(--dk)}.ui small{display:block;margin-top:6px;font-size:14px;color:var(--gy)}
+@media(max-width:900px){.utg{grid-template-columns:1fr}}
+.nw{white-space:nowrap}
+.bqc{padding:26px 28px 22px}
+.bq{grid-template-columns:84px minmax(0,1fr) 28px minmax(0,1.25fr) 28px minmax(0,.85fr) 28px minmax(0,1.25fr);gap:12px}
+.bq>div:not(.o):not(.m):not(.hd){justify-content:flex-start;padding:18px 16px;border:1px solid #ECE8F2}
+.bq .hd{background:none;border-bottom:2px solid var(--dk);border-radius:0;padding:4px 6px 12px;font-size:16px;justify-content:flex-end}
+.bq .hd .t{display:block;font-weight:500;margin-top:2px}
+.bq .m{font-size:18px;letter-spacing:.02em;border-radius:14px}
+.bq .n{font-size:28px;line-height:1.15}
+.bq .n+.t{margin:2px 0 4px}
+.bq .o{align-self:center}
+.grp{text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.grp .gl{font-size:14px;font-weight:800;color:var(--gy);display:flex;align-items:center;gap:6px}
+.grp .gl::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--md)}
+.grp .gn{font-size:14px;font-weight:600;color:var(--tx,#222);line-height:1.7;padding-left:10px;margin-top:2px}
+.npl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.npl i{font-style:normal;font-size:14px;font-weight:700;background:#fff;border-radius:999px;padding:3px 11px;color:var(--dk);box-shadow:0 1px 2px rgba(67,48,107,.08)}
+.bq .pjl{margin-top:12px;gap:8px;text-align:left}
+.bq .pj{display:grid;grid-template-columns:auto 1fr auto;justify-content:stretch;align-items:center;gap:4px 8px;padding:10px 12px;border-radius:12px;box-shadow:0 1px 2px rgba(67,48,107,.06)}
+.bq .pj em{justify-self:start}
+.bq .pj b{font-size:14px;font-weight:800}
+.bq .pj span{font-size:14px;color:var(--dk);white-space:nowrap}
+.bq .pj small{grid-column:2/-1;flex-basis:auto;font-size:14px;line-height:1.5}
+.bq .pj small.nm2{font-weight:600;color:var(--dk);border-left:2px solid #DCD5E8;padding-left:8px;margin:2px 0 0}
+@media(max-width:900px){.bqc{padding:16px}.bqc .bq{grid-template-columns:minmax(0,1fr)}.bqc .bq .pj{grid-template-columns:auto minmax(0,1fr) auto}.bq .hd{display:none}.bq>div:not(.o):not(.m):not(.hd){padding:12px}}
 @media(max-width:900px){.orgc .teams{grid-template-columns:1fr 1fr}.tm::before,.orgc .hl2{display:none}.orgc .top{grid-template-columns:1fr}.bq{grid-template-columns:1fr 1fr}.bq .o{display:none}.bq .m{grid-column:1/-1}.flowv .f{grid-template-columns:1fr}
 
  .g3,.g4,.g5,.story{grid-template-columns:1fr 1fr}.hero,.g2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.kpis.wide .num{font-size:28px}
@@ -437,8 +468,8 @@ function vHome(){const r=calc('all');const S=[['settle','결산','2026년 실적
 /* ===== 1분기 ===== */
 const Q1=[['매출 (진행 7건 + 영업 9건)',6.52,6.65,6.55,19.72,'b'],['외주비',3.27,3.15,2.93,9.35,''],['공헌이익 (매출 − 외주비)',3.25,3.50,3.62,10.37,'b'],['인건비 (경영전략실 배분 · 54명)',3.39,3.39,3.39,10.18,''],['직접비 (경영전략실 배분)',0.12,0.12,0.12,0.35,''],['간접비',0.98,0.98,0.98,2.95,''],['영업이익',-1.24,-0.99,-0.87,-3.10,'op']];
 const BNM=[{"a": "메리츠 운영 종료: 이인숙 · 서신원 · 김형진 · 이진희 · 김유주 · 허재성 · 이새미<br>그 외: 손혜원 · 김지민 · 사승기 · 서의석 · 김용찬 · 권현숙 · 배소민", "f": ["손혜원 · 서신원 · 김지민 · 이진희 · 이새미", "사승기 (PM)", "이인숙 (기획)", "김형진", "권현숙"], "b": "서의석 · 김유주 · 허재성 · 김용찬 · 배소민", "p": ["김유주", "서의석 (기획)", "김용찬 (디자인) · 허재성 (퍼블리싱)", "배소민"]}, {"a": "철수: 김유림 (S2B) · 황다빈 · 김경민 (우리은행) · 방승화 (DB)<br>전월 벤치: 서의석 · 김유주 · 허재성 · 김용찬 · 배소민", "f": ["김유주 · 김경민", "김유림 (기획) · 김용찬 (디자인) · 허재성 (퍼블리싱)", "서의석 (기획) · 방승화 (디자인)"], "b": "배소민 · 황다빈", "p": ["배소민 · 황다빈"]}, {"a": "철수: 유성구 (우리은행)<br>전월 벤치: 배소민 · 황다빈", "f": ["유성구"], "b": "배소민 · 황다빈", "p": ["배소민 · 황다빈"]}];
-const nmt=t=>t?`<span class="nm2">${t}</span>`:'';
-const PJK={c:'확정',s:'영업',x:'전배',q:'확인'},pjl=(a,n)=>'<div class="pjl">'+a.map((r,k)=>`<div class="pj"><em class="${r[0]}">${PJK[r[0]]}</em><b>${r[1]}</b><span>${typeof r[2]==='number'?r[2]+'명':r[2]}</span>${r[3]?`<small>${r[3]}</small>`:''}${n&&n[k]?`<small class="nm2">${n[k]}</small>`:''}</div>`).join('')+'</div>';
+const nw=t=>t.split(' · ').map(x=>`<span class="nw">${x}</span>`).join(' · ');const nmt=(t,pill)=>{if(!t)return '';if(pill)return '<div class="npl">'+t.split(' · ').map(x=>`<i>${x}</i>`).join('')+'</div>';return '<div class="grp">'+t.split('<br>').map(l=>{const k=l.indexOf(': ');return k<0?`<div class="gn">${l}</div>`:`<div><div class="gl">${l.slice(0,k)}</div><div class="gn">${nw(l.slice(k+2))}</div></div>`}).join('')+'</div>'};
+const PJK={c:'확정',s:'영업',x:'전배',q:'확인'},pjl=(a,n)=>'<div class="pjl">'+a.map((r,k)=>`<div class="pj"><em class="${r[0]}">${PJK[r[0]]}</em><b>${r[1]}</b><span>${typeof r[2]==='number'?r[2]+'명':r[2]}</span>${r[3]?`<small>${r[3]}</small>`:''}${n&&n[k]?`<small class="nm2">${nw(n[k])}</small>`:''}</div>`).join('')+'</div>';
 const BQ=[['1월',14,'메리츠 운영 종료 7명 · 그 외 7명',9,[['c','KB헬스케어',5],['s','DB손보 CM',1,'PM 내정 · 제안부터 참여'],['s','현대 이지웰',1,'1월 착수'],['s','CU Visitor',1,'1월 초 투입'],['x','1본부 전배 (검토 중)',1]],5,4,'2월 투입 4명 · 확인 필요 1명',[['c','KB헬스케어',1,'2월 투입'],['s','IBK 컨설팅',1,'2월 투입'],['s','DB손보 CM',2,'2월 투입 · 디자인 · 퍼블리싱'],['q','투입처 확인 필요',1]]],['2월',9,'철수 4명 · 전월 벤치 5명',7,[['c','KB헬스케어',2],['s','DB손보 CM',3,'기획 · 디자인 · 퍼블리싱'],['s','IBK 컨설팅',2,'2~4월']],2,0,'벤치 2명 다음 달 투입처 미정',[['q','투입처 확인 필요',2]]],['3월',3,'철수 1명 · 전월 벤치 2명',1,[['s','더본코리아',1]],2,0,'벤치 2명 다음 달 투입처 미정',[['q','투입처 확인 필요',2]]]];
 const KBQ=(7.38-6.56)/12,LTR=-2.5/12,LTO=-1.5/12,LTQ=LTR-LTO;
 const LOST=[{id:'l1',name:'SK SUNI UI/UX 진단',bon:'3',rev:0.55,out:0.12,s:1,e:2,tier:3,lost:1,dt:'12/11'}];
@@ -483,8 +514,9 @@ NW.map((x,i)=>{const q=sm(x.m);return`<tr><td style="white-space:nowrap">${x.i.k
 <p class="note ctr" style="margin-top:10px">1분기 전망은 경영전략실 배분 54명 기준 · 영업 리스트의 선택 · 금액 변경 시 12/7 등재 건 반영분 재산출</p>
 <h2>1~3월 월별 벤치 인력과 재배치 계획 (12/13 인력 투입 일정 기준)</h2>
 <p class="sub ctr">1~3월 프로젝트 철수 19명 중 17명은 후속 투입 계획 확정. 벤치 인력은 영업 건과 다음 달 투입에 배치</p>
-<div class="card"><div class="bq"><div class="o"></div><div class="hd">배치 대상 · 철수 19명<span class="t">그 달 철수 + 전월 벤치</span></div><div class="o"></div><div class="hd">후속 투입 확정 17명<span class="t">확정 건 · 영업 건 · 전배</span></div><div class="o"></div><div class="hd">벤치 인력 · 월 2~5명<span class="t">배치 대상 − 후속 투입</span></div><div class="o"></div><div class="hd">벤치 인력의 배치<span class="t">다음 달 투입 · 영업 건</span></div>
-${BQ.map((b,q)=>{const N=BNM?BNM[q]:{};return `<div class="m">${b[0]}</div><div><span class="n">${b[1]}명</span><span class="t">${b[2]}</span>${nmt(N.a)}</div><div class="o">−</div><div><span class="n pur">${b[3]}명</span>${pjl(b[4],N.f)}</div><div class="o">＝</div><div style="background:var(--rdbg)"><span class="n neg">${b[5]}명</span><span class="t">벤치</span>${nmt(N.b)}</div><div class="o">→</div><div style="background:var(--gnbg)"><span class="n ${b[6]?'pos':'amb'}">${b[6]?b[6]+'명':'미정'}</span><span class="t">${b[7]}</span>${pjl(b[8],N.p)}</div>`}).join('')}</div>
+<div class="card wide bqc"><div class="bq"><div class="o"></div><div class="hd">배치 대상 · 철수 19명<span class="t">그 달 철수 + 전월 벤치</span></div><div class="o"></div><div class="hd">후속 투입 확정 17명<span class="t">확정 건 · 영업 건 · 전배</span></div><div class="o"></div><div class="hd">벤치 인력 · 월 2~5명<span class="t">배치 대상 − 후속 투입</span></div><div class="o"></div><div class="hd">벤치 인력의 배치<span class="t">다음 달 투입 · 영업 건</span></div>
+${BQ.map((b,q)=>{const N=BNM?BNM[q]:{};return `<div class="m">${b[0]}</div><div><span class="n">${b[1]}명</span><span class="t">${b[2]}</span>${nmt(N.a)}</div><div class="o">−</div><div><span class="n pur">${b[3]}명</span>${pjl(b[4],N.f)}</div><div class="o">＝</div><div style="background:var(--rdbg)"><span class="n neg">${b[5]}명</span><span class="t">벤치</span>${nmt(N.b,1)}</div><div class="o">→</div><div style="background:var(--gnbg)"><span class="n ${b[6]?'pos':'amb'}">${b[6]?b[6]+'명':'미정'}</span><span class="t">${b[7]}</span>${pjl(b[8],N.p)}</div>`}).join('')}</div>
+<div class="utm"><h3>1~3월 2 · 3본부 가동률 (가동 44명 · 목표 90%)</h3><div class="utg">${[['1월',33.42,3,'DB손보 CM · 이지웰 · CU Visitor'],['2월',30.86,8,'DB손보 CM 4 · IBK 컨설팅 2 · 이지웰 · CU Visitor'],['3월',28.83,9,'DB손보 CM 4 · IBK 컨설팅 2 · 이지웰 · CU Visitor · 더본']].map(u=>{const a=u[1]/44*100,b=(u[1]+u[2])/44*100;return `<div class="ui"><b>${u[0]}</b><div class="ub"><i style="width:${a}%"></i><i class="s" style="width:${b-a}%"></i><u style="left:90%"></u></div><div class="uv"><span>계약 프로젝트 <b>${Math.round(a)}%</b></span><span>영업 건 포함 <b class="pur">${Math.round(b)}%</b></span></div><small>영업 건 +${u[2]}명 · ${u[3]}</small></div>`}).join('')}</div><p class="note ctr">계약 프로젝트 = con-mgt 인력 투입 일정 (12/13 조회, 투입 MM ÷ 가용 44MM) · 영업 건 = 수주 전 투입 계획 인원 (DB손보 CM 기획PL 미정 제외)</p></div>
 <div class="dbp"><h3>DB손보 CM 장기인수심사 고도화 · 정직원 투입 계획 (2027.01~07)</h3><div class="tbl"><table><thead><tr><th>역할</th><th>담당</th><th>투입</th><th>MM</th></tr></thead><tbody>${[['PM (특급)','내정 · 제안부터 참여','1~7월',7],['기획PL (고급)','미정 · 정직원','1~7월',7],['기획 (중급)','2월 벤치 인원','2~7월',6],['디자인 (중급)','2월 벤치 인원','2~5월',4],['퍼블리싱 (중급)','2월 벤치 인원 (12/13 예측)','2~6월',5]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}<tr class="sub"><td colspan="3">정직원 합계 · 1월 2명 → 2월부터 5명 (가동 44명의 11%)</td><td>29</td></tr></tbody></table></div><p class="note ctr" style="margin-top:6px">외주 62MM (개발 · 기획 중급 1명) 별도 · 기획PL 담당자 확인 필요</p></div>
 <div class="pjg"><span><em class="c">확정</em>계약 완료 프로젝트</span><span><em class="s">영업</em>영업 리스트 건 · 수주 전</span><span><em class="x">전배</em>타 본부 전배</span><span><em class="q">확인</em>투입처 확인 필요</span></div><div class="callout">12/13 인력 투입 일정 기준 (계약 프로젝트) · 영업 건은 12/8 · 12/13 투입 계획 · 수주 전 예상 배치 · 롯데 운영 2명은 2027. 2월 ~ 2028. 1월 계속 투입 (벤치 제외) · 이운주는 이마트24 4월 중순까지 투입</div></div>
 <div class="chips"><a class="chip" href="#home">← 요약으로 가기</a><a class="chip go" href="#settle">다음: 결산 →</a><a class="chip" href="#sales">영업 리스트</a></div>`}
@@ -728,25 +760,25 @@ ${(()=>{const w=M.win,su=w/(1+M.over/100),mg=su-M.out,r=MX.cols[1][0],v=su+r*mg;
 <div class="inf">${[['실행계획에 반영','100MM → 80MM','비상주 · 외부망 건은 AX 에이전트 사용 전제 · 초급 MM 10% 절감을 실행계획에 반영'],['비상주 동시 수행의 전제','1명 1.5건','초안 작성 시간 단축이 조건 · PM 2건 · 기획 1.5~2건 상한은 AX 도구 사용 전제'],['리더급의 표준 수립','지침 · 산출물 틀','기획 · 퍼블리싱 리더가 프로젝트별 작성 · 벤치 인력은 본부 공용 자산 제작 참여'],['수주로 연결','5% → 15%','컨설팅 · AX 유형 매출 비중 확대 · 제안에 AI 프로토타입 포함으로 수주율 제고']].map((a,i)=>`<div><div class="c">${i+1}</div><div class="t">${a[0]}</div><div class="kf">${a[1]}</div><p>${a[2]}</p></div>`).join('')}</div>
 <div class="chips"><a class="chip go" href="#org">다음: 조직 →</a></div>`}
 /* ===== 조직 ===== */
-const NOW=[['2본부',28,25,3,[['PM',4],['기획',10],['디자인',7],['퍼블리싱',4]]],['3본부',23,21,2,[['PM',0],['기획',13],['디자인',6],['퍼블리싱',2]]]];
+const NOW=[['2본부',24,24,0,[['PM',4],['기획',10],['디자인',6],['퍼블리싱',4]]],['3본부',20,20,0,[['PM',2],['기획',9],['디자인',7],['퍼블리싱',2]]]];
 function vOrg(){const dots=n=>`<div class="dots">${Array.from({length:n},()=>'<i></i>').join('')}</div>`;
 return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부 통합, 도메인별 5개 팀 체제</h1>
 <p class="lead">12/18 이후 가동 44명 · 비가동 4명 (본부장 포함). 수주와 투입은 공수 검증 협의체 사전 검토 후 본부장 결정</p>
 <h2 style="margin-top:20px">통합 조직도 (2027년 개편안)</h2>
-<div class="card"><div class="orgc"><span class="ptag">공수 검증 협의체</span>
-<div class="top"><div class="side"><b>영업대표 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="head">본부장<small>컨버전스 2 · 3본부 통합 · 팀 44명</small></div><div class="side"><b>사업관리 2명</b><div class="sub">투입 · 손익 검증 (외주 관리 병행)</div></div></div>
+<div class="card"><div class="orgc">
+<div class="top"><div class="side"><b>영업 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="head hb"><div><b>본부장</b><small>2 · 3본부 통합</small></div><i></i><div><b>사업관리</b><small>투입 · 손익 · 외주 관리</small></div><span>본부장 · 사업관리 2명 · 한 조직으로 운영</span></div><div class="side"><b>공수 검증 협의체</b><div class="sub">입찰 · 투입 · 실행계획 사전 검토</div></div></div>
 <div class="vl"></div><span class="chip" style="min-height:0;padding:4px 14px;cursor:default">팀장 · PM과 협의 · 월 1회 + 안건 발생 시</span><div class="vl"></div><div class="hl2"></div>
 <div class="teams">${TEAMS.map(t=>`<div class="tm"><h3>${t[0]}</h3><div class="c">${t[1]}<small>정원</small></div><span class="pill">${t[2]}</span><p>${t[3]}</p>${t[4]?`<div class="note">${t[4]}</div>`:''}</div>`).join('')}</div></div>
 <div class="stack" style="margin-top:18px"><div style="flex:24;background:var(--dk)">구축 3팀 24</div><div style="flex:6;background:var(--md)">보험 · 금융 6</div><div style="flex:5;background:var(--lv);color:var(--dk)">커머스 · 운영 5</div><div style="flex:9;background:var(--am)">벤치 9</div></div>
-<p class="note ctr">팀 44명 기준 · 본부장 직속 스태프 4명 (영업대표 2 · 사업관리 2)과 휴직 2명은 팀 정원 외</p></div>
+<p class="note ctr">팀 44명 기준 · 비가동 4명 (본부장 · 사업관리 2 · 영업 2)과 휴직 2명은 팀 정원 외</p></div>
 <div class="grid g4" style="margin-top:14px">${[['검증 안건 4건','입찰 · 제안 심사 (수주 전) · 투입 인력 계획 (수주 전) · 실행계획 심사 (착수) · 주간 점검 (수행 중)'],['보고 체계','팀장 → 협의체 검토 → 본부장 결정. 대상: 입찰 · 투입 인력 · 실행계획'],['팀 정원 산정','월 계약매출 ÷ 1,000만원 = 팀 정원. 초과 인원은 본부장이 차기 투입처 지정'],['조정 주기','추가 영업 리스트 확보 3 · 5 · 7월 점검. 투입처 미정 인원은 해당 월에 타 본부 지원 · 전배 검토']].map(a=>`<div class="card lev"><h3 style="margin:0 0 6px">${a[0]}</h3><p>${a[1]}</p></div>`).join('')}</div>
-<h2>현행 조직 (2027년 1월 · 2본부 · 3본부 구분)</h2>
-<div class="grid g3"><div class="card" style="text-align:center"><div class="lab">전체</div><div class="big pur">51<small>명</small></div><div class="sub">2본부 28명 · 3본부 23명</div></div>
-<div class="card" style="text-align:center"><div class="lab">가동</div><div class="big pos">46<small>명</small></div><div class="sub">기획 23 · 디자인 13 · 퍼블리싱 6 · PM 4</div></div>
-<div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">5<small>명</small></div><div class="sub">본부장 2 · 영업대표 1 · 신규 PMO 2</div></div></div>
-<div class="grid g2" style="margin-top:14px">${NOW.map(b=>`<div class="card"><div class="bonh">${b[0]} · ${b[1]}명<small>가동 ${b[2]}명 · 비가동 ${b[3]}명</small></div>${b[4].filter(j=>j[1]).map(j=>`<div class="lab ctr">${j[0]} ${j[1]}명</div>${dots(j[1])}`).join('')}</div>`).join('')}</div>
-<div class="card" style="margin-top:14px"><h3>인원 변동 · 2026년 11월 → 2027년 1월</h3><div class="tbl"><table><thead><tr><th>본부</th><th>재직</th><th>12월 퇴직 예정</th><th>휴직 중</th><th>비가동</th><th>2026년 11월 계</th><th>2027년 1월 계</th></tr></thead><tbody><tr><td><b>2본부</b></td><td>23</td><td>-</td><td>2</td><td>1</td><td>26</td><td><b>28</b></td></tr><tr><td><b>3본부</b></td><td>20</td><td>2</td><td>1</td><td>2</td><td>25</td><td><b>23</b></td></tr></tbody><tfoot><tr><td>합계</td><td>43</td><td>2</td><td>3</td><td>3</td><td>51</td><td>51</td></tr></tfoot></table></div>
-<p class="note ctr" style="margin-top:8px">2027년 1월까지 휴직 복귀 1명 · 신규 PMO 2명 · 퇴직 2명은 미충원. PM 전원이 프로젝트에 투입되어 제안 PM 부재 → 1월에 PM 3명 제안 투입</p></div>
+<h2>현행 조직 (12/18 이후 · 그룹웨어 조직도 기준)</h2>
+<div class="grid g3"><div class="card" style="text-align:center"><div class="lab">전체</div><div class="big pur">48<small>명</small></div><div class="sub">가동 44명 + 비가동 4명 · 휴직 2명 별도</div></div>
+<div class="card" style="text-align:center"><div class="lab">가동</div><div class="big pos">44<small>명</small></div><div class="sub">PM 6 · 기획 19 · 디자인 13 · 퍼블리싱 6</div></div>
+<div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">4<small>명</small></div><div class="sub">본부장 · 사업관리 2 · 영업 2</div></div></div>
+<div class="grid g2" style="margin-top:14px">${NOW.map(b=>`<div class="card"><div class="bonh">${b[0]} · 가동 ${b[1]}명<small>PM · 기획 · 디자인 · 퍼블리싱</small></div>${b[4].filter(j=>j[1]).map(j=>`<div class="lab ctr">${j[0]} ${j[1]}명</div>${dots(j[1])}`).join('')}</div>`).join('')}</div>
+<div class="card" style="margin-top:14px"><h3>인원 구성 · 12/18 이후</h3><div class="tbl"><table><thead><tr><th>본부</th><th>그룹웨어 재직</th><th>12월 퇴직</th><th>비가동</th><th>가동</th></tr></thead><tbody><tr><td><b>2본부</b></td><td>24</td><td>-</td><td>-</td><td><b>24</b></td></tr><tr><td><b>3본부</b></td><td>24</td><td>2</td><td>2</td><td><b>20</b></td></tr><tr><td><b>본부장</b></td><td>2</td><td>-</td><td>2</td><td>-</td></tr></tbody><tfoot><tr><td>합계</td><td>50</td><td>2</td><td>4</td><td>44</td></tr></tfoot></table></div>
+<p class="note ctr" style="margin-top:8px">비가동 4명 = 본부장 · 사업관리 2명 + 영업 2명 · 휴직 2명 (5월 말 · 9월 말까지)은 가동 인원에서 제외 · 2명 충원 계획은 목표 화면 참조</p></div>
 <h2>조직 운영 원칙</h2>
 <div class="grid g4 pr4">${[['팀은 프로젝트 단위로 운영','54<small>%</small>','IBK팀 · 우리은행팀 정원 19명 = 전체 정원 35명의 54%','IBK팀 8월 · 우리은행팀 10월 수행 물량 소진'],['정원은 분기마다 재산정','5 → 9<small>명</small>','KB팀 정원 5명, 3~5월 투입 9명','1월 정원의 연중 유지 불가'],['신규 수주 건은 새 팀으로 편성','4건 · 24<small>명</small>','4 · 5 · 7 · 8월 착수 4건','종료된 팀의 팀장이 신규 건 PM 담당'],['추가 영업 리스트 확보 건 투입은 본부 단위','17<small>명</small>','연말 투입 대상 · 팀 소속이 아닌 직무 · 등급 기준','벤치는 중급 이하 기획 · 디자인에 집중']].map((a,i)=>`<div class="card"><div class="st"><span class="k">${i+1}</span><h3>${a[0]}</h3></div><div class="num pur">${a[1]}</div><p class="d1">${a[2]}</p><p class="d2">${a[3]}</p></div>`).join('')}</div>
 <div class="card" style="margin-top:14px"><h3 style="font-size:18px">1월 조직도 팀별 정직원 투입 추이 (MM)</h3><p class="sub ctr">막대 = 월 투입 MM · 점선 = 1월 조직도 정원</p>
