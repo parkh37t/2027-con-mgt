@@ -508,11 +508,11 @@ ${BONT.map(r=>`<tr class="${r[7]||''}"><td>${r[0]}</td>${[1,2,3,4,5,6].map(k=>`<
 <details id="d2"><summary><span class="no">2</span><span class="tt">이익률 미달<small>계약한 것보다 76MM을 더 투입</small></span><span class="amt neg">-4.8억원</span></summary><div class="in">
 <div class="grid g2"><div><h3>계약한 MM과 실제 수행한 MM</h3>${hb('계약',833,909,'833MM','var(--lv)')}${hb('수행',909,909,'909MM','var(--rd)')}<div class="callout red">초과 투입 +76MM (7건)</div></div>
 <div><h3>수행 평단가 산식</h3><div class="eq"><div class="b"><div class="lab">계약금액</div></div><div class="o">÷</div><div class="b"><div class="lab">실제 수행 MM</div><div class="sub">계약 MM + 초과 투입</div></div><div class="o">=</div><div class="b dk"><div class="lab">수행 평단가</div><div class="num">877<small>만원</small></div></div></div>
-<p class="note" style="margin-top:8px">계약 평단가 965만원. 초과 투입 시 수행 평단가는 하락하나, 이익 여부는 계획 이익률로 별도 판단</p></div></div>
+</div></div>
 <h3 style="margin-top:18px">초과 투입 7건의 수주 타당성 점검</h3>
 <div class="tbl"><table><thead><tr><th>프로젝트</th><th>계약 개월수</th><th>견적 평단가 (만원)</th><th>견적 MM</th><th>실행계획 MM</th><th>현행화 MM</th><th>이익률 최초 → 현행화</th></tr></thead><tbody>
 ${OV7.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td>${o[4]}</td><td>${o[5]}</td><td>${o[6]}% → <b class="${+o[7].replace('−','-')>=15?'pos':+o[7].replace('−','-')>=10?'':'amb'}">${o[7]}%</b></td></tr>`).join('')}</tbody></table></div>
-<p class="note ctr" style="margin-top:6px">계약 개월수 = 매출 계약 품의서 계약 기간 · 롯데 스마트면세 연동 · KB 코어뱅킹 PI는 실행 품의서 프로젝트 기간 · 실행계획 · 현행화 MM과 이익률은 표준단가 기준 (현행화 12/10)</p></div></details>
+</div></details>
 <details id="d3"><summary><span class="no">3</span><span class="tt">비가동<small>가동률 83.1%, 벤치의 절반이 3~5월에 집중</small></span><span class="amt neg">-7.9억원</span></summary><div class="in">
 <div class="grid g2"><div><h3>가동률</h3>${hb('2026년',83.1,100,'83.1%','var(--rd)')}${hb('현실 하한',85,100,'85%','var(--lv)')}${hb('2027 목표',90,100,'90%','var(--dk)')}
 <div class="callout">벤치 64.9MM 중 휴가는 13.6MM. 나머지 51.3MM이 실제 벤치</div><p class="note" style="margin-top:8px">공통 · 제안 · 벤치 인건비 7.45억원 + 공통 직접비 0.48억원</p></div>
@@ -854,6 +854,10 @@ const css=`@media(min-width:1760px){body.rvm{padding-right:360px}}
 #rvm .it .w{color:var(--gy);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #rvm .it .w a{margin-left:auto;color:var(--rd);cursor:pointer}
 #rvm .it .pend{color:var(--am);font-weight:700}#rvm .it .done{color:var(--gn);font-weight:700}
+#rvm .rp{margin:6px 0 0 14px;padding:6px 0 0 10px;border-left:3px solid var(--lt)}
+#rvm .rp .m{margin:2px 0}
+#rvm .it .w a.re{margin-left:0;color:var(--md)}
+#rvm .rf{margin-top:6px}#rvm .rf textarea{min-height:60px}#rvm .rf .sv{padding:6px}
 #rvm .ft{border-top:1px solid var(--lt);padding:10px 16px;display:flex;gap:6px}
 #rvm .ft button{flex:1;border:1px solid var(--lv);background:#fff;border-radius:8px;padding:8px;font:inherit;cursor:pointer}
 #rvmTab{position:fixed;right:0;top:45%;z-index:59;background:var(--dk);color:#fff;border:0;border-radius:10px 0 0 10px;padding:12px 8px;font:inherit;font-size:14px;font-weight:700;writing-mode:vertical-rl;cursor:pointer;box-shadow:-4px 4px 12px rgba(67,48,107,.25)}
@@ -867,7 +871,16 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){ret
 const keep=a=>localStorage.setItem(LS,JSON.stringify(a));
 const pgId=()=>{const h=(location.hash||'#home').slice(1);return(!h||h==='cover')?'cover':h};
 const pgName=id=>{if(id==='cover')return'표지';const p=(typeof PAGES!=='undefined'?PAGES:[]).find(x=>x[0]===id);return p?p[1]:id};
-const spot=()=>{const hs=[...document.querySelectorAll('#app h2,#app h3,#app .card > b,#app summary')].filter(e=>e.offsetParent);let best=null;for(const h of hs){const t=h.getBoundingClientRect().top;if(t<=innerHeight*.45)best=h;else{if(!best)best=h;break}}return best?best.textContent.replace(/\s+/g,' ').trim().slice(0,60):''};
+const vis=e=>{const r=e.getBoundingClientRect();if(!r.height)return false;const d=e.closest('details');return !d||d.open||e.tagName==='SUMMARY'};
+const txt=e=>{if(e.tagName==='SUMMARY'){const n=e.querySelector('.no'),t=e.querySelector('.tt');const nm=t?(t.firstChild?t.firstChild.textContent:t.textContent):e.textContent;return (n?'①②③④⑤⑥⑦⑧⑨'.charAt(+n.textContent-1)||n.textContent+'.':'')+' '+nm.replace(/\s+/g,' ').trim()}return e.textContent.replace(/\s+/g,' ').trim()};
+const near=(sel,lim)=>{let b=null,bt=-1e9;for(const e of document.querySelectorAll(sel)){if(!vis(e))continue;const t=e.getBoundingClientRect().top;if(t<=lim&&t>bt){b=e;bt=t}}return b};
+const spot=()=>{const lim=innerHeight*.45;const h3=near('#app h3,#app .card > b',lim);let sm=near('#app summary',lim);const h2=near('#app h2',lim);const parts=[];
+ if(sm&&!(sm.parentElement.open))sm=null;
+ if(h2&&!(sm&&sm.compareDocumentPosition(h2)&Node.DOCUMENT_POSITION_FOLLOWING))parts.push(txt(h2));
+ if(sm)parts.push(txt(sm));
+ if(h3&&(!sm||sm.parentElement.contains(h3))&&(!h2||h2.compareDocumentPosition(h3)&Node.DOCUMENT_POSITION_FOLLOWING))parts.push(txt(h3));
+ if(!parts.length){const f=[...document.querySelectorAll('#app h2,#app h3,#app summary')].find(vis);if(f)parts.push(txt(f))}
+ return parts.map(x=>x.slice(0,50)).join(' › ').slice(0,140)};
 const fmt=d=>{const x=new Date(d);if(isNaN(x))return String(d||'');const p=n=>String(n).padStart(2,'0');return`${x.getMonth()+1}/${x.getDate()} ${p(x.getHours())}:${p(x.getMinutes())}`};
 let remote=null,view='page';
 // panel
@@ -894,23 +907,32 @@ hide.onclick=()=>open(false);tab.onclick=()=>open(true);
 open(localStorage.getItem('rvMemo_open')!=='0');
 const upd=()=>{pg.textContent='';const b=el('b',null,pgName(pgId()));pg.append(b);const s=spot();if(s)pg.append(document.createTextNode(' · '+s));};
 const rows=()=>{const loc=load();if(!remote)return loc.filter(m=>!m.del);const ids=new Set(remote.map(r=>r.id));return remote.concat(loc.filter(m=>!m.sent&&!m.del&&!ids.has(m.id)))};
-const draw=()=>{upd();ls.textContent='';let a=rows();const id=pgId();if(view==='page')a=a.filter(m=>m.pid===id||m.page===pgName(id));a=a.slice().reverse();if(!a.length){ls.append(el('div',{class:'ms'},view==='page'?'이 화면에 남긴 메모 없음':'남긴 메모 없음'));return}
- for(const m of a){const it=el('div',{class:'it'});const w=el('div',{class:'w'});w.append(el('b',null,m.who||'—'),el('span',null,fmt(m.t)));if(view!=='page')w.append(el('span',null,'· '+(m.page||'')));if(m.sent===false&&MEMO_URL)w.append(el('span',{class:'pend'},'미전송'));if(m.st)w.append(el('span',{class:'done'},m.st));
-  if((m.who||'')===who.value.trim()){const d=el('a',{role:'button',tabindex:'0'},'삭제');d.onclick=()=>del(m);w.append(d)}
-  it.append(w);if(m.spot)it.append(el('div',{class:'w'},'위치: '+m.spot));it.append(el('div',{class:'m'},m.memo));ls.append(it)}};
+const RE=/^\[re:([a-z0-9]+)\]\s*/;const pid=m=>{const x=RE.exec(m.memo||'');return x?x[1]:''};const body=m=>(m.memo||'').replace(RE,'');
+let rto='';
+const item=(m,cls)=>{const it=el('div',{class:cls});const w=el('div',{class:'w'});w.append(el('b',null,m.who||'—'),el('span',null,fmt(m.t)));if(view!=='page'&&cls==='it')w.append(el('span',null,'· '+(m.page||'')));if(m.sent===false&&MEMO_URL)w.append(el('span',{class:'pend'},'미전송'));if(m.st)w.append(el('span',{class:'done'},m.st));
+ if((m.who||'')===who.value.trim()){const d=el('a',{role:'button',tabindex:'0'},'삭제');d.onclick=()=>del(m);w.append(d)}
+ it.append(w);if(cls==='it'&&m.spot)it.append(el('div',{class:'w'},'위치: '+m.spot));it.append(el('div',{class:'m'},body(m)));return it};
+const draw=()=>{upd();ls.textContent='';const all=rows();const ids=new Set(all.map(m=>m.id));let a=all.filter(m=>!pid(m)||!ids.has(pid(m)));const id=pgId();if(view==='page')a=a.filter(m=>m.pid===id||m.page===pgName(id));a=a.slice().reverse();if(!a.length){ls.append(el('div',{class:'ms'},view==='page'?'이 화면에 남긴 메모 없음':'남긴 메모 없음'));return}
+ for(const m of a){const it=item(m,'it');const rs=all.filter(r=>pid(r)===m.id);for(const r of rs)it.append(item(r,'rp'));
+  const ra=el('a',{role:'button',tabindex:'0',class:'re'},rs.length?'답글 달기 ('+rs.length+')':'답글 달기');const rw=el('div',{class:'w'});rw.append(ra);it.append(rw);
+  const box=()=>{const f=el('div',{class:'rf'});const t=el('textarea',{placeholder:(m.who||'')+'님 메모에 답글'});const b=el('button',{type:'button',class:'sv'},'답글 저장');f.append(t,b);rw.replaceWith(f);t.focus();
+   b.onclick=async()=>{const v=t.value.trim();if(!v){t.focus();return}b.disabled=true;const ok=await save('[re:'+m.id+'] '+v,{pid:m.pid,page:m.page,spot:m.spot});rto='';if(ok!==null)draw();else b.disabled=false};
+   t.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')b.onclick();if(e.key==='Escape'){rto='';draw()}})};
+  ra.onclick=()=>{rto=m.id;box()};ra.onkeydown=e=>{if(e.key==='Enter')ra.onclick()};
+  ls.append(it);if(rto===m.id)box()}};
 const api=async(body)=>{const r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify(body)});return r.json()};
 const pull=async()=>{if(!MEMO_URL||!code.value.trim())return;try{const r=await fetch(MEMO_URL+'?k='+encodeURIComponent(code.value.trim()));const j=await r.json();if(!j.ok){ms.textContent=j.err==='code'?'검토코드 확인 필요':'불러오기 실패';return}
  remote=j.rows.filter(r=>r[4]!=='삭제').map(r=>{const[pgn,sp]=String(r[2]).split(' | ');return{t:r[0],who:r[1],page:pgn,spot:sp||'',memo:r[3],st:r[4],id:r[5],sent:true}});draw()}catch(e){ms.textContent='불러오기 실패 · 네트워크 확인'}};
 let why='';const push=async m=>{if(!MEMO_URL)return false;let r;try{r=await fetch(MEMO_URL,{method:'POST',body:JSON.stringify({k:code.value.trim(),who:m.who,page:m.page+(m.spot?' | '+m.spot:''),memo:m.memo,id:m.id})})}catch(e){why='net';return false}let t='';try{t=await r.text();const j=JSON.parse(t);if(j.ok)return true;why=j.err==='code'?'code':'srv';return false}catch(e){why='srv:'+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120);return false}};
 const retry=async()=>{const a=load();let ch=false;for(const m of a)if(!m.sent&&!m.del&&await push(m)){m.sent=true;ch=true}if(ch)keep(a)};
 const del=async m=>{const a=load();const x=a.find(y=>y.id===m.id);if(x){x.del=true;keep(a)}if(MEMO_URL&&m.sent!==false){try{await api({k:code.value.trim(),op:'del',id:m.id})}catch(e){}}if(remote)remote=remote.filter(r=>r.id!==m.id);draw()};
-sv.onclick=async()=>{const w=who.value.trim(),t=ta.value.trim();if(!w){ms.textContent='검토자 이름을 먼저 입력';who.focus();return}if(!t){ms.textContent='메모 내용 입력';ta.focus();return}if(MEMO_URL&&!code.value.trim()){ms.textContent='검토코드 입력';code.focus();return}
+const save=async(t,ctx)=>{const w=who.value.trim();if(!w){ms.textContent='검토자 이름을 먼저 입력';who.focus();return null}if(MEMO_URL&&!code.value.trim()){ms.textContent='검토코드 입력';code.focus();return null}
  localStorage.setItem(LK,w);localStorage.setItem(LC,code.value.trim());
- const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:new Date().toISOString(),who:w,pid:pgId(),page:pgName(pgId()),spot:spot(),memo:t,sent:false};
- const a=load();a.push(m);keep(a);ta.value='';sv.disabled=true;ms.textContent='저장 중…';
- if(MEMO_URL){const ok=await push(m);if(ok){const b=load();const x=b.find(y=>y.id===m.id);if(x)x.sent=true;keep(b);ms.textContent='저장 완료 · 공유 시트에 기록';await pull()}else ms.textContent=why==='code'?'검토코드 불일치 · 이 브라우저에만 저장됨':why==='net'?'네트워크 차단 · 이 브라우저에만 저장됨':'시트 저장 오류 · 이 브라우저에만 저장됨'+(why.startsWith('srv:')?' ('+why.slice(4)+')':'')}
- else ms.textContent='저장 완료 · 이 브라우저에 보관 (내보내기로 전달)';
- sv.disabled=false;draw()};
+ const m=Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:new Date().toISOString(),who:w,pid:pgId(),page:pgName(pgId()),spot:spot(),memo:t,sent:false},ctx||{});
+ const a=load();a.push(m);keep(a);ms.textContent='저장 중…';
+ if(MEMO_URL){const ok=await push(m);if(ok){const b=load();const x=b.find(y=>y.id===m.id);if(x)x.sent=true;keep(b);ms.textContent='저장 완료 · 공유 시트에 기록';await pull()}else ms.textContent=why==='code'?'검토코드 불일치 · 이 브라우저에만 저장됨':why==='net'?'네트워크 차단 · 이 브라우저에만 저장됨':'시트 저장 오류 · 이 브라우저에만 저장됨'+(why.startsWith('srv:')?' ('+why.slice(4)+')':'');return ok}
+ ms.textContent='저장 완료 · 이 브라우저에 보관 (내보내기로 전달)';return true};
+sv.onclick=async()=>{const t=ta.value.trim();if(!t){ms.textContent='메모 내용 입력';ta.focus();return}sv.disabled=true;const r=await save(t);if(r!==null)ta.value='';sv.disabled=false;draw()};
 ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')sv.onclick()});
 who.onchange=()=>{localStorage.setItem(LK,who.value.trim());draw()};
 code.onchange=()=>{localStorage.setItem(LC,code.value.trim());pull().then(retry)};
@@ -919,9 +941,9 @@ b2.onclick=()=>{view='all';b2.classList.add('on');b1.classList.remove('on');draw
 rf.onclick=()=>{ms.textContent='';retry().then(pull)};
 ex.onclick=async()=>{ex.disabled=true;ms.textContent='최신 메모 불러오는 중…';await retry();await pull();ms.textContent='';ex.disabled=false;
  const q=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const ord=pn=>{const k=(typeof PAGES!=='undefined'?PAGES:[]).filter(x=>x[1]).findIndex(x=>x[1]===pn);return k<0?99:k};
- const a=rows().slice().sort((x,y)=>ord(x.page)-ord(y.page));const d=new Date(),p=n=>String(n).padStart(2,'0');
- const csv='\ufeff'+[['번호','화면','위치','검토자','작성 시각','메모','반영 상태','반영 내용','id'].map(q).join(',')].concat(a.map((m,i)=>[i+1,m.page,m.spot,m.who,fmt(m.t),m.memo,m.st||'','',m.id].map(q).join(','))).join('\r\n');
- const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=el('a',{href:u,download:'2027사업계획_검토메모_전체_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);ms.textContent=a.length+'건 다운로드'};
+ const all=rows(),ids=new Set(all.map(m=>m.id));const top=all.filter(m=>!pid(m)||!ids.has(pid(m))).sort((x,y)=>ord(x.page)-ord(y.page));const a=[];top.forEach((m,i)=>{a.push([String(i+1),'',m]);all.filter(r=>pid(r)===m.id).forEach((r,k)=>a.push([(i+1)+'-'+(k+1),String(i+1),r]))});const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const csv='\ufeff'+[['번호','답글 대상','화면','위치','검토자','작성 시각','메모','반영 상태','반영 내용','id'].map(q).join(',')].concat(a.map(([n,par,m])=>[n,par,m.page,m.spot,m.who,fmt(m.t),body(m),m.st||'','',m.id].map(q).join(','))).join('\r\n');
+ const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const l=el('a',{href:u,download:'2027사업계획_검토메모_전체_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.csv'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);ms.textContent=top.length+'건 · 답글 '+(a.length-top.length)+'건 다운로드'};
 window.addEventListener('hashchange',()=>setTimeout(draw,50));
 let sc;window.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(upd,150)},{passive:true});
 draw();retry().then(pull);
