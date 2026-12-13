@@ -561,7 +561,6 @@ ${hb('정직원 MM 계획',363.5,451.7,'363.5MM','var(--lv)')}${hb('정직원 MM
 <div class="tbl"><table><thead><tr><th>프로젝트</th><th>기간</th><th>매출 (억원)</th><th>외주 · 매입 비중</th><th>계획 이익률</th><th>실적 이익률</th></tr></thead><tbody>
 ${LOW8.map(o=>`<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${f1(o[2])}</td><td>${o[3]?o[3]+'%':'-'}</td><td>${o[4]}%</td><td><b class="${o[5]<o[4]?'neg':'pos'}">${o[5]}% ${o[5]<o[4]?'▼':'▲'}</b></td></tr>`).join('')}</tbody></table></div>
 <div class="callout red">8건 매출 81.5억원 · 3년간 종료 24건 매출의 54%. 매출 규모 대비 이익 기여 저조</div></div></details>
-<details><summary><span class="no">2</span><span class="tt">초과 투입 7건의 점검<small>결산 화면의 "이익률 미달" 근거와 동일</small></span></summary><div class="in" style="text-align:center"><a class="chip" href="#settle" data-goopen="d2">결산 · 초과 투입 7건 점검 →</a><p class="note" style="margin-top:8px">이동 후 화면 왼쪽 아래 "← 진단 화면으로 돌아가기" 버튼으로 복귀</p></div></details>
 <div class="chips"><a class="chip go" href="#goal">다음: 목표 →</a></div>`}
 /* ===== 목표 ===== */
 function bonCard(b,nm){const r=calc(b),t=r.rev||1;return `<div class="card" style="${b==='all'?'border:2px solid var(--dk)':''}"><div class="row" style="margin:0 0 6px;justify-content:space-between"><h3 style="margin:0">${nm}</h3><span class="pill">목표 영업이익 ${f1(r.target)}억원</span></div>
