@@ -601,13 +601,7 @@ function vGoal(){const r=calc('all'),g=GP(),q=q1c(),qs=q.op.reduce((a,v)=>a+v,0)
 <div class="card lev2"><span class="ptag">③ 신규 Tier2·3 확보</span><div class="num pur">${f1(g.nr)}<small>억원</small></div><p class="sub">매출 · 공헌이익 ${f2(g.need)}억원 ÷ 48% (외주비 52% 추정)</p><ul><li>수주 약 ${g.cnt}건 (현재 영업 리스트 평균 건당 ${f1(g.avg)}억원 기준)</li><li>영업 리스트 등재 약 ${Math.round(g.pipe)}억원 · ${g.pcnt}건 (2026년 수주율 31%)</li><li>①②④ 달성 폭만큼 필요액 감소</li></ul></div>
 <div class="card lev2"><span class="ptag">④ 사업관리</span><div class="num pur">+α</div><p class="sub">초과 투입 ${g.over}% → 축소 · 1%당 +${f2(g.pp)}억원</p><ul><li>수행 MM 매월 점검</li><li>변경계약 없는 추가 투입 · 외주 연장은 본부장 승인</li><li>계약 MM 내 수행 완료</li></ul></div></div>
 <h2 style="margin-top:32px">본부별 손익 (신규 Tier2·3 확보 포함 전망)</h2><div class="grid g3">${bonCard('2','2본부')}${bonCard('3','3본부')}${bonCard('all','2 · 3본부 합산')}</div>
-<div class="card" style="margin-top:14px"><h3>합산 손익 구조 (신규 Tier2·3 확보 포함 전망)</h3><div class="eq">
-<div class="b"><div class="lab">매출</div><div class="num pur">${f1(r.rev)}</div></div><div class="o">−</div>
-<div class="b am"><div class="lab">외주비 (추정)</div><div class="num">${f1(r.out)}</div><div class="sub">계약 프로젝트 ${f1(r.outCon)} + 영업 Tier1·2 ${f1(r.outList)} + 신규 Tier2·3 ${f1(r.outAdd)}</div></div><div class="o">＝</div>
-<div class="b"><div class="lab">공헌이익</div><div class="num pur">${f1(r.cm)}</div></div><div class="o">−</div>
-<div class="b"><div class="lab">인건비 + 직접 · 간접비</div><div class="num">${f1(r.fix)}</div></div><div class="o">＝</div>
-<div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div>
-<div class="callout am" style="font-weight:500;font-size:14px"><b style="font-size:16px">경영전략실 확인 사항 · 인건비 배분 조정 3.9억원</b><br>경영전략실 배분 인건비 40.7억원 = 54명 기준. 본부 실제 인력과의 차이 62MM × 628만원 = 3.9억원 (재충원 없는 퇴직 2명 24MM · 휴직 9MM · 명단 차이 12MM · 전배 · 휴직 17MM)<br>조정 반영 시 인건비 36.8억원 · 영업이익 ${sg(r.op+3.9)}억원. 현재 손익에는 미반영</div></div>
+<div class="card" style="margin-top:14px"><div class="callout am" style="font-weight:500;font-size:14px"><b style="font-size:16px">경영전략실 확인 사항 · 인건비 배분 조정 3.9억원</b><br>경영전략실 배분 인건비 40.7억원 = 54명 기준. 본부 실제 인력과의 차이 62MM × 628만원 = 3.9억원 (재충원 없는 퇴직 2명 24MM · 휴직 9MM · 명단 차이 12MM · 전배 · 휴직 17MM)<br>조정 반영 시 인건비 36.8억원 · 영업이익 ${sg(r.op+3.9)}억원. 현재 손익에는 미반영</div></div>
 ${w33()}
 <div class="grid g4" style="margin-top:14px">${[['견적 평단가','950~1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
 <p class="note ctr" style="margin-top:14px">본부 구분, 신규 Tier2·3 확보의 본부별 배분, 외주비는 추정 · 확인 필요 · 내부 인력 관리 · 사업관리 효과는 본부별 손익에 미반영</p>
