@@ -763,20 +763,20 @@ function vOrg(){const dots=n=>`<div class="dots">${Array.from({length:n},()=>'<i
 return `<div class="eyebrow">5. 조직</div><h1>2 · 3본부 통합, 도메인별 5개 팀 체제</h1>
 <p class="lead">12/18 이후 가동 44명 · 비가동 4명 (본부장 포함). 수주와 투입은 공수 검증 협의체 사전 검토 후 본부장 결정</p>
 <h2 style="margin-top:20px">통합 조직도 (2027년 개편안)</h2>
-<div class="card"><div class="orgc">
-<div class="top"><div class="side"><b>영업 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="head hb"><div><b>본부장</b><small>2 · 3본부 통합</small></div><i></i><div><b>사업관리</b><small>투입 · 손익 · 외주 관리</small></div><span>본부장 · 사업관리 2명 · 한 조직으로 운영</span></div><div class="side"><b>공수 검증 협의체</b><div class="sub">입찰 · 투입 · 실행계획 사전 검토</div></div></div>
+<div class="card"><div class="orgc"><span class="ptag">공수 검증 협의체 · 입찰 · 투입 · 실행계획 사전 검토</span>
+<div class="top"><div class="side"><b>영업 2명</b><div class="sub">수주 · 견적 검증</div></div><div class="head">본부장<small>컨버전스 2 · 3본부 통합 · 팀 44명</small></div><div class="side"><b>사업관리</b><div class="sub">본부장과 함께 사업관리 수행 · 투입 · 손익 · 외주 관리</div></div></div>
 <div class="vl"></div><span class="chip" style="min-height:0;padding:4px 14px;cursor:default">팀장 · PM과 협의 · 월 1회 + 안건 발생 시</span><div class="vl"></div><div class="hl2"></div>
 <div class="teams">${TEAMS.map(t=>`<div class="tm"><h3>${t[0]}</h3><div class="c">${t[1]}<small>정원</small></div><span class="pill">${t[2]}</span><p>${t[3]}</p>${t[4]?`<div class="note">${t[4]}</div>`:''}</div>`).join('')}</div></div>
 <div class="stack" style="margin-top:18px"><div style="flex:24;background:var(--dk)">구축 3팀 24</div><div style="flex:6;background:var(--md)">보험 · 금융 6</div><div style="flex:5;background:var(--lv);color:var(--dk)">커머스 · 운영 5</div><div style="flex:9;background:var(--am)">벤치 9</div></div>
-<p class="note ctr">팀 44명 기준 · 비가동 4명 (본부장 · 사업관리 2 · 영업 2)과 휴직 2명은 팀 정원 외</p></div>
+<p class="note ctr">팀 44명 기준 · 비가동 4명 (본부장 · 사업관리 · 영업 2)과 휴직 2명은 팀 정원 외</p></div>
 <div class="grid g4" style="margin-top:14px">${[['검증 안건 4건','입찰 · 제안 심사 (수주 전) · 투입 인력 계획 (수주 전) · 실행계획 심사 (착수) · 주간 점검 (수행 중)'],['보고 체계','팀장 → 협의체 검토 → 본부장 결정. 대상: 입찰 · 투입 인력 · 실행계획'],['팀 정원 산정','월 계약매출 ÷ 1,000만원 = 팀 정원. 초과 인원은 본부장이 차기 투입처 지정'],['조정 주기','추가 영업 리스트 확보 3 · 5 · 7월 점검. 투입처 미정 인원은 해당 월에 타 본부 지원 · 전배 검토']].map(a=>`<div class="card lev"><h3 style="margin:0 0 6px">${a[0]}</h3><p>${a[1]}</p></div>`).join('')}</div>
 <h2>현행 조직 (12/18 이후 · 그룹웨어 조직도 기준)</h2>
 <div class="grid g3"><div class="card" style="text-align:center"><div class="lab">전체</div><div class="big pur">48<small>명</small></div><div class="sub">가동 44명 + 비가동 4명 · 휴직 2명 별도</div></div>
 <div class="card" style="text-align:center"><div class="lab">가동</div><div class="big pos">44<small>명</small></div><div class="sub">PM 6 · 기획 19 · 디자인 13 · 퍼블리싱 6</div></div>
-<div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">4<small>명</small></div><div class="sub">본부장 · 사업관리 2 · 영업 2</div></div></div>
+<div class="card" style="text-align:center"><div class="lab">비가동</div><div class="big">4<small>명</small></div><div class="sub">본부장 · 사업관리 · 영업 2</div></div></div>
 <div class="grid g2" style="margin-top:14px">${NOW.map(b=>`<div class="card"><div class="bonh">${b[0]} · 가동 ${b[1]}명<small>PM · 기획 · 디자인 · 퍼블리싱</small></div>${b[4].filter(j=>j[1]).map(j=>`<div class="lab ctr">${j[0]} ${j[1]}명</div>${dots(j[1])}`).join('')}</div>`).join('')}</div>
 <div class="card" style="margin-top:14px"><h3>인원 구성 · 12/18 이후</h3><div class="tbl"><table><thead><tr><th>본부</th><th>그룹웨어 재직</th><th>12월 퇴직</th><th>비가동</th><th>가동</th></tr></thead><tbody><tr><td><b>2본부</b></td><td>24</td><td>-</td><td>-</td><td><b>24</b></td></tr><tr><td><b>3본부</b></td><td>24</td><td>2</td><td>2</td><td><b>20</b></td></tr><tr><td><b>본부장</b></td><td>2</td><td>-</td><td>2</td><td>-</td></tr></tbody><tfoot><tr><td>합계</td><td>50</td><td>2</td><td>4</td><td>44</td></tr></tfoot></table></div>
-<p class="note ctr" style="margin-top:8px">비가동 4명 = 본부장 · 사업관리 2명 + 영업 2명 · 휴직 2명 (5월 말 · 9월 말까지)은 가동 인원에서 제외 · 2명 충원 계획은 목표 화면 참조</p></div>
+<p class="note ctr" style="margin-top:8px">비가동 4명 = 본부장 (사업관리 함께 수행) · 사업관리 1 · 영업 2 · 휴직 2명 (5월 말 · 9월 말까지)은 가동 인원에서 제외 · 2명 충원 계획은 목표 화면 참조</p></div>
 <h2>조직 운영 원칙</h2>
 <div class="grid g4 pr4">${[['팀은 프로젝트 단위로 운영','54<small>%</small>','IBK팀 · 우리은행팀 정원 19명 = 전체 정원 35명의 54%','IBK팀 8월 · 우리은행팀 10월 수행 물량 소진'],['정원은 분기마다 재산정','5 → 9<small>명</small>','KB팀 정원 5명, 3~5월 투입 9명','1월 정원의 연중 유지 불가'],['신규 수주 건은 새 팀으로 편성','4건 · 24<small>명</small>','4 · 5 · 7 · 8월 착수 4건','종료된 팀의 팀장이 신규 건 PM 담당'],['추가 영업 리스트 확보 건 투입은 본부 단위','17<small>명</small>','연말 투입 대상 · 팀 소속이 아닌 직무 · 등급 기준','벤치는 중급 이하 기획 · 디자인에 집중']].map((a,i)=>`<div class="card"><div class="st"><span class="k">${i+1}</span><h3>${a[0]}</h3></div><div class="num pur">${a[1]}</div><p class="d1">${a[2]}</p><p class="d2">${a[3]}</p></div>`).join('')}</div>
 <div class="card" style="margin-top:14px"><h3 style="font-size:18px">1월 조직도 팀별 정직원 투입 추이 (MM)</h3><p class="sub ctr">막대 = 월 투입 MM · 점선 = 1월 조직도 정원</p>
