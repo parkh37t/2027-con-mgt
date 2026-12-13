@@ -623,12 +623,13 @@ ${(()=>{const O0=g.O1+g.inh,r0=g.r,ad0=g.nr*(1-CR),mm=v=>Math.round(v/st.mx.out*
  ${(()=>{const o0=O0/st.mx.out*1e4,o1=g.O1/st.mx.out*1e4,t=Ua+o0,su=g.R1/t*1e4,c0=(g.R1-O0)/Ua*1e4,c1=(g.R1-g.O1)/Ub*1e4,x0=r.fix/Ua*1e4,x1=r.fix/Ub*1e4,n=v=>cm(Math.round(v)),d=v=>(v>=0?'+':'−')+cm(Math.abs(Math.round(v)));
  const R=[['총 투입 MM',`${n(t)}<br><small>정직원 ${Ua} · 외주 ${n(o0)}</small>`,`${n(t)}<br><small>정직원 ${Ub} · 외주 ${n(o1)}</small>`,'변동 없음'],['수행 단가 (매출 ÷ 총 MM)',n(su),n(su),'변동 없음'],['외주 단가',n(st.mx.out),n(st.mx.out),`외주 1MM당 마진 ${n(su-st.mx.out)}`],['정직원 1MM당 공헌이익',n(c0),n(c1),d(c1-c0)],['정직원 1MM당 고정비',n(x0),n(x1),d(x1-x0)],['1MM당 과부족',`<b>${d(c0-x0)}</b>`,`<b>${d(c1-x1)}</b>`,d((c1-x1)-(c0-x0))]];
  return `<div class="q1t"><div class="lab" style="margin-bottom:8px">외주 내재화 단가 점검 (만원 · 매출 ${f1(g.R1)}억원 동일)</div><table class="vt"><thead><tr><th>구분</th><th>현재 계획</th><th>외주 내재화 후</th><th>차이</th></tr></thead><tbody>${R.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td class="hy">${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table>
- <div class="un2" style="margin-top:8px">외주 1MM → 정직원 1MM 대체 시 수행 단가 동일 · 외주 단가만큼 이익 증가 (${IN_MM}MM × ${n(st.mx.out)}만원 = ${f2(g.inh)}억원)</div></div>`})()}
+ ${(()=>{const T=900,tm=g.R1/T*1e4,dm=t-tm,ov=(1+st.mx.over/100)*tm/t-1,dr=T*t/1e4-g.R1;return `<div class="eq" style="margin-top:12px"><div class="b"><div class="lab">수행 단가 목표</div><div class="num pur">${n(su)} → ${T}<small>만원</small></div><div class="sub">매출 ÷ 총 투입 MM</div></div><div class="o">＝</div><div class="b am"><div class="lab">① 투입 MM 축소 (같은 매출)</div><div class="num amb">−${n(dm)}<small>MM</small></div><div class="sub">${n(t)} → ${n(tm)}MM · 초과 투입 ${st.mx.over}% → ${Math.round(ov*100)}%</div></div><div class="o">또는</div><div class="b dk"><div class="lab">② 매출 확대 (같은 MM)</div><div class="num">+${f1(dr)}<small>억원</small></div><div class="sub" style="color:#CFC3E6">견적 평단가 인상 · 950 → 1,000만원</div></div></div>`})()}
+<div class="un2" style="margin-top:8px">외주 1MM → 정직원 1MM 대체 시 수행 단가 동일 · 외주 단가만큼 이익 증가 (${IN_MM}MM × ${n(st.mx.out)}만원 = ${f2(g.inh)}억원)</div></div>`})()}
  <div class="ut"><div class="uth">정직원 가동률 <b>${UT0}% → ${UT1}%</b> (목표 90%) · 연 가용 ${Uc}MM (51명 기준)</div>
  ${[['현재 계획',Ua,'var(--lv)',`가동 ${Ua}MM · 벤치 ${Uc-Ua}MM (약 ${f1((Uc-Ua)/12)}명)`],['외주를 줄인 후',Ub,'var(--dk)',`가동 ${Ub}MM · 벤치 ${Uc-Ub}MM (약 ${f1((Uc-Ub)/12)}명)`]].map(x=>`<div class="ur"><div class="un">${x[0]}</div><div class="ug"><i style="width:${x[1]/Uc*100}%;background:${x[2]}"><b>${pc(x[1])}%</b></i><s style="left:90%"></s></div><div class="uv">${x[3]}</div></div>`).join('')}
  <div class="un2">점선 = 목표 90% · 가동률 = 정직원 투입 MM ÷ 가용 MM</div></div></div>`})()}
 <div class="callout" style="margin-top:12px">2027년 1분기 전망 ${s2(qs)}억원 (1월 ${s2(q.op[0])} · 2월 ${s2(q.op[1])} · 3월 ${s2(q.op[2])}) · 벤치 우선 배정과 외주 내재화를 1분기부터 적용</div></div>
-<div class="grid g4 lv3" style="margin-top:14px;align-items:start">
+<div class="grid g3 lv3" style="margin-top:14px;align-items:start">
 <div class="card lev2"><span class="ptag">① Tier3 → Tier1</span><div class="num pur">+${f2(g.t3c)}<small>억원</small></div><p class="sub">공헌이익 · Tier3 ${g.t3.length}건을 Tier1로</p>
  <div class="vz">${g.t3.map(i=>{const a=rv(i),o=ou(i),mx=Math.max(...g.t3.map(rv),1);return `<div class="vr"><div class="vn">${i.name}</div><div class="vb" style="width:${a/mx*100}%"><i style="flex:${a-o};background:var(--dk)"></i><i style="flex:${o};background:var(--ambg)"></i></div><div class="vv">매출 ${f2(a)} · 공헌이익 <b>${f2(a-o)}</b></div></div>`}).join('')}<div class="vl"><span><i style="background:var(--dk)"></i>공헌이익</span><span><i style="background:var(--ambg)"></i>외주비 (추정)</span></div></div>
  <div class="act">제안 일정 · 예산 확인으로 Tier1 전환</div></div>
@@ -638,14 +639,12 @@ ${(()=>{const O0=g.O1+g.inh,r0=g.r,ad0=g.nr*(1-CR),mm=v=>Math.round(v/st.mx.out*
 <div class="card lev2"><span class="ptag">③ 추가 영업 리스트 확보</span><div class="num pur">${f1(g.nr)}<small>억원</small></div><p class="sub">매출 · 약 ${g.cnt}건 (건당 ${f1(g.avg)}억원)</p>
  <div class="vz fn"><div style="width:100%"><b>영업 리스트 등재</b>${Math.round(g.pipe)}억원 · ${g.pcnt}건</div><div style="width:62%"><b>제안</b>수주율 31%</div><div style="width:34%;background:var(--am)"><b>수주</b>${f1(g.nr)}억원 · ${g.cnt}건</div></div>
  <div class="act">①② 달성만큼 감소</div></div>
-<div class="card lev2"><span class="ptag">④ 사업관리</span><div class="num pur">+α</div><p class="sub">초과 투입 1%당 +${f2(g.pp)}억원</p>
- <div class="vz">${[1,3,5].map(k=>`<div class="vr"><div class="vn">초과 투입 ${g.over}% → ${g.over-k}%</div><div class="vb" style="width:${k/5*100}%"><i style="flex:1;background:var(--gn)"></i></div><div class="vv">영업이익 <b>+${f2(g.pp*k)}억원</b></div></div>`).join('')}</div>
- <div class="act">수행 MM 매월 점검</div></div></div>
+</div>
 <h2 style="margin-top:32px">본부별 손익 (매출 목표 기준)</h2><div class="grid g3">${bonCard('2','2본부')}${bonCard('3','3본부')}${bonCard('all','2 · 3본부 합산')}</div>
 
 
 <h2 style="margin-top:32px">2027년 기준 단가 (목표)</h2><div class="grid g4">${[['견적 평단가','950~1,000만원'],['수행 단가','900만원'],['외주 단가','700만원'],['가동률','90%']].map(c=>`<div class="card" style="text-align:center"><div class="lab">${c[0]}</div><div class="num pur">${c[1]}</div></div>`).join('')}</div>
-<p class="note ctr" style="margin-top:14px">외주비 · 본부별 배분은 추정 · 사업관리 효과 (+α) 미반영</p>
+<p class="note ctr" style="margin-top:14px">외주비 · 본부별 배분은 추정</p>
 <div class="chips"><a class="chip go" href="#strat">다음: 전략 →</a></div>`}
 /* ===== 전략 ===== */
 function gapPlan(){const r=calc('all'),g=r.target-r.op,ad=ITEMS.filter(i=>i.kind==='add'),ar=ad.reduce((s,i)=>s+rv(i),0),ao=ad.reduce((s,i)=>s+ou(i),0),cr=ar?1-ao/ar:0.48,M=st.mx,pp=(1000/(1+(M.over-1)/100)-1000/(1+M.over/100))*473/10000;
@@ -660,10 +659,10 @@ function gapPlan(){const r=calc('all'),g=r.target-r.op,ad=ITEMS.filter(i=>i.kind
 <div>${L.map(l=>`<div class="lv"><div class="n">${l[0]}<small>${l[1]}</small></div><div class="t"><div class="ft">${l[2]}<small>${l[3]}</small></div><div class="trk">${l[4]}</div></div><div class="e">${l[5]}<small>${l[6]}</small></div></div>`).join('')}</div></div>
 <div class="callout">①~③은 각 방안 단독으로 +${f1(g)}억원을 확보할 때 필요한 수준 · 병행 시 방안별 필요 폭 축소. ④는 본부 외 협의 사항</div></div>`}
 function vStrat(){const G=GP(),r0=calc('all'),g0=Math.max(0,r0.target-r0.op),ar0=ITEMS.filter(i=>i.kind==='add').reduce((s,i)=>s+rv(i),0),NW=ITEMS.filter(i=>i.kind==='new'),nwA=NW.reduce((s,i)=>s+rv(i),0);
- const P=[['① 영업 Tier 상향','Tier3 → Tier1 · 수주 확도 제고','실주 52.2억원',`+${f2(G.t3c)}억원`,`Tier3 ${G.t3.length}건 공헌이익`,['고객 예산 · 일정 조기 확인','제안 참여 조기 판단'],'href="#sales3"','영업 리스트 Tier3 보기'],
- ['② 추가 영업 리스트 확보','타 본부 공동 사업 · 비상주 프로젝트','제안 수주율 31%',`${f1(G.nr)}억원`,`매출 · 약 ${G.cnt}건`,['타 본부 공동 사업','비상주 프로젝트 (턴키 · 산출물 계약)','기존 고객 후속 · AX'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
+ const P=[['① 영업 Tier 상향','Tier3 → Tier1 · 수주 가능성 제고','실주 52.2억원',`+${f2(G.t3c)}억원`,`Tier3 ${G.t3.length}건 공헌이익`,['고객 예산 · 일정 조기 확인','제안 참여 조기 판단'],'href="#sales3"','영업 리스트 Tier3 보기'],
+ ['② 추가 영업 리스트 확보','타 본부 공동 사업 · 비상주 프로젝트','제안 수주율 31%',`${f1(G.nr)}억원`,`매출 · 약 ${G.cnt}건`,['타 본부 공동 사업','비상주 프로젝트','기존 고객 후속 · AX'],'href="#sales" data-goopen="pipe"','영업 리스트 보기'],
  ['③ 외주 내재화 · 가동률 제고','외주 비중 축소 · 정직원 가동률 제고','가동률 83.1%',`${UT1}%`,`가동률 · 외주 ${IN_MM}MM 내재화`,['벤치 정직원 우선 배정','외주 계약 본부장 승인'],'href="#goal"','목표 화면 보기'],
- ['④ 전략적 제안','견적 단계 수주 판단','이익률 15% 미만 4건 착수','950~1,000만원','견적 평단가 · 900만원 미만 불참',['수주 전략 매트릭스 판단','공수 검증 2회 (제안 · 착수 전)'],'data-open="sec2"','수주 전략 매트릭스 보기']];
+ ['④ 전략적 제안','견적 단계 수주 판단','이익률 15% 미만 4건 착수','950~1,000만원','견적 평단가 · 900만원 미만 불참',['수주 전략 매트릭스 판단','철저한 공수 검증'],'data-open="sec2"','수주 전략 매트릭스 보기']];
  const M=st.mx,need=(53.9+M.tgt)/473*10000,cond=53.9/473*10000;
  const ROWS=[[M.win,`${cm(M.win)}만원 이상`,`목표 범위 ${cm(M.win)} ~ 1,000만원`,'gn','제안 참여'],[M.cond,`${cm(M.cond)} ~ ${cm(M.win)}만원 미만`,'조건 충족 시 제안 참여','am','조건부 · 검토'],[Math.max(0,M.cond-50),`${cm(M.cond)}만원 미만`,'수주 기준 미달','rd','불참']];
  const cell=(i,j)=>{const rw=ROWS[i],ex=rw[0]/(1+M.over/100),v=ex+MX.cols[j][0]*(ex-M.out);return `<div class="c ${rw[3]}"><div class="top"><span class="pill ${rw[3]}">${rw[4]}</span><span class="v" style="text-align:right;line-height:1.1"><small style="display:block;font-size:14px;font-weight:700;opacity:.75">1MM당 공헌이익</small>${cm(v)}<small style="font-size:14px">만원</small></span></div><p>${MX.tx[i][j]}</p>${i<2&&v<cond?'<p class="neg" style="font-weight:800">고정비 회수 기준 미달 · 보완 조건 필수</p>':''}</div>`};
@@ -680,7 +679,7 @@ ${(()=>{const cc=r0.con-r0.outCon,sc=r0.sal-r0.outList,nd=r0.fix+r0.target,op=Ma
 <div style="flex:${op}" class="open"><div class="nm">추가 확보 필요</div><div class="nv">${f1(op)}<small>억원</small></div><div class="bar"><i style="flex:${G.t3c};background:var(--md)"></i><i style="flex:${G.inh};background:var(--dk)"></i><i style="flex:${G.need}"></i></div><div class="cp">${pc(op)}% · Tier3 ${f1(G.t3c)} · 내재화 ${f1(G.inh)} · 추가 ${f1(G.need)}</div></div></div>
 <div class="brk2"><div>수주 대상 물량 ${f1(cc+sc)}억원</div><div class="o">추가 확보 물량 ${f1(op)}억원</div></div></div>`})()}
 <h2 id="p4" style="margin-top:40px">2027년 전략 4가지</h2>
-<div class="grid g4">${P.map(p=>`<div class="card pillar"><span class="ptag">${p[0]}</span><h3>${p[1]}</h3><div class="was"><b>2026년 실적</b>${p[2]}</div><a class="to" ${p[6]}><span class="tg">2027년 목표</span><div class="num">${p[3]}</div><span class="sub">${p[4]}</span><span class="more">${p[7]} →</span></a><ol>${p[5].map(a=>`<li>${a}</li>`).join('')}</ol></div>`).join('')}</div>
+<div class="grid g4">${P.map(p=>`<div class="card pillar"><span class="ptag">${p[0]}</span><h3>${p[1]}</h3><div class="was"><b>2026년 실적</b>${p[2]}</div><div class="to"><span class="tg">2027년 목표</span><div class="num">${p[3]}</div><span class="sub">${p[4]}</span></div><ol>${p[5].map(a=>`<li>${a}</li>`).join('')}</ol></div>`).join('')}</div>
 <div class="card" style="margin-top:14px"><h3>견적 평단가와 수행 단가의 차이</h3><div class="eq"><div class="b"><div class="lab">견적 평단가 (전략적 제안)</div><div class="num pur">1,000<small>만원</small></div><div class="sub">견적 금액 ÷ 견적 MM · 수주 시점의 가격</div></div><div class="o">÷</div><div class="b am"><div class="lab">초과 투입 (수행 관리)</div><div class="num amb">1.11</div><div class="sub">계약 MM 대비 실제 투입 11% 초과</div></div><div class="o">＝</div><div class="b dk"><div class="lab">수행 단가 (단가 배정)</div><div class="num">900<small>만원</small></div><div class="sub" style="color:#CFC3E6">계약 금액 ÷ 실제 투입 MM · 수행 후의 실제 단가</div></div></div>
 <p class="note ctr" style="margin-top:10px">견적 950만원 · 초과 투입 11%이면 수행 단가 856만원</p></div>
 ${gapPlan()}
@@ -703,7 +702,12 @@ ${NW.map(i=>`<tr><td><b>${i.name}</b></td><td>${i.bon?i.bon+'본부':'본부 미
 <div class="card mxin"><b>기준값 변경 시 매트릭스 자동 재산출</b><div class="row"><label>수주 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="win" value="${M.win}"> 만원 이상</label><label>조건부 · 검토 기준 <input type="number" inputmode="decimal" step="10" min="0" data-mx="cond" value="${M.cond}"> 만원 이상</label></div><div class="row"><label>외주 단가 <input type="number" inputmode="decimal" step="10" min="0" data-mx="out" value="${M.out}"> 만원</label><label>초과 투입 <input type="number" inputmode="decimal" step="1" min="0" data-mx="over" value="${M.over}"> %</label><label>목표 영업이익 <input type="number" inputmode="decimal" step="0.5" min="0" data-mx="tgt" value="${M.tgt}"> 억원</label><button class="btn" id="mxreset">기준값 초기화</button></div></div>
 <div class="card tbl"><div class="mx"><div class="h" style="background:var(--bg);color:var(--gy)">견적 평단가 ↓<small style="color:var(--gy)">수행 구조 →</small></div>${MX.cols.map(c=>`<div class="h">${c[1]}<small>${c[2]}</small></div>`).join('')}
 ${ROWS.map((rw,i)=>`<div class="rh" style="text-align:center">${rw[1]}<small>${rw[2]}</small></div>${[0,1,2].map(j=>cell(i,j)).join('')}`).join('')}</div>
-<p class="note ctr" style="margin-top:12px">판정 기준 = 왼쪽의 견적 평단가 구간. 칸 안 숫자는 견적 평단가가 아닌 정직원 1MM당 공헌이익 (참고 지표 · 비교 대상은 고정비 회수 기준 1,140만원). 참고 지표 산식: 수행 단가 = 견적 평단가 ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%) · 1MM당 공헌이익 = 수행 단가 + 외주 비율 × (수행 단가 - 외주 단가 ${cm(M.out)}만원). 각 행은 구간 하한 단가(${cm(ROWS[0][0])} · ${cm(ROWS[1][0])} · ${cm(ROWS[2][0])}만원) 기준. 고정비 회수 기준 ${cm(cond)}만원 = 고정비 53.9억원 ÷ 정직원 473MM · 목표 달성 기준 ${cm(need)}만원 = (고정비 + 목표 영업이익 ${f1(M.tgt)}억원) ÷ 473MM</p></div>
+<p class="note ctr" style="margin-top:12px">행 = 견적 평단가 구간 (판정 기준) · 열 = 인력 구성 · 칸 숫자 = 그 조건으로 수주했을 때 정직원 1MM당 공헌이익 (참고)</p></div>
+${(()=>{const w=M.win,su=w/(1+M.over/100),mg=su-M.out,r=MX.cols[1][0],v=su+r*mg;return `<div class="card" style="margin-top:14px"><h3>칸 숫자 읽는 법 · 예) 견적 ${cm(w)}만원 · 혼합 (정직원 1 : 외주 ${r})</h3><div class="eq">
+<div class="b"><div class="lab">① 수행 단가</div><div class="num pur">${cm(Math.round(su))}<small>만원</small></div><div class="sub">견적 ${cm(w)} ÷ ${(1+M.over/100).toFixed(2)} (초과 투입 ${M.over}%)</div></div><div class="o">＋</div>
+<div class="b am"><div class="lab">② 외주 마진</div><div class="num amb">${cm(Math.round(r*mg))}<small>만원</small></div><div class="sub">외주 ${r}MM × (${cm(Math.round(su))} − 외주 단가 ${cm(M.out)})</div></div><div class="o">＝</div>
+<div class="b dk"><div class="lab">③ 정직원 1MM당 공헌이익</div><div class="num">${cm(Math.round(v))}<small>만원</small></div><div class="sub" style="color:#CFC3E6">고정비 회수 기준 ${cm(Math.round(cond))}만원 대비 ${v>=cond?'+':'−'}${cm(Math.abs(Math.round(v-cond)))}</div></div></div>
+<p class="note ctr" style="margin-top:10px">고정비 회수 기준 ${cm(Math.round(cond))}만원 = 고정비 53.9억원 ÷ 정직원 473MM · 미달 칸 = 그 조건만으로는 고정비 회수 불가 → 보완 조건 필요</p></div>`})()}
 <h2 id="sec3"><span class="no">3</span>단가 배정 · 실행계획</h2>
 <div class="card" style="margin-top:14px"><div class="row" style="margin:0 0 6px"><h3 style="margin:0;font-size:18px">견적과 실행계획 · 계약 100MM, 실행계획 80MM</h3><span class="badge">2027년 · 1건 이상 진행 목표</span></div><p class="sub">MM 관리를 받지 않는 턴키형 계약과 비상주 계약 병행 발굴 · 막대 = 견적 · 실행계획 · 실제 투입 MM</p>
 <div class="grid g3" style="margin-top:14px">${[['2026년 방식','계약 MM = 실행계획',[['견적',100,'계약 10.0억원 · 1MM당 1,000만원'],['실행계획',100,'원가 6.20억원 · 이익률 38%'],['실제 투입',120,'원가 7.39억원 · 이익률 26%']],'-0.02','0%','비가동 25% · 간접비 11% 반영 후',''],
