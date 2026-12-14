@@ -466,7 +466,7 @@ ${k('b-rev','','매출',f1(r.rev),'매출 목표')}${k('b-outc','','외주비 (�
 ${k('b-lab','','내부인건비',f1(r.lab),'인력 51명 기준')}${k('b-dir','','직접비 · 간접비',f1(r.dir),'경영전략실 배분 기준')}${k('b-op','op '+(r.op<0?'neg':''),'영업이익',sg(r.op),`목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원`)}</div>${r.t3n?`<div class="t3n"><span class="pill">영업 리스트 Tier1 · 2</span> ${f2(r.sal)}억원 <span class="pill gy">Tier3 → Tier1</span> ${r.t3n}건 ${f2(r.t3)}억원 · 매출 목표에 포함 (공헌이익 ${f2(r.t3-r.t3o)}억원)</div>`:''}`}
 /* ===== 한눈에 ===== */
 function vHome(){const r=calc('all');const S=[['settle','결산','2026년 실적과 목표 대비 차이','-1.2억원','neg','목표 13.5억원 대비 14.7억원 미달'],['diag','진단','손실 원인 분석','-22만원','neg','정직원 1MM당 공헌이익 부족액'],
- ['goal','목표','2027년 손익 목표','+4.0억원','pos',`매출 목표 ${f1(calc('all').rev)}억원 · 본부별 2.0억원`],['strat','전략','목표 달성 전략','4개 수단','pur','영업 Tier 상향 · 추가 영업 리스트 · 가동률 85~90%'],['org','조직','조직 · 인력 운영','5개 팀','pur','가동 44명 · 비가동 4명 (12/18 이후)']];
+ ['goal','목표','2027년 손익 목표','+4.0억원','pos',`매출 목표 ${f1(calc('all').rev)}억원 · 본부별 2.0억원`],['strat','전략','목표 달성 전략','4개','pur','영업 Tier 상향 · 추가 영업 리스트 · 가동률 85~90%'],['org','조직','조직 · 인력 운영','5개 팀','pur','가동 44명 · 비가동 4명 (12/18 이후)']];
  return `<div class="eyebrow">컨버전스 2 · 3본부</div><h1>2026년 영업이익 -1.2억원 → 2027년 목표 +4.0억원</h1>
 <p class="lead">결산 · 진단 · 목표 · 전략 · 조직 순 구성 · 화면별 근거 자료 포함</p>
 <div class="story">${S.map((s,i)=>`<a href="#${s[0]}"><span class="k">${i+1}. ${s[2]}</span><span class="t">${s[1]}</span><span class="big ${s[4]}" style="font-size:36px;margin:10px 0 4px">${s[3]}</span><span class="sub">${s[5]}</span></a>`).join('')}</div>
