@@ -457,6 +457,7 @@ function calc(bon){const r={t3:0,t3o:0,t3n:0,rev:0,outCon:0,outSal:0,outList:0,o
   if(i.kind==='con'){r.outCon+=b;r.con+=a}else{r.outSal+=b;if(i.kind==='add'){r.add+=a;r.outAdd+=b}else if(!inPl(i)){r.t3+=a;r.t3o+=b;r.t3n++}else{r.sal+=a;r.outList+=b}}
   const n=i.e-i.s+1;for(let k=i.s;k<=i.e;k++){r.m[k-1].rev+=a/n;r.m[k-1].out+=b/n}}
  r.inh=bon==='all'?P['2'].inh+P['3'].inh:(P[bon]?P[bon].inh:0);const mo=r.m.reduce((x,m)=>x+m.out,0)||1;r.m.forEach(m=>{m.out-=r.inh*m.out/mo});
+ if(bon==='all'){const c=q1c(),fm=(FIX['2']+FIX['3'])/12,T=['rev','out'].map(k=>{let d=0;for(let x=0;x<3;x++){const v=k==='rev'?c.rev[x]:c.rev[x]-fm-c.op[x];d+=v-r.m[x][k];r.m[x][k]=v}const rs=r.m.slice(3).reduce((t,m)=>t+m[k],0)||1;r.m.slice(3).forEach(m=>{m[k]-=d*m[k]/rs});return d})}
  r.fix=bon==='all'?FIX['2']+FIX['3']:FIX[bon];r.lab=bon==='all'?LAB['2']+LAB['3']:LAB[bon];r.dir=r.fix-r.lab;r.target=bon==='all'?4.0:TGT[bon];
  r.out=r.outCon+r.outSal-r.inh;r.cm=r.rev-r.out;r.op=r.cm-r.fix;return r}
 /* ===== 공통 조각 ===== */
@@ -830,7 +831,7 @@ ${sec('b-dir',5,'직접비 · 간접비','경영전략실 배분 기준',f1(r.di
 ${sec('b-op',6,'영업이익','매출 − 외주비 − 내부인건비 − 직접비 · 간접비',sg(r.op),`<div class="eq"><div class="b"><div class="lab">매출</div><div class="num pur">${f1(r.rev)}</div></div><div class="o">−</div><div class="b am"><div class="lab">외주비</div><div class="num">${f1(r.out)}</div></div><div class="o">−</div><div class="b"><div class="lab">내부인건비</div><div class="num">${f1(r.lab)}</div></div><div class="o">−</div><div class="b"><div class="lab">직접비 · 간접비</div><div class="num">${f1(r.dir)}</div></div><div class="o">＝</div><div class="b ${r.op<0?'red':'dk'}"><div class="lab">영업이익 (억원)</div><div class="num">${sg(r.op)}</div></div></div><div class="callout ${r.op>=r.target?'gn':'red'}">목표 ${f1(r.target)}억원 대비 ${sg(r.op-r.target)}억원</div>`)}`}
 function vSim(){const r=calc(st.bon);return `<div class="eyebrow">손익 추이</div><h1>2027년 예상 손익과 월별 추이</h1><p class="lead">프로젝트 리스트 · 영업 리스트 선택 건 합계 기준. 선택 · Tier · 금액 변경 시 즉시 재산출</p>${ctl()}${kpis(r)}
 <div class="card wide" style="margin-top:14px"><h3 style="font-size:20px">영업이익 목표 대비 진행 (2027년)</h3>${chart(r)}
-<p class="note ctr" style="margin-top:8px">월별 수치는 착수월~종료월 균등 배분 추정 · 종료월 미정 영업 건은 12월 종료 가정 · 인건비와 직접 · 간접비는 12개월 균등 배분</p></div>
+<p class="note ctr" style="margin-top:8px">${st.bon==='all'?'1~3월은 2027년 1분기 전망 (12/13 기준) 값 · 4~12월은':'월별 수치는'} 착수월~종료월 균등 배분 추정 · 종료월 미정 영업 건은 12월 종료 가정 · 인건비와 직접 · 간접비는 12개월 균등 배분</p></div>
 <div class="card" style="margin-top:14px"><h3 style="font-size:18px">경영전략실 조정 매출 2.96억원 · 2027년 매출을 2026년에 당겨 인식</h3>
 <div class="adj"><div><div class="eq"><div class="b ${calc('all').op<0?'red':'dk'}"><div class="lab">2027년 현재 계획</div><div class="num">${sg(calc('all').op)}</div><div class="sub" style="color:#CFC3E6">조정 매출 차감 후</div></div><div class="o">＋</div><div class="b am"><div class="lab">조정 매출</div><div class="num amb">2.96</div><div class="sub">2026년 인식분</div></div><div class="o">＝</div><div class="b"><div class="lab">조정 전 기준 2027년</div><div class="num pur">${sg(calc('all').op+2.96)}</div><div class="sub">영업이익 (억원)</div></div></div>
 <div class="callout">조정 매출에 대응하는 매입 없음 → 2.96억원 전액이 공헌이익. 2026년 영업이익 -4.16 → -1.20억원으로 개선된 만큼 2027년 영업이익 2.96억원 감소 · 목표 4.0억원 대비 평가 시 반영 필요</div></div>
