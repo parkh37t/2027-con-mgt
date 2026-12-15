@@ -701,7 +701,7 @@ function vStrat(){const G=GP(),r0=calc('all'),g0=Math.max(0,r0.target-r0.op),ar0
 <div class="card"><h3>목표에서 영업 리스트까지</h3><div class="path">
 <div class="p dk"><span class="k">2027년 목표</span><div class="num">${sg(r0.target)}<small>억원</small></div><span class="sub">영업이익</span></div><div class="ar">→</div>
 <div class="p"><span class="k">매출 목표</span><div class="num pur">${f1(G.R1)}<small>억원</small></div><span class="sub">영업이익 ${f1(r0.target)}억원 기준</span></div><div class="ar">→</div>
-<div class="p ol"><span class="k">영업 Tier 상향</span><div class="num pur">+${f1(G.t3c)}<small>억원</small></div><span class="sub">Tier3 → Tier1 · 공헌이익</span></div><div class="ar">→</div>
+<div class="p ol"><span class="k">영업 Tier 상향</span><div class="num pur">+${f1(G.t3c)}<small>억원</small></div></div><div class="ar">→</div>
 <div class="p dk"><span class="k">추가 영업 리스트 확보</span><div class="num">${f1(G.nr)}<small>억원</small></div><span class="sub">매출</span></div></div></div>
 <div class="grid g3 p3">${P.map(p=>`<div class="card pillar"><span class="ptag">${p[0]}</span><h3>${p[1]}</h3><a class="to" role="button" tabindex="0" data-open="${p[2]}"><span class="tg">2027년 목표</span><div class="num">${p[4]}</div><span class="sub">${p[5]}</span></a><ul class="pl">${p[6].map(a=>`<li>${a}</li>`).join('')}</ul></div>`).join('')}</div>
 ${gapPlan()}
