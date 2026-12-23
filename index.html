@@ -140,7 +140,7 @@ h2{justify-content:center;text-align:center}h3{text-align:center}.ctr{text-align
 .chips,.row{justify-content:center}.chips{margin:26px 0 8px}.legend{justify-content:center}.callout{text-align:center}
 .card>.sub,.card>p.note,.card>.lab,.card>.big,.pillar>.sub{text-align:center}.card>.lab{display:block}
 .story a{text-align:center;align-items:center}.story .k{min-height:3em;display:flex;align-items:center}
-.ctl{margin:0 0 22px}.ctl .row{margin-bottom:6px}
+.ctl{margin:0 0 22px;text-align:center}.ctl .btn.rs{font-size:14px;min-height:30px;padding:4px 14px;font-weight:700;border-color:#CFC6DE;color:#5b5370}.ctl .btn.rs:hover{border-color:var(--md);color:var(--dk)}.ctl .row{margin-bottom:6px}
 .mxin{text-align:center;margin-bottom:14px;background:var(--bg)}.mxin label{font-weight:700;white-space:nowrap}.mxin input{width:86px;text-align:center;font:inherit;font-weight:800;border:1px solid var(--md);border-radius:8px;padding:6px 8px;margin:0 4px}
 .bar .in{justify-content:center}.bar a{margin-left:0}
 summary .tt{text-align:center}
@@ -832,8 +832,7 @@ ${st.cv?tb:`<div class="lg"><span><i></i>누적 영업이익</span><span><i clas
 <div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="min-width:680px;width:100%;display:block" role="img" aria-label="월별 누적 영업이익과 목표 누적 경로">${g}</svg>
 <div class="cgs" style="min-width:680px">월별 영업이익 (억원) <span class="lg" style="display:inline-flex;margin-left:12px"><span><i class="p"></i>흑자</span><span><i class="n"></i>적자</span></span></div>
 <svg viewBox="0 0 ${W} ${H2}" style="min-width:680px;width:100%;display:block" role="img" aria-label="월별 영업이익">${g2}</svg></div>`}</div></div>`}
-const ctl=()=>`<div class="ctl"><div class="row"><button class="btn" id="reset">선택과 금액을 원래 계획으로 되돌리기</button></div>
-<p class="note ctr">사업계획 기준 = 영업 리스트 전건 수주 가정</p></div>`;
+const ctl=()=>`<div class="ctl"><button class="btn rs" id="reset">↺ 원래 계획으로 되돌리기</button></div>`;
 function brk(r){const bs=st.bon==='all'?['2','3']:[st.bon],HC={'2':28,'3':23},K={con:'현재 프로젝트',sal:'영업 리스트',new:'영업 리스트',add:'추가 영업 리스트 확보'};
  const nm=x=>x.i.kind==='add'?`추가 영업 리스트 확보 · ${x.i.bon}본부 (대상 미정)`:x.i.name,tp=x=>x.i.tier!=null?`<span class="pill t${tr_(x.i)}">Tier${tr_(x.i)}</span>`:'-';
  const sec=(id,no,t,sm,amt,body)=>`<details id="${id}"><summary><span class="no" style="background:var(--dk)">${no}</span><span class="tt">${t}<small>${sm}</small></span><span class="amt ${amt[0]==='-'?'neg':'pur'}">${amt}억원</span></summary><div class="in">${body}</div></details>`;
@@ -867,7 +866,7 @@ function tbl(kinds,title,tier,flt){const sk=kinds[0]+(flt?flt.k:''),so=(st.sort|
  const G=f=>{const a=its.filter(i=>isOn(i)&&f(i));return{n:a.length,r:a.reduce((x,i)=>x+rv(i),0),c:a.reduce((x,i)=>x+rv(i)-ou(i),0),o:a.reduce((x,i)=>x+ou(i),0)}},g12=G(i=>tr_(i)===1||tr_(i)===2||tr_(i)===0),g3=G(i=>tr_(i)===3),tsub=t=>{const a=its.filter(i=>isOn(i)&&tr_(i)===t);return a.length?`<span class="pill t${t}">Tier${t}</span> ${a.length}건 ${f2(a.reduce((x,i)=>x+rv(i),0))}`:''};
  const tsum=tier?(()=>{const T=[0,1,2,3].map(t=>{const a=its.filter(i=>isOn(i)&&tr_(i)===t);return [t,a.length,a.reduce((x,i)=>x+rv(i),0),a.reduce((x,i)=>x+rv(i)-ou(i),0)]}).filter(x=>x[1]>0),mx=Math.max(...T.map(x=>x[2]),0.01);return `<div class="tsm">${T.map(x=>`<div><span class="pill t${x[0]}">Tier${x[0]}</span><b>${x[1]}<small>건</small></b><div class="mini"><i style="width:${x[2]/mx*100}%"></i></div><p>매출 ${f2(x[2])}억원 · 공헌이익 ${f2(x[3])}억원</p></div>`).join('')}<div class="tt"><span class="lab">선택한 건 합계 · ${flt&&flt.k==='3'?'목표 미반영':'목표 반영'}</span><b>${its.filter(isOn).length}<small>건</small></b><p>매출 ${f2(tr)}억원 · 공헌이익 ${f2(tr-to)}억원</p></div></div>`})():'';
  const sb=[['d','기본 순서']].concat(tier?[['t','Tier별 정렬']]:[]).map(b=>`<button data-sort="${sk}:${b[0]}" class="${so===b[0]?'on':''}">${b[1]}</button>`).join('');
- return `<h2>${title} ${its.length}건</h2>${tsum}<div class="srt"><div class="seg sm" role="group" aria-label="${title} 정렬">${sb}</div></div><div class="card"><table class="lst"><thead><tr><th>번호</th><th>반영</th><th>사업명</th>${tier?'<th>Tier</th>':''}<th>기간</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>공헌이익 (억원)</th>${dc?'<th>수정 · 삭제</th>':''}</tr></thead><tbody>${rows}</tbody>
+ return `${tier?'':`<h2>${title} ${its.length}건</h2>`}${tsum}<div class="srt"><div class="seg sm" role="group" aria-label="${title} 정렬">${sb}</div></div><div class="card"><table class="lst"><thead><tr><th>번호</th><th>반영</th><th>사업명</th>${tier?'<th>Tier</th>':''}<th>기간</th><th>매출 (억원)</th><th>외주비 (억원)</th><th>공헌이익 (억원)</th>${dc?'<th>수정 · 삭제</th>':''}</tr></thead><tbody>${rows}</tbody>
  <tfoot><tr><td class="no"></td><td class="ck"></td><td class="nm">선택한 건 합계</td>${tier?'<td class="tier"></td>':''}<td class="meta"></td><td class="c2" data-l="매출 (억원)">${f2(tr)}</td><td data-l="외주비 (억원)">${f2(to)}</td><td class="cm" data-l="공헌이익 (억원)">${f2(tr-to)}</td>${dc?'<td class="del"></td>':''}</tr></tfoot></table></div>`}
 function addForm(t){const nd=ITEMS0.filter(i=>st.del[i.id]).length,E=editId&&ITEMS.find(i=>i.id===editId),M=Array.from({length:12},(_,k)=>`<option value="${k+1}">${k+1}월</option>`).join(''),sel=(h,v)=>h.replace(' selected','').replace(`value="${v}"`,`value="${v}" selected`),ea=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');if(E)t=tr_(E);
  return `<div class="card adf${E?' ed':''}" id="adf"><h3>${E?'영업 건 수정':'영업 건 추가'}</h3><div class="adg"><label class="w2">사업명<input id="af_nm" type="text" maxlength="60" value="${E?ea(E.name):''}"></label>
@@ -884,17 +883,17 @@ function delRow(b){if(!b.classList.contains('arm')){document.querySelectorAll('.
 function addTbl(){const P=plan_(),rows=['2','3'].map(b=>{const a=P[b].add,o=a*(1-CR);return `<tr><td><b>${b}본부</b></td><td>${f2(a)}</td><td>${f2(o)}</td><td><b>${f2(a-o)}</b></td></tr>`}).join(''),T=k=>P['2'][k]+P['3'][k];
  return `<h2>추가 영업 리스트 확보 목표 · 대상 미정</h2><p class="sub ctr">본부별 목표 영업이익 2.0억원에서 역산 · 현재 프로젝트 · 영업 리스트 (Tier3 포함) 반영 후 부족분</p><div class="card tbl"><table><thead><tr><th>본부</th><th>매출 (억원)</th><th>외주비 (추정, 억원)</th><th>공헌이익 (억원)</th></tr></thead><tbody>${rows}</tbody>
  <tfoot><tr><td>합계</td><td>${f2(T('add'))}</td><td>${f2(T('add')*(1-CR))}</td><td>${f2(T('add')*CR)}</td></tr></tfoot></table></div>`}
-function vProj(){return `<div class="eyebrow">프로젝트 리스트</div><h1>계약 완료 프로젝트</h1><p class="lead">선택 해제 시 해당 건 제외 손익을 상단 요약과 손익 추이에 즉시 반영. 매출 · 외주비 직접 수정 가능</p>${ctl()}${tbl(['con'],'계약 완료',false)}<div class="chips"><a class="chip go" href="#sales">영업 리스트 →</a><a class="chip" href="#sim">손익 추이</a></div>`}
+function vProj(){return `<div class="eyebrow">프로젝트 리스트</div><h1>계약 완료 프로젝트</h1>${ctl()}${tbl(['con'],'계약 완료',false)}<div class="chips"><a class="chip go" href="#sales">영업 리스트 →</a><a class="chip" href="#sim">손익 추이</a></div>`}
 function pipe(){const G=GP(),n=ITEMS.filter(i=>i.kind==='new'),amt=n.reduce((a,i)=>a+rv(i),0),T=Math.round(G.pipe),N=G.pcnt;return `<h2 id="pipe">추가 영업 리스트 확보용 영업 리스트 현황 · 목표 ${N}건</h2>
 <div class="card"><div class="grid g3 ctr"><div><div class="lab">등재 목표 (6월까지)</div><div class="num pur">${N}건 · ${T}억원</div><div class="sub">추가 확보 매출 ${f1(G.nr)}억원 ÷ 수주율 31%</div></div><div><div class="lab">등재 현황 (12/11)</div><div class="num pur">${n.length}건 · ${f1(amt)}억원</div><div class="sub">금액은 추정 포함</div></div><div><div class="lab">잔여</div><div class="num neg">${Math.max(0,N-n.length)}건 · ${f1(Math.max(0,T-amt))}억원</div><div class="sub">목표 화면 기준 자동 산출</div></div></div>
 <div class="lab ctr" style="margin-top:14px">건수 기준 ${Math.round(n.length/N*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${n.length};background:var(--md)"></div><div style="flex:${Math.max(0,N-n.length)};background:var(--bg)"></div></div>
 <div class="lab ctr" style="margin-top:10px">금액 기준 ${Math.round(amt/T*100)}%</div><div class="stack" style="height:22px;background:var(--bg)"><div style="flex:${amt};background:var(--md)"></div><div style="flex:${Math.max(0,T-amt)};background:var(--bg)"></div></div>
 <p class="note ctr" style="margin-top:10px">등재 건은 위 영업 리스트에 포함 (12/7 등재 표기). <a href="#strat" data-goopen="sec1">확보 계획 보기</a></p></div>`}
 const F12=Object.assign(i=>tr_(i)!==3,{k:'12'}),F3=Object.assign(i=>tr_(i)===3,{k:'3'});
-function vSales3(){return `<div class="eyebrow">영업 리스트 Tier3</div><h1>영업 리스트 Tier3 · 목표 미반영</h1><p class="lead">2027년 손익 목표에 넣지 않은 건 · 수주 시 손익에 추가 · Tier를 1 · 2로 바꾸면 Tier0~2 화면으로 이동하고 목표에 반영</p>${ctl()}
+function vSales3(){return `<div class="eyebrow">영업 리스트 Tier3</div><h1>영업 리스트 Tier3 · 목표 미반영</h1>${ctl()}
 ${tbl(['sal','new'],'영업 리스트 Tier3',true,F3)}${addForm(3)}
 <div class="chips"><a class="chip go" href="#sales">영업 리스트 Tier0~2 →</a></div>`}
-function vSales(){return `<div class="eyebrow">영업 리스트 Tier0~2</div><h1>영업 리스트 Tier0~2 · 목표 반영</h1><p class="lead">2027년 손익 목표에 반영하는 건 · 선택 · Tier · 금액 변경 시 매출, 비용, 영업이익 즉시 재산출 · Tier3 건은 <a href="#sales3">영업 리스트 Tier3</a> 화면</p>${ctl()}
+function vSales(){return `<div class="eyebrow">영업 리스트 Tier0~2</div><h1>영업 리스트 Tier0~2 · 목표 반영</h1>${ctl()}
 ${tbl(['sal','new'],'영업 리스트 Tier0~2',true,F12)}${addForm(1)}
 <div class="card" style="margin-top:14px"><h3>12/11 변동 · 손익 반영 상태</h3><div class="tbl"><table style="min-width:0"><thead><tr><th>구분</th><th>건</th><th>금액 (억원)</th><th>기간 · 투입</th><th>반영 상태</th></tr></thead><tbody>
 <tr><td><span class="pill am">신규 등재</span></td><td><b>교촌 자사앱 디자인 개편 · 디자인 시스템 구축</b></td><td>1.35</td><td>12/28 ~ 2월 (2.2개월) · 12.57MM · 기획 3명 · 디자인 3명 · 비상주</td><td>영업 리스트 Tier1+2 13번 · Tier 미정 · 선택 해제 (손익 미반영) · 본부 · Tier · 정직원 / 외주 구성 확인 후 반영</td></tr>
